@@ -6,6 +6,7 @@ library(revtools)
 library(ggraph)
 library(igraph)
 library(tidyverse)
+library(cowplot)
 
 #import all studies
 searches_compiled<- read_bibliography("data/scoping_searches/merged-ris_zotero.ris")
@@ -23,16 +24,11 @@ write_bibliography(data_unique,
 library(litsearchr)
 
 #import search results
-naiveimport <-
-  litsearchr::import_results(file = "data/scoping_searches/no_duplicates_zotero.ris", verbose = TRUE)
-
-#randomly sample 1000 publications
-ran_pubs<-naiveimport[sample(nrow(naiveimport), 1000), ]
+naiveimport <-import_results(file = "data/scoping_searches/no_duplicates_zotero.ris", verbose = TRUE)
 
 #rapid keyword extraction (RAKE)
-rakedkeywords <-
-  litsearchr::extract_terms(
-    text = paste(ran_pubs$title, ran_pubs$abstract),
+rakedkeywords <-extract_terms(
+    text = paste(naiveimport$title, naiveimport$abstract),
     method = "fakerake",
     min_freq = 2,
     ngrams = TRUE,
@@ -43,7 +39,7 @@ rakedkeywords <-
 #tagged keywords
 taggedkeywords <-
   litsearchr::extract_terms(
-    keywords = ran_pubs$keywords,
+    keywords = naiveimport$keywords,
     method = "tagged",
     min_freq = 2,
     ngrams = TRUE,
@@ -55,9 +51,8 @@ taggedkeywords <-
 #build keyword co-occurence network
 all_keywords <- unique(append(taggedkeywords, rakedkeywords))
 
-naivedfm <-
-  litsearchr::create_dfm(
-    elements = paste(ran_pubs$title, ran_pubs$abstract),
+naivedfm <-create_dfm(
+    elements = paste(naiveimport$title, naiveimport$abstract),
     features = all_keywords
   )
 
@@ -99,11 +94,9 @@ cutoff_changepoint <-find_cutoff(
   knot_num =3 
 )
 #plot cutoff on figure
-cutoff_fig+geom_hline(yintercept=cutoff_changepoint, linetype="dashed")
-
+cutoff_fig+geom_hline(yintercept=cutoff_changepoint, linetype="dashed")+theme_cowplot()
+ggsave("figures/changepoint_keywords.png",height=15,width=25,units="cm",dpi = 300)
 #reduce graph using changepoint method
-reducedgraph <-reduce_graph(naivegraph, cutoff_strength = cutoff_changepoint[2])
-
+reducedgraph <-reduce_graph(naivegraph, cutoff_strength = cutoff_changepoint[1])
 searchterms <- get_keywords(reducedgraph)
-
-write.csv(searchterms, "data/Scoping_searches/search_terms_litsearchr.csv")
+write.csv(searchterms, "data/Scoping_searches/search_terms_litsearchr_changepoint.csv")
