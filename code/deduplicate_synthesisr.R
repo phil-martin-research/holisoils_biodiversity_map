@@ -1,5 +1,4 @@
 #deduplicate and clear references for systematic map
-
 library(synthesisr)
 library(stringr)
 library(tidyverse)
@@ -84,5 +83,5 @@ results <- extract_unique_references(df, new_duplicates)
 
 #export results with duplicates removed
 results_ris<-write_refs(results, format="ris",file = "data/full_search/deduplicated_synthesisr.ris")
-
+results_bib<-write_refs(results, format="bib",file = "data/full_search/deduplicated_synthesisr.bib")
 
