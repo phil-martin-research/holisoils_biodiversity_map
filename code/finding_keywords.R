@@ -8,6 +8,7 @@ library(revtools)
 library(ggraph)
 library(igraph)
 library(tidyverse)
+library(cowplot)
 
 #import all studies
 searches_compiled<- read_bibliography("data/scoping_searches/merged-ris_zotero.ris")
@@ -95,11 +96,9 @@ cutoff_changepoint <-find_cutoff(
   knot_num =3 
 )
 #plot cutoff on figure
-cutoff_fig+geom_hline(yintercept=cutoff_changepoint, linetype="dashed")
-
+cutoff_fig+geom_hline(yintercept=cutoff_changepoint, linetype="dashed")+theme_cowplot()
+ggsave("figures/changepoint_keywords.png",height=15,width=25,units="cm",dpi = 300)
 #reduce graph using changepoint method
-reducedgraph <-reduce_graph(naivegraph, cutoff_strength = cutoff_changepoint[2])
-
+reducedgraph <-reduce_graph(naivegraph, cutoff_strength = cutoff_changepoint[1])
 searchterms <- get_keywords(reducedgraph)
-
-write.csv(searchterms, "data/Scoping_searches/search_terms_litsearchr.csv")
+write.csv(searchterms, "data/Scoping_searches/search_terms_litsearchr_changepoint.csv")
