@@ -1,6 +1,8 @@
 #script to check produce search string
 #for holisoils systematic map
 
+rm(list = ls())
+
 #first import references from seaches in WoS and Scopus
 library(revtools)
 library(ggraph)
@@ -23,16 +25,11 @@ write_bibliography(data_unique,
 library(litsearchr)
 
 #import search results
-naiveimport <-
-  litsearchr::import_results(file = "data/scoping_searches/no_duplicates_zotero.ris", verbose = TRUE)
-
-#randomly sample 1000 publications
-ran_pubs<-naiveimport[sample(nrow(naiveimport), 1000), ]
+naiveimport <-import_results(file = "data/scoping_searches/no_duplicates_zotero.ris", verbose = TRUE)
 
 #rapid keyword extraction (RAKE)
-rakedkeywords <-
-  litsearchr::extract_terms(
-    text = paste(ran_pubs$title, ran_pubs$abstract),
+rakedkeywords <-extract_terms(
+    text = paste(naiveimport$title, naiveimport$abstract),
     method = "fakerake",
     min_freq = 2,
     ngrams = TRUE,
@@ -43,7 +40,7 @@ rakedkeywords <-
 #tagged keywords
 taggedkeywords <-
   litsearchr::extract_terms(
-    keywords = ran_pubs$keywords,
+    keywords = naiveimport$keywords,
     method = "tagged",
     min_freq = 2,
     ngrams = TRUE,
@@ -55,9 +52,8 @@ taggedkeywords <-
 #build keyword co-occurence network
 all_keywords <- unique(append(taggedkeywords, rakedkeywords))
 
-naivedfm <-
-  litsearchr::create_dfm(
-    elements = paste(ran_pubs$title, ran_pubs$abstract),
+naivedfm <-create_dfm(
+    elements = paste(naiveimport$title, naiveimport$abstract),
     features = all_keywords
   )
 

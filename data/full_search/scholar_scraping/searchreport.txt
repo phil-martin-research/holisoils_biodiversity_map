@@ -1,0 +1,124 @@
+File generated: 
+Search date, time, timezone: 2021-11-05 16:33:35 (Europe/Paris)
+
+
+Search parameters:
+All these words: forest; soil; fauna
+This exact word or phrase: ""
+Any these words: drought; fire; wind; storm; precipitation; bark beetle; pathogen
+None of these words: 
+Language: en
+Between and including these years: all and now
+Number of pages exported: 100
+Starting from page: 1
+Citations included: FALSE
+Citations included: FALSE
+Search only in the title: FALSE
+Authors: 
+Source: 
+Files saved to working directory: H:/My Drive/work/Projects/In_progress/holisoils_biodiversity_map
+Paused 4 seconds between calls
+Sensitive backing off employed (see help files for more information).
+Search date, time, timezone: 2021-11-05 16:33:35 (Europe/Paris)
+Google Scholar search pages exported:
+https://scholar.google.co.uk/scholar?start=0&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=10&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=20&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=30&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=40&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=50&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=60&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=70&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=80&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=90&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=100&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=110&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=120&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=130&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=140&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=150&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=160&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=170&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=180&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=190&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=200&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=210&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=220&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=230&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=240&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=250&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=260&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=270&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=280&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=290&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=300&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=310&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=320&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=330&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=340&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=350&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=360&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=370&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=380&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=390&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=400&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=410&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=420&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=430&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=440&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=450&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=460&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=470&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=480&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=490&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=500&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=510&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=520&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=530&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=540&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=550&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=560&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=570&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=580&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=590&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=600&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=610&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=620&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=630&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=640&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=650&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=660&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=670&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=680&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=690&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=700&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=710&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=720&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=730&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=740&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=750&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=760&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=770&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=780&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=790&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=800&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=810&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=820&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=830&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=840&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=850&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=860&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=870&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=880&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=890&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=900&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=910&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=920&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=930&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=940&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=950&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=960&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=970&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=980&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+https://scholar.google.co.uk/scholar?start=990&q=forest+soil+fauna+drought+OR+fire+OR+wind+OR+storm+OR+precipitation+OR+bark+OR+beetle+OR+pathogen&hl=en&as_vis=1,5&as_sdt=1,5
+
