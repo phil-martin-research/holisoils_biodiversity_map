@@ -1,0 +1,978 @@
+Site_name,Highest_taxonomic_resolution,outcome,sampling_method,sampling_month,sampling_season,data_availability_means,data_availability_n,data_availability_var,sample_area,sampling_depth,disturbance_type,length_disturbance,disturbance_intensity,disturbance_units
+Pflug_2001a_1,Collembola,abundance,high-gradient canister,October,Autumn,TRUE,TRUE,FALSE,NA,NA,drought,275,NA,NA
+Pflug_2001a_1,Collembola,alpha diversity,high-gradient canister,October,Autumn,TRUE,TRUE,FALSE,NA,NA,drought,275,NA,NA
+Lindberg_2005a_1,Collembola,abundance,tullgren funnel ,NA,Autumn,FALSE,TRUE,FALSE,100,10,drought,153.25,70,%
+Lindberg_2005a_1,Oribatida,abundance,tullgren funnel ,NA,Autumn,FALSE,TRUE,FALSE,100,10,drought,153.25,70,%
+Lindberg_2002a_1,Oribatida,abundance,high-gradient canister,October,Autumn,TRUE,TRUE,TRUE,100,10,drought,153,55,%
+Lindberg_2002a_1,Collembola,abundance,high-gradient canister,October,Autumn,TRUE,TRUE,TRUE,100,10,drought,153,55,%
+Lindberg_2002a_1,Mesostigmata,abundance,high-gradient canister,October,Autumn,TRUE,TRUE,TRUE,100,10,drought,153,55,%
+Lindberg_2002a_1,Macroarthropods,abundance,tullgren funnel ,October,Autumn,TRUE,TRUE,TRUE,100,10,drought,153,55,%
+Lindberg_2002a_1,Enchytraeidae,abundance,baerman funnel,October,Autumn,TRUE,TRUE,TRUE,100,10,drought,153,55,%
+Lindberg_2002a_1,Oribatida,alpha diversity,high-gradient canister,October,Autumn,TRUE,TRUE,TRUE,100,10,drought,153,55,%
+Lindberg_2002a_1,Collembola,alpha diversity,high-gradient canister,October,Autumn,TRUE,TRUE,TRUE,100,10,drought,153,55,%
+Lindberg_2002a_1,Oribatida,evenness,high-gradient canister,October,Autumn,TRUE,TRUE,TRUE,100,10,drought,153,55,%
+Lindberg_2002a_1,Collembola,evenness,high-gradient canister,October,Autumn,TRUE,TRUE,TRUE,100,10,drought,153,55,%
+Lindberg_2002a_1,Oribatida,community composition,high-gradient canister,October,Autumn,TRUE,TRUE,TRUE,100,10,drought,153,55,%
+Lindberg_2002a_1,Collembola,community composition,high-gradient canister,October,Autumn,TRUE,TRUE,TRUE,100,10,drought,153,55,%
+Lindberg_2002a_1,Oribatida,abundance,high-gradient canister,October,Autumn,TRUE,TRUE,TRUE,100,10,precipication increases,24.6,37.2,%
+Lindberg_2002a_1,Collembola,abundance,high-gradient canister,October,Autumn,TRUE,TRUE,TRUE,100,10,precipication increases,24.6,37.2,%
+Lindberg_2002a_1,Mesostigmata,abundance,high-gradient canister,October,Autumn,TRUE,TRUE,TRUE,100,10,precipication increases,24.6,37.2,%
+Lindberg_2002a_1,Macroarthropods,abundance,tullgren funnel ,October,Autumn,TRUE,TRUE,TRUE,100,10,precipication increases,24.6,37.2,%
+Lindberg_2002a_1,Enchytraeidae,abundance,baerman funnel,October,Autumn,TRUE,TRUE,TRUE,100,10,precipication increases,24.6,37.2,%
+Lindberg_2002a_1,Oribatida,alpha diversity,high-gradient canister,October,Autumn,TRUE,TRUE,TRUE,100,10,precipication increases,24.6,37.2,%
+Lindberg_2002a_1,Collembola,alpha diversity,high-gradient canister,October,Autumn,TRUE,TRUE,TRUE,100,10,precipication increases,24.6,37.2,%
+Lindberg_2002a_1,Oribatida,evenness,high-gradient canister,October,Autumn,TRUE,TRUE,TRUE,100,10,precipication increases,24.6,37.2,%
+Lindberg_2002a_1,Collembola,evenness,high-gradient canister,October,Autumn,TRUE,TRUE,TRUE,100,10,precipication increases,24.6,37.2,%
+Lindberg_2002a_1,Oribatida,community composition,high-gradient canister,October,Autumn,TRUE,TRUE,TRUE,100,10,precipication increases,24.6,37.2,%
+Lindberg_2002a_1,Collembola,community composition,high-gradient canister,October,Autumn,TRUE,TRUE,TRUE,100,10,precipication increases,24.6,37.2,%
+Wang_2021a_1,Nematoda,community composition,sucrose centrifugation,July,Summer,FALSE,FALSE,FALSE,NA,NA,drought,3950,30,%
+Wang_2021a_1,Nematoda,abundance,sucrose centrifugation,July,Summer,TRUE,TRUE,TRUE,NA,NA,drought,3950,30,%
+Wang_2021a_1,Nematoda,alpha diversity,sucrose centrifugation,July,Summer,TRUE,TRUE,TRUE,NA,NA,drought,3950,30,%
+Tsiafouli_2005a_1,Collembola,abundance,berlese funnel,NA,NA,TRUE,TRUE,TRUE,50.27,NA,drought,122,100,%
+Tsiafouli_2005a_1,Oribatida,abundance,berlese funnel,NA,NA,TRUE,TRUE,TRUE,50.27,NA,drought,122,100,%
+Tsiafouli_2005a_1,Microarthropods,abundance,berlese funnel,NA,NA,TRUE,TRUE,TRUE,50.27,NA,drought,122,100,%
+Tsiafouli_2005a_1,Collembola,community composition,berlese funnel,NA,NA,FALSE,FALSE,FALSE,50.27,NA,drought,122,100,%
+Tsiafouli_2005a_1,Collembola,alpha diversity,berlese funnel,NA,NA,TRUE,TRUE,TRUE,50.27,NA,drought,122,100,%
+Tsiafouli_2005a_1,Oribatida,alpha diversity,berlese funnel,NA,NA,TRUE,TRUE,TRUE,50.27,NA,drought,122,100,%
+Tsiafouli_2005a_1,Collembola,abundance,berlese funnel,NA,NA,TRUE,TRUE,TRUE,50.27,NA,precipication increases,122,32.75,%
+Tsiafouli_2005a_1,Oribatida,abundance,berlese funnel,NA,NA,TRUE,TRUE,TRUE,50.27,NA,precipication increases,122,32.75,%
+Tsiafouli_2005a_1,Microarthropods,abundance,berlese funnel,NA,NA,TRUE,TRUE,TRUE,50.27,NA,precipication increases,122,32.75,%
+Tsiafouli_2005a_1,Collembola,community composition,berlese funnel,NA,NA,FALSE,FALSE,FALSE,50.27,NA,precipication increases,122,32.75,%
+Tsiafouli_2005a_1,Collembola,alpha diversity,berlese funnel,NA,NA,TRUE,TRUE,TRUE,50.27,NA,precipication increases,122,32.75,%
+Tsiafouli_2005a_1,Oribatida,alpha diversity,berlese funnel,NA,NA,TRUE,TRUE,TRUE,50.27,NA,precipication increases,122,32.75,%
+Tsiafouli_2005a_1,Collembola,abundance,berlese funnel,NA,NA,TRUE,TRUE,TRUE,50.27,NA,precipication increases,122,33.68744008,%
+Tsiafouli_2005a_1,Oribatida,abundance,berlese funnel,NA,NA,TRUE,TRUE,TRUE,50.27,NA,precipication increases,122,33.68744008,%
+Tsiafouli_2005a_1,Microarthropods,abundance,berlese funnel,NA,NA,TRUE,TRUE,TRUE,50.27,NA,precipication increases,122,33.68744008,%
+Tsiafouli_2005a_1,Collembola,community composition,berlese funnel,NA,NA,FALSE,FALSE,FALSE,50.27,NA,precipication increases,122,33.68744008,%
+Tsiafouli_2005a_1,Collembola,alpha diversity,berlese funnel,NA,NA,TRUE,TRUE,TRUE,50.27,NA,precipication increases,122,33.68744008,%
+Tsiafouli_2005a_1,Oribatida,alpha diversity,berlese funnel,NA,NA,TRUE,TRUE,TRUE,50.27,NA,precipication increases,122,33.68744008,%
+Homet_2021a_1,Mesofauna,abundance,tullgren funnel ,June,Summer,TRUE,TRUE,TRUE,NA,NA,drought,548,30,%
+Homet_2021a_1,Mesofauna,abundance,tullgren funnel ,December,Winter,TRUE,TRUE,TRUE,NA,NA,drought,548,30,%
+Homet_2021a_1,Mesofauna,abundance,tullgren funnel ,September,Autumn,TRUE,TRUE,TRUE,NA,NA,drought,548,30,%
+Homet_2021a_2,Mesofauna,abundance,tullgren funnel ,June,Summer,TRUE,TRUE,TRUE,NA,NA,drought,548,30,%
+Homet_2021a_2,Mesofauna,abundance,tullgren funnel ,December,Winter,TRUE,TRUE,TRUE,NA,NA,drought,548,30,%
+Homet_2021a_2,Mesofauna,abundance,tullgren funnel ,September,Autumn,TRUE,TRUE,TRUE,NA,NA,drought,548,30,%
+Peguero_2021a_1,Acari,abundance,berlese funnel,April,Spring,TRUE,TRUE,FALSE,NA,NA,drought,6132,30,%
+Peguero_2021a_1,Acari,abundance,berlese funnel,November,Autumn,TRUE,TRUE,FALSE,NA,NA,drought,6132,30,%
+Peguero_2021a_1,Acari,abundance,berlese funnel,April,Spring,TRUE,TRUE,FALSE,NA,NA,drought,6132,30,%
+Peguero_2021a_1,Collembola,abundance,berlese funnel,April,Spring,TRUE,TRUE,FALSE,NA,NA,drought,6132,30,%
+Peguero_2021a_1,Collembola,abundance,berlese funnel,November,Autumn,TRUE,TRUE,FALSE,NA,NA,drought,6132,30,%
+Peguero_2021a_1,Collembola,abundance,berlese funnel,April,Spring,TRUE,TRUE,FALSE,NA,NA,drought,6132,30,%
+Peguero_2021a_1,Mesostigmata,abundance,berlese funnel,April,Spring,TRUE,TRUE,FALSE,NA,NA,drought,6132,30,%
+Peguero_2021a_1,Mesostigmata,abundance,berlese funnel,November,Autumn,TRUE,TRUE,FALSE,NA,NA,drought,6132,30,%
+Peguero_2021a_1,Mesostigmata,abundance,berlese funnel,April,Spring,TRUE,TRUE,FALSE,NA,NA,drought,6132,30,%
+Peguero_2021a_1,Arthropods,abundance,berlese funnel,April,Spring,TRUE,TRUE,FALSE,NA,NA,drought,6132,30,%
+Peguero_2021a_1,Arthropods,abundance,berlese funnel,November,Autumn,TRUE,TRUE,FALSE,NA,NA,drought,6132,30,%
+Peguero_2021a_1,Arthropods,abundance,berlese funnel,April,Spring,TRUE,TRUE,FALSE,NA,NA,drought,6132,30,%
+Peguero_2021a_1,Mesofauna,community composition,berlese funnel,NA,NA,FALSE,TRUE,FALSE,NA,NA,drought,6132,30,%
+Santonja_2017a_1,Mesofauna,abundance,tullgren funnel ,June,Summer,TRUE,TRUE,TRUE,NA,NA,drought,730,34.25,%
+Santonja_2017a_1,Mesofauna,abundance,tullgren funnel ,October,Autumn,TRUE,TRUE,TRUE,NA,NA,drought,730,34.25,%
+Santonja_2017a_1,Mesofauna,abundance,tullgren funnel ,February,Winter,TRUE,TRUE,TRUE,NA,NA,drought,730,34.25,%
+Santonja_2017a_1,Mesofauna,abundance,tullgren funnel ,June,Summer,TRUE,TRUE,TRUE,NA,NA,drought,730,34.25,%
+Santonja_2017a_1,Mesofauna,abundance,tullgren funnel ,October,Autumn,TRUE,TRUE,TRUE,NA,NA,drought,730,34.25,%
+Santonja_2017a_1,Mesofauna,abundance,tullgren funnel ,February,Winter,TRUE,TRUE,TRUE,NA,NA,drought,730,34.25,%
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,August,Summer,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,September,Autumn,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,October,Autumn,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,November,Autumn,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,December,Winter,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,January,Winter,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,February,Winter,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,March,Spring,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,April,Spring,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,May,Spring,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,June,Summer,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,July,Summer,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,August,Summer,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,September,Autumn,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,October,Autumn,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,November,Autumn,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,December,Winter,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,January,Winter,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,February,Winter,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,March,Spring,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,April,Spring,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,May,Spring,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,June,Summer,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,July,Summer,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,August,Summer,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,September,Autumn,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,October,Autumn,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,November,Autumn,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,December,Winter,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,January,Winter,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,February,Winter,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,March,Spring,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,April,Spring,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,May,Spring,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,June,Summer,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,July,Summer,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,August,Summer,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,September,Autumn,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,October,Autumn,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,November,Autumn,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,December,Winter,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,January,Winter,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,February,Winter,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,March,Spring,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,April,Spring,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,May,Spring,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,June,Summer,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,July,Summer,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,August,Summer,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,September,Autumn,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,October,Autumn,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,November,Autumn,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,December,Winter,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,January,Winter,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,February,Winter,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,March,Spring,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,April,Spring,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,May,Spring,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,June,Summer,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,July,Summer,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,August,Summer,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,September,Autumn,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,October,Autumn,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,November,Autumn,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,December,Winter,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,January,Winter,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Eggleton_2009a_1,Lumbricidae,abundance,hand sorting,February,Winter,TRUE,FALSE,TRUE,225,10,drought,NA,NA,NA
+Williams_2014a_1,Coleoptera,abundance,pitfall traps,May,Spring,TRUE,TRUE,TRUE,78.54,NA,drought,4470,33,%
+Williams_2014a_1,Coleoptera,abundance,pitfall traps,July,Summer,TRUE,TRUE,TRUE,78.54,NA,drought,4470,33,%
+Williams_2014a_1,Coleoptera,abundance,pitfall traps,September,Autumn,TRUE,TRUE,TRUE,78.54,NA,drought,4470,33,%
+Williams_2014a_1,Coleoptera,beta diversity,pitfall traps,May,Spring,TRUE,FALSE,TRUE,78.54,NA,drought,4470,33,%
+Williams_2014a_1,Coleoptera,beta diversity,pitfall traps,July,Summer,TRUE,FALSE,TRUE,78.54,NA,drought,4470,33,%
+Williams_2014a_1,Coleoptera,beta diversity,pitfall traps,September,Autumn,TRUE,FALSE,TRUE,78.54,NA,drought,4470,33,%
+Williams_2014a_1,Coleoptera,evenness,pitfall traps,May,Spring,TRUE,TRUE,TRUE,78.54,NA,drought,4470,33,%
+Williams_2014a_1,Coleoptera,evenness,pitfall traps,July,Summer,TRUE,TRUE,TRUE,78.54,NA,drought,4470,33,%
+Williams_2014a_1,Coleoptera,evenness,pitfall traps,September,Autumn,TRUE,TRUE,TRUE,78.54,NA,drought,4470,33,%
+Williams_2014a_1,Coleoptera,alpha diversity,pitfall traps,May,Spring,TRUE,TRUE,TRUE,78.54,NA,drought,4470,33,%
+Williams_2014a_1,Coleoptera,alpha diversity,pitfall traps,July,Summer,TRUE,TRUE,TRUE,78.54,NA,drought,4470,33,%
+Williams_2014a_1,Coleoptera,alpha diversity,pitfall traps,September,Autumn,TRUE,TRUE,TRUE,78.54,NA,drought,4470,33,%
+Williams_2014a_1,Acari,abundance,tullgren funnel ,NA,NA,TRUE,TRUE,TRUE,19.63,4,drought,4470,33,%
+Ashton_2019a_1,Isoptera,abundance,visual observation ,June,Dry season,TRUE,TRUE,FALSE,144,10,drought,608,-1.047648903,SPI
+Lindberg_2006a_1,Oribatida,abundance,tullgren funnel,October,Autumn,TRUE,TRUE,TRUE,100,10,drought,153,70,%
+Lindberg_2006a_1,Oribatida,abundance,tullgren funnel,October,Autumn,TRUE,TRUE,TRUE,100,10,drought,153,70,%
+Lindberg_2006a_1,Oribatida,abundance,tullgren funnel,December,Winter,TRUE,TRUE,TRUE,100,10,drought,153,70,%
+Lindberg_2006a_1,Oribatida,abundance,tullgren funnel,October,Autumn,TRUE,TRUE,TRUE,100,10,drought,153,70,%
+Lindberg_2006a_1,Collembola,abundance,tullgren funnel,October,Autumn,TRUE,TRUE,TRUE,100,10,drought,153,70,%
+Lindberg_2006a_1,Collembola,abundance,tullgren funnel,October,Autumn,TRUE,TRUE,TRUE,100,10,drought,153,70,%
+Lindberg_2006a_1,Collembola,abundance,tullgren funnel,December,Winter,TRUE,TRUE,TRUE,100,10,drought,153,70,%
+Lindberg_2006a_1,Collembola,abundance,tullgren funnel,October,Autumn,TRUE,TRUE,TRUE,100,10,drought,153,70,%
+Lindberg_2006a_1,Mesostigmata,abundance,tullgren funnel,October,Autumn,TRUE,TRUE,TRUE,100,10,drought,153,70,%
+Lindberg_2006a_1,Mesostigmata,abundance,tullgren funnel,October,Autumn,TRUE,TRUE,TRUE,100,10,drought,153,70,%
+Lindberg_2006a_1,Mesostigmata,abundance,tullgren funnel,December,Winter,TRUE,TRUE,TRUE,100,10,drought,153,70,%
+Lindberg_2006a_1,Mesostigmata,abundance,tullgren funnel,October,Autumn,TRUE,TRUE,TRUE,100,10,drought,153,70,%
+Lindberg_2006a_1,Oribatida,alpha diversity,tullgren funnel,October,Autumn,TRUE,TRUE,TRUE,100,10,drought,153,70,%
+Lindberg_2006a_1,Oribatida,alpha diversity,tullgren funnel,October,Autumn,TRUE,TRUE,TRUE,100,10,drought,153,70,%
+Lindberg_2006a_1,Oribatida,alpha diversity,tullgren funnel,December,Winter,TRUE,TRUE,TRUE,100,10,drought,153,70,%
+Lindberg_2006a_1,Oribatida,alpha diversity,tullgren funnel,October,Autumn,TRUE,TRUE,TRUE,100,10,drought,153,70,%
+Lindberg_2006a_1,Collembola,alpha diversity,tullgren funnel,October,Autumn,TRUE,TRUE,TRUE,100,10,drought,153,70,%
+Lindberg_2006a_1,Collembola,alpha diversity,tullgren funnel,October,Autumn,TRUE,TRUE,TRUE,100,10,drought,153,70,%
+Lindberg_2006a_1,Collembola,alpha diversity,tullgren funnel,December,Winter,TRUE,TRUE,TRUE,100,10,drought,153,70,%
+Lindberg_2006a_1,Collembola,alpha diversity,tullgren funnel,October,Autumn,TRUE,TRUE,TRUE,100,10,drought,153,70,%
+Lindberg_2006a_1,Mesostigmata,alpha diversity,tullgren funnel,October,Autumn,TRUE,TRUE,TRUE,100,10,drought,153,70,%
+Lindberg_2006a_1,Mesostigmata,alpha diversity,tullgren funnel,October,Autumn,TRUE,TRUE,TRUE,100,10,drought,153,70,%
+Lindberg_2006a_1,Mesostigmata,alpha diversity,tullgren funnel,December,Winter,TRUE,TRUE,TRUE,100,10,drought,153,70,%
+Lindberg_2006a_1,Mesostigmata,alpha diversity,tullgren funnel,October,Autumn,TRUE,TRUE,TRUE,100,10,drought,153,70,%
+Lindberg_2006a_1,Oribatida,community composition,tullgren funnel,October,Autumn,FALSE,TRUE,FALSE,100,10,drought,153,70,%
+Lindberg_2006a_1,Oribatida,community composition,tullgren funnel,October,Autumn,FALSE,TRUE,FALSE,100,10,drought,153,70,%
+Lindberg_2006a_1,Oribatida,community composition,tullgren funnel,December,Winter,FALSE,TRUE,FALSE,100,10,drought,153,70,%
+Lindberg_2006a_1,Oribatida,community composition,tullgren funnel,October,Autumn,FALSE,TRUE,FALSE,100,10,drought,153,70,%
+Lindberg_2006a_1,Collembola,community composition,tullgren funnel,October,Autumn,FALSE,TRUE,FALSE,100,10,drought,153,70,%
+Lindberg_2006a_1,Collembola,community composition,tullgren funnel,October,Autumn,FALSE,TRUE,FALSE,100,10,drought,153,70,%
+Lindberg_2006a_1,Collembola,community composition,tullgren funnel,December,Winter,FALSE,TRUE,FALSE,100,10,drought,153,70,%
+Lindberg_2006a_1,Collembola,community composition,tullgren funnel,October,Autumn,FALSE,TRUE,FALSE,100,10,drought,153,70,%
+Lindberg_2006a_1,Mesostigmata,community composition,tullgren funnel,October,Autumn,FALSE,TRUE,FALSE,100,10,drought,153,70,%
+Lindberg_2006a_1,Mesostigmata,community composition,tullgren funnel,October,Autumn,FALSE,TRUE,FALSE,100,10,drought,153,70,%
+Lindberg_2006a_1,Mesostigmata,community composition,tullgren funnel,December,Winter,FALSE,TRUE,FALSE,100,10,drought,153,70,%
+Lindberg_2006a_1,Mesostigmata,community composition,tullgren funnel,October,Autumn,FALSE,TRUE,FALSE,100,10,drought,153,70,%
+Wehner_2021a_1,Oribatida,abundance,kempson heat extractor,April,Spring,TRUE,TRUE,TRUE,19.63,NA,drought,NA,52.66666667,%
+Wehner_2021a_1,Oribatida,abundance,kempson heat extractor,May,Spring,TRUE,TRUE,TRUE,19.63,NA,drought,NA,52.66666667,%
+Wehner_2021a_1,Oribatida,abundance,kempson heat extractor,June,Spring,TRUE,TRUE,TRUE,19.63,NA,drought,NA,52.66666667,%
+Wehner_2021a_1,Oribatida,abundance,kempson heat extractor,July,Spring,TRUE,TRUE,TRUE,19.63,NA,drought,NA,52.66666667,%
+Wehner_2021a_1,Oribatida,abundance,kempson heat extractor,August,Spring,TRUE,TRUE,TRUE,19.63,NA,drought,NA,52.66666667,%
+Wehner_2021a_1,Oribatida,abundance,kempson heat extractor,September,Spring,TRUE,TRUE,TRUE,19.63,NA,drought,NA,52.66666667,%
+Wehner_2021a_1,Oribatida,abundance,kempson heat extractor,April,Spring,TRUE,TRUE,TRUE,400,NA,drought,NA,52.66666667,%
+Wehner_2021a_1,Oribatida,abundance,kempson heat extractor,May,Spring,TRUE,TRUE,TRUE,400,NA,drought,NA,52.66666667,%
+Wehner_2021a_1,Oribatida,abundance,kempson heat extractor,June,Spring,TRUE,TRUE,TRUE,400,NA,drought,NA,52.66666667,%
+Wehner_2021a_1,Oribatida,abundance,kempson heat extractor,July,Spring,TRUE,TRUE,TRUE,400,NA,drought,NA,52.66666667,%
+Wehner_2021a_1,Oribatida,abundance,kempson heat extractor,August,Spring,TRUE,TRUE,TRUE,400,NA,drought,NA,52.66666667,%
+Wehner_2021a_1,Oribatida,abundance,kempson heat extractor,September,Spring,TRUE,TRUE,TRUE,400,NA,drought,NA,52.66666667,%
+Wehner_2021a_1,Oribatida,alpha diversity,kempson heat extractor,April,Spring,TRUE,TRUE,TRUE,19.63,NA,drought,NA,52.66666667,%
+Wehner_2021a_1,Oribatida,alpha diversity,kempson heat extractor,May,Spring,TRUE,TRUE,TRUE,19.63,NA,drought,NA,52.66666667,%
+Wehner_2021a_1,Oribatida,alpha diversity,kempson heat extractor,June,Spring,TRUE,TRUE,TRUE,19.63,NA,drought,NA,52.66666667,%
+Wehner_2021a_1,Oribatida,alpha diversity,kempson heat extractor,July,Spring,TRUE,TRUE,TRUE,19.63,NA,drought,NA,52.66666667,%
+Wehner_2021a_1,Oribatida,alpha diversity,kempson heat extractor,August,Spring,TRUE,TRUE,TRUE,19.63,NA,drought,NA,52.66666667,%
+Wehner_2021a_1,Oribatida,alpha diversity,kempson heat extractor,September,Spring,TRUE,TRUE,TRUE,19.63,NA,drought,NA,52.66666667,%
+Wehner_2021a_1,Oribatida,alpha diversity,kempson heat extractor,April,Spring,TRUE,TRUE,TRUE,400,NA,drought,NA,52.66666667,%
+Wehner_2021a_1,Oribatida,alpha diversity,kempson heat extractor,May,Spring,TRUE,TRUE,TRUE,400,NA,drought,NA,52.66666667,%
+Wehner_2021a_1,Oribatida,alpha diversity,kempson heat extractor,June,Spring,TRUE,TRUE,TRUE,400,NA,drought,NA,52.66666667,%
+Wehner_2021a_1,Oribatida,alpha diversity,kempson heat extractor,July,Spring,TRUE,TRUE,TRUE,400,NA,drought,NA,52.66666667,%
+Wehner_2021a_1,Oribatida,alpha diversity,kempson heat extractor,August,Spring,TRUE,TRUE,TRUE,400,NA,drought,NA,52.66666667,%
+Wehner_2021a_1,Oribatida,alpha diversity,kempson heat extractor,September,Spring,TRUE,TRUE,TRUE,400,NA,drought,NA,52.66666667,%
+Lensing_2005a_1,Collembola,abundance,pitfall traps,August,Summer,TRUE,TRUE,TRUE,63.62,NA,drought,58,100,%
+Lensing_2005a_1,Collembola,abundance,pitfall traps,August,Summer,TRUE,TRUE,TRUE,63.62,NA,drought,58,100,%
+Lensing_2005a_1,Collembola,abundance,pitfall traps,August,Summer,TRUE,TRUE,TRUE,63.62,NA,drought,58,100,%
+Lensing_2005a_1,Collembola,abundance,pitfall traps,September,Summer,TRUE,TRUE,TRUE,63.62,NA,drought,58,100,%
+Lensing_2005a_1,Araneida,abundance,pitfall traps,August,Summer,TRUE,TRUE,TRUE,63.62,NA,drought,58,100,%
+Lensing_2005a_1,Araneida,abundance,pitfall traps,August,Summer,TRUE,TRUE,TRUE,63.62,NA,drought,58,100,%
+Lensing_2005a_1,Araneida,abundance,pitfall traps,August,Summer,TRUE,TRUE,TRUE,63.62,NA,drought,58,100,%
+Lensing_2005a_1,Araneida,abundance,pitfall traps,September,Summer,TRUE,TRUE,TRUE,63.62,NA,drought,58,100,%
+Lensing_2005a_1,Collembola,abundance,pitfall traps,August,Summer,TRUE,TRUE,TRUE,63.62,NA,precipication increases,58,100,%
+Lensing_2005a_1,Collembola,abundance,pitfall traps,August,Summer,TRUE,TRUE,TRUE,63.62,NA,precipication increases,58,100,%
+Lensing_2005a_1,Collembola,abundance,pitfall traps,August,Summer,TRUE,TRUE,TRUE,63.62,NA,precipication increases,58,100,%
+Lensing_2005a_1,Collembola,abundance,pitfall traps,September,Summer,TRUE,TRUE,TRUE,63.62,NA,precipication increases,58,100,%
+Lensing_2005a_1,Araneida,abundance,pitfall traps,August,Summer,TRUE,TRUE,TRUE,63.62,NA,precipication increases,58,100,%
+Lensing_2005a_1,Araneida,abundance,pitfall traps,August,Summer,TRUE,TRUE,TRUE,63.62,NA,precipication increases,58,100,%
+Lensing_2005a_1,Araneida,abundance,pitfall traps,August,Summer,TRUE,TRUE,TRUE,63.62,NA,precipication increases,58,100,%
+Lensing_2005a_1,Araneida,abundance,pitfall traps,September,Summer,TRUE,TRUE,TRUE,63.62,NA,precipication increases,58,100,%
+Tsiafouli_2018a_1,Acari,abundance,NA ,November,Autumn,TRUE,TRUE,TRUE,63.62,NA,drought,61,100,%
+Tsiafouli_2018a_1,Collembola,abundance,NA ,November,Autumn,TRUE,TRUE,TRUE,63.62,NA,drought,61,100,%
+Kirichenko-Babko_2020a_1,Carabidae,abundance,pitfall traps,January,Winter,TRUE,TRUE,FALSE,63.62,NA,drought,730,57.97888762,%
+Kirichenko-Babko_2020a_1,Carabidae,abundance,pitfall traps,February,Winter,TRUE,TRUE,FALSE,63.62,NA,drought,730,57.97888762,%
+Kirichenko-Babko_2020a_1,Carabidae,abundance,pitfall traps,March,Spring,TRUE,TRUE,FALSE,63.62,NA,drought,730,57.97888762,%
+Kirichenko-Babko_2020a_1,Carabidae,abundance,pitfall traps,April,Spring,TRUE,TRUE,FALSE,63.62,NA,drought,730,57.97888762,%
+Kirichenko-Babko_2020a_1,Carabidae,abundance,pitfall traps,May,Spring,TRUE,TRUE,FALSE,63.62,NA,drought,730,57.97888762,%
+Kirichenko-Babko_2020a_1,Carabidae,abundance,pitfall traps,June,Summer,TRUE,TRUE,FALSE,63.62,NA,drought,730,57.97888762,%
+Kirichenko-Babko_2020a_1,Carabidae,abundance,pitfall traps,July,Summer,TRUE,TRUE,FALSE,63.62,NA,drought,730,57.97888762,%
+Kirichenko-Babko_2020a_1,Carabidae,abundance,pitfall traps,August,Summer,TRUE,TRUE,FALSE,63.62,NA,drought,730,57.97888762,%
+Kirichenko-Babko_2020a_1,Carabidae,abundance,pitfall traps,September,Autumn,TRUE,TRUE,FALSE,63.62,NA,drought,730,57.97888762,%
+Kirichenko-Babko_2020a_1,Carabidae,abundance,pitfall traps,October,Autumn,TRUE,TRUE,FALSE,63.62,NA,drought,730,57.97888762,%
+Kirichenko-Babko_2020a_1,Carabidae,abundance,pitfall traps,November,Autumn,TRUE,TRUE,FALSE,63.62,NA,drought,730,57.97888762,%
+Kirichenko-Babko_2020a_1,Carabidae,abundance,pitfall traps,December,Winter,TRUE,TRUE,FALSE,63.62,NA,drought,730,57.97888762,%
+Kirichenko-Babko_2020a_1,Carabidae,abundance,pitfall traps,January,Winter,TRUE,TRUE,FALSE,63.62,NA,drought,730,57.97888762,%
+Kirichenko-Babko_2020a_1,Carabidae,abundance,pitfall traps,February,Winter,TRUE,TRUE,FALSE,63.62,NA,drought,730,57.97888762,%
+Kirichenko-Babko_2020a_1,Carabidae,abundance,pitfall traps,March,Spring,TRUE,TRUE,FALSE,63.62,NA,drought,730,57.97888762,%
+Kirichenko-Babko_2020a_1,Carabidae,abundance,pitfall traps,April,Spring,TRUE,TRUE,FALSE,63.62,NA,drought,730,57.97888762,%
+Kirichenko-Babko_2020a_1,Carabidae,abundance,pitfall traps,May,Spring,TRUE,TRUE,FALSE,63.62,NA,drought,730,57.97888762,%
+Kirichenko-Babko_2020a_1,Carabidae,abundance,pitfall traps,June,Summer,TRUE,TRUE,FALSE,63.62,NA,drought,730,57.97888762,%
+Kirichenko-Babko_2020a_1,Carabidae,abundance,pitfall traps,July,Summer,TRUE,TRUE,FALSE,63.62,NA,drought,730,57.97888762,%
+Kirichenko-Babko_2020a_1,Carabidae,abundance,pitfall traps,August,Summer,TRUE,TRUE,FALSE,63.62,NA,drought,730,57.97888762,%
+Kirichenko-Babko_2020a_1,Carabidae,abundance,pitfall traps,September,Autumn,TRUE,TRUE,FALSE,63.62,NA,drought,730,57.97888762,%
+Kirichenko-Babko_2020a_1,Carabidae,abundance,pitfall traps,October,Autumn,TRUE,TRUE,FALSE,63.62,NA,drought,730,57.97888762,%
+Kirichenko-Babko_2020a_1,Carabidae,abundance,pitfall traps,November,Autumn,TRUE,TRUE,FALSE,63.62,NA,drought,730,57.97888762,%
+Kirichenko-Babko_2020a_1,Carabidae,abundance,pitfall traps,December,Winter,TRUE,TRUE,FALSE,63.62,NA,drought,730,57.97888762,%
+Kirichenko-Babko_2020a_1,Carabidae,community composition,pitfall traps,December,Winter,TRUE,TRUE,FALSE,63.62,NA,drought,730,57.97888762,%
+Landesman_2011a_1,Nematoda,abundance,Cobb's decanting and sieving method,September,Autumn,TRUE,TRUE,TRUE,NA,3,drought,365,100,%
+Landesman_2011a_1,Nematoda,abundance,Cobb's decanting and sieving method,September,Autumn,TRUE,TRUE,TRUE,NA,3,precipication increases,365,100,%
+Aupic-Samain_2021a_1,Collembola,abundance,tullgren funnel,December,Winter,TRUE,TRUE,TRUE,400,NA,drought,720,26.15473441,%
+Aupic-Samain_2021a_1,Oribatida,abundance,tullgren funnel,December,Winter,TRUE,TRUE,TRUE,400,NA,drought,720,26.15473441,%
+Aupic-Samain_2021a_1,Arthropods,abundance,tullgren funnel,December,Winter,TRUE,TRUE,TRUE,400,NA,drought,720,26.15473441,%
+Aupic-Samain_2021a_2,Collembola,abundance,tullgren funnel,December,Winter,TRUE,TRUE,TRUE,400,NA,drought,720,27.78940758,%
+Aupic-Samain_2021a_2,Oribatida,abundance,tullgren funnel,December,Winter,TRUE,TRUE,TRUE,400,NA,drought,720,27.78940758,%
+Aupic-Samain_2021a_2,Arthropods,abundance,tullgren funnel,December,Winter,TRUE,TRUE,TRUE,400,NA,drought,720,27.78940758,%
+Aupic-Samain_2021a_3,Collembola,abundance,tullgren funnel,December,Winter,TRUE,TRUE,TRUE,400,NA,drought,720,27.00826446,%
+Aupic-Samain_2021a_3,Oribatida,abundance,tullgren funnel,December,Winter,TRUE,TRUE,TRUE,400,NA,drought,720,27.00826446,%
+Aupic-Samain_2021a_3,Arthropods,abundance,tullgren funnel,December,Winter,TRUE,TRUE,TRUE,400,NA,drought,720,27.00826446,%
+Taylor_2004a_1,Nematoda,abundance,O'Connor wet funnel extraction,October,Autumn,TRUE,TRUE,TRUE,625,NA,drought,92,40,%
+Taylor_2004a_1,Nematoda,abundance,O'Connor wet funnel extraction,November,Autumn,TRUE,TRUE,TRUE,625,NA,drought,92,40,%
+Taylor_2004a_1,Nematoda,abundance,O'Connor wet funnel extraction,December,Winter,TRUE,TRUE,TRUE,625,NA,drought,92,40,%
+Taylor_2004a_1,Collembola,abundance,high-gradient canister,October,Autumn,FALSE,TRUE,FALSE,625,NA,drought,92,40,%
+Taylor_2004a_1,Collembola,abundance,high-gradient canister,November,Autumn,FALSE,TRUE,FALSE,625,NA,drought,92,40,%
+Taylor_2004a_1,Collembola,abundance,high-gradient canister,December,Winter,FALSE,TRUE,FALSE,625,NA,drought,92,40,%
+Taylor_2004a_1,Acari,abundance,high-gradient canister,October,Autumn,FALSE,TRUE,FALSE,625,NA,drought,92,40,%
+Taylor_2004a_1,Acari,abundance,high-gradient canister,November,Autumn,FALSE,TRUE,FALSE,625,NA,drought,92,40,%
+Taylor_2004a_1,Acari,abundance,high-gradient canister,December,Winter,FALSE,TRUE,FALSE,625,NA,drought,92,40,%
+Krashevska_2012a_1,Protista,abundance,NA ,September,NA,TRUE,TRUE,TRUE,19.63,5,drought,457,100,%
+Krashevska_2012a_2,Protista,abundance,NA ,September,NA,TRUE,TRUE,TRUE,19.63,5,drought,457,100,%
+Krashevska_2012a_3,Protista,abundance,NA ,September,NA,TRUE,TRUE,TRUE,19.63,5,drought,457,100,%
+Wise_2019a_1,Collembola,abundance,kempson heat extractor,November,Autumn,TRUE,TRUE,TRUE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Collembola,abundance,kempson heat extractor,June,Summer,TRUE,TRUE,TRUE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Collembola,abundance,kempson heat extractor,October,Autumn,TRUE,TRUE,TRUE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Collembola,abundance,kempson heat extractor,July,Summer,TRUE,TRUE,TRUE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Collembola,abundance,kempson heat extractor,November,Autumn,TRUE,TRUE,TRUE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Collembola,abundance,kempson heat extractor,June,Summer,TRUE,TRUE,TRUE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Collembola,abundance,kempson heat extractor,August,Summer,TRUE,TRUE,TRUE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Collembola,abundance,kempson heat extractor,October,Autumn,TRUE,TRUE,TRUE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Araneida,abundance,kempson heat extractor,November,Autumn,TRUE,TRUE,TRUE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Araneida,abundance,kempson heat extractor,June,Summer,TRUE,TRUE,TRUE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Araneida,abundance,kempson heat extractor,October,Autumn,TRUE,TRUE,TRUE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Araneida,abundance,kempson heat extractor,July,Summer,TRUE,TRUE,TRUE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Araneida,abundance,kempson heat extractor,November,Autumn,TRUE,TRUE,TRUE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Araneida,abundance,kempson heat extractor,June,Summer,TRUE,TRUE,TRUE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Araneida,abundance,kempson heat extractor,August,Summer,TRUE,TRUE,TRUE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Araneida,abundance,kempson heat extractor,October,Autumn,TRUE,TRUE,TRUE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Acari,abundance,kempson heat extractor,November,Autumn,TRUE,TRUE,TRUE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Acari,abundance,kempson heat extractor,June,Summer,TRUE,TRUE,TRUE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Acari,abundance,kempson heat extractor,October,Autumn,TRUE,TRUE,TRUE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Acari,abundance,kempson heat extractor,July,Summer,TRUE,TRUE,TRUE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Acari,abundance,kempson heat extractor,November,Autumn,TRUE,TRUE,TRUE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Acari,abundance,kempson heat extractor,June,Summer,TRUE,TRUE,TRUE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Acari,abundance,kempson heat extractor,August,Summer,TRUE,TRUE,TRUE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Acari,abundance,kempson heat extractor,October,Autumn,TRUE,TRUE,TRUE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Arthropods,abundance,kempson heat extractor,November,Autumn,TRUE,TRUE,TRUE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Arthropods,abundance,kempson heat extractor,June,Summer,TRUE,TRUE,TRUE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Arthropods,abundance,kempson heat extractor,October,Autumn,TRUE,TRUE,TRUE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Arthropods,abundance,kempson heat extractor,July,Summer,TRUE,TRUE,TRUE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Arthropods,abundance,kempson heat extractor,November,Autumn,TRUE,TRUE,TRUE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Arthropods,abundance,kempson heat extractor,June,Summer,TRUE,TRUE,TRUE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Arthropods,abundance,kempson heat extractor,August,Summer,TRUE,TRUE,TRUE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Arthropods,abundance,kempson heat extractor,October,Autumn,TRUE,TRUE,TRUE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Arthropods,community composition,kempson heat extractor,November,Autumn,FALSE,TRUE,FALSE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Arthropods,community composition,kempson heat extractor,June,Summer,FALSE,TRUE,FALSE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Arthropods,community composition,kempson heat extractor,October,Autumn,FALSE,TRUE,FALSE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Arthropods,community composition,kempson heat extractor,July,Summer,FALSE,TRUE,FALSE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Arthropods,community composition,kempson heat extractor,November,Autumn,FALSE,TRUE,FALSE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Arthropods,community composition,kempson heat extractor,June,Summer,FALSE,TRUE,FALSE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Arthropods,community composition,kempson heat extractor,August,Summer,FALSE,TRUE,FALSE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Arthropods,community composition,kempson heat extractor,October,Autumn,FALSE,TRUE,FALSE,0.05,NA,drought,1211,30,%
+Wise_2019a_1,Collembola,abundance,kempson heat extractor,November,Autumn,TRUE,TRUE,TRUE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Collembola,abundance,kempson heat extractor,June,Summer,TRUE,TRUE,TRUE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Collembola,abundance,kempson heat extractor,October,Autumn,TRUE,TRUE,TRUE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Collembola,abundance,kempson heat extractor,July,Summer,TRUE,TRUE,TRUE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Collembola,abundance,kempson heat extractor,November,Autumn,TRUE,TRUE,TRUE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Collembola,abundance,kempson heat extractor,June,Summer,TRUE,TRUE,TRUE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Collembola,abundance,kempson heat extractor,August,Summer,TRUE,TRUE,TRUE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Collembola,abundance,kempson heat extractor,October,Autumn,TRUE,TRUE,TRUE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Araneida,abundance,kempson heat extractor,November,Autumn,TRUE,TRUE,TRUE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Araneida,abundance,kempson heat extractor,June,Summer,TRUE,TRUE,TRUE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Araneida,abundance,kempson heat extractor,October,Autumn,TRUE,TRUE,TRUE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Araneida,abundance,kempson heat extractor,July,Summer,TRUE,TRUE,TRUE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Araneida,abundance,kempson heat extractor,November,Autumn,TRUE,TRUE,TRUE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Araneida,abundance,kempson heat extractor,June,Summer,TRUE,TRUE,TRUE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Araneida,abundance,kempson heat extractor,August,Summer,TRUE,TRUE,TRUE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Araneida,abundance,kempson heat extractor,October,Autumn,TRUE,TRUE,TRUE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Acari,abundance,kempson heat extractor,November,Autumn,TRUE,TRUE,TRUE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Acari,abundance,kempson heat extractor,June,Summer,TRUE,TRUE,TRUE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Acari,abundance,kempson heat extractor,October,Autumn,TRUE,TRUE,TRUE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Acari,abundance,kempson heat extractor,July,Summer,TRUE,TRUE,TRUE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Acari,abundance,kempson heat extractor,November,Autumn,TRUE,TRUE,TRUE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Acari,abundance,kempson heat extractor,June,Summer,TRUE,TRUE,TRUE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Acari,abundance,kempson heat extractor,August,Summer,TRUE,TRUE,TRUE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Acari,abundance,kempson heat extractor,October,Autumn,TRUE,TRUE,TRUE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Arthropods,abundance,kempson heat extractor,November,Autumn,TRUE,TRUE,TRUE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Arthropods,abundance,kempson heat extractor,June,Summer,TRUE,TRUE,TRUE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Arthropods,abundance,kempson heat extractor,October,Autumn,TRUE,TRUE,TRUE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Arthropods,abundance,kempson heat extractor,July,Summer,TRUE,TRUE,TRUE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Arthropods,abundance,kempson heat extractor,November,Autumn,TRUE,TRUE,TRUE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Arthropods,abundance,kempson heat extractor,June,Summer,TRUE,TRUE,TRUE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Arthropods,abundance,kempson heat extractor,August,Summer,TRUE,TRUE,TRUE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Arthropods,abundance,kempson heat extractor,October,Autumn,TRUE,TRUE,TRUE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Arthropods,community composition,kempson heat extractor,November,Autumn,FALSE,TRUE,FALSE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Arthropods,community composition,kempson heat extractor,June,Summer,FALSE,TRUE,FALSE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Arthropods,community composition,kempson heat extractor,October,Autumn,FALSE,TRUE,FALSE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Arthropods,community composition,kempson heat extractor,July,Summer,FALSE,TRUE,FALSE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Arthropods,community composition,kempson heat extractor,November,Autumn,FALSE,TRUE,FALSE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Arthropods,community composition,kempson heat extractor,June,Summer,FALSE,TRUE,FALSE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Arthropods,community composition,kempson heat extractor,August,Summer,FALSE,TRUE,FALSE,0.05,NA,precipication increases,1211,30,%
+Wise_2019a_1,Arthropods,community composition,kempson heat extractor,October,Autumn,FALSE,TRUE,FALSE,0.05,NA,precipication increases,1211,30,%
+Kuperman_2002a_1,Collembola,abundance,NA ,April,Spring,TRUE,TRUE,TRUE,19.63,10,drought,NA,NA,NA
+Kuperman_2002a_1,Collembola,abundance,NA ,April,Spring,TRUE,TRUE,TRUE,19.63,10,drought,NA,NA,NA
+Kuperman_2002a_1,Collembola,abundance,NA ,April,Spring,TRUE,TRUE,TRUE,19.63,10,drought,NA,NA,NA
+Abbott_1984a_1,Araneida,abundance,hand sorting,December,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,hand sorting,December,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,hand sorting,December,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,hand sorting,December,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,hand sorting,December,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,hand sorting,December,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,hand sorting,December,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Araneida,abundance,hand sorting,February,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,hand sorting,February,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,hand sorting,February,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,hand sorting,February,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,hand sorting,February,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,hand sorting,February,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,hand sorting,February,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Araneida,abundance,hand sorting,April,Autumn,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,hand sorting,April,Autumn,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,hand sorting,April,Autumn,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,hand sorting,April,Autumn,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,hand sorting,April,Autumn,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,hand sorting,April,Autumn,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,hand sorting,April,Autumn,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Araneida,abundance,hand sorting,June,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,hand sorting,June,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,hand sorting,June,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,hand sorting,June,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,hand sorting,June,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,hand sorting,June,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,hand sorting,June,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Araneida,abundance,hand sorting,August,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,hand sorting,August,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,hand sorting,August,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,hand sorting,August,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,hand sorting,August,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,hand sorting,August,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,hand sorting,August,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Araneida,abundance,hand sorting,October,Spring,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,hand sorting,October,Spring,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,hand sorting,October,Spring,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,hand sorting,October,Spring,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,hand sorting,October,Spring,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,hand sorting,October,Spring,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,hand sorting,October,Spring,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Araneida,abundance,hand sorting,December,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,hand sorting,December,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,hand sorting,December,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,hand sorting,December,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,hand sorting,December,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,hand sorting,December,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,hand sorting,December,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Araneida,abundance,hand sorting,February,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,hand sorting,February,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,hand sorting,February,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,hand sorting,February,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,hand sorting,February,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,hand sorting,February,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,hand sorting,February,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Araneida,abundance,hand sorting,April,Autumn,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,hand sorting,April,Autumn,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,hand sorting,April,Autumn,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,hand sorting,April,Autumn,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,hand sorting,April,Autumn,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,hand sorting,April,Autumn,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,hand sorting,April,Autumn,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Araneida,abundance,hand sorting,June,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,hand sorting,June,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,hand sorting,June,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,hand sorting,June,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,hand sorting,June,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,hand sorting,June,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,hand sorting,June,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Araneida,abundance,hand sorting,August,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,hand sorting,August,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,hand sorting,August,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,hand sorting,August,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,hand sorting,August,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,hand sorting,August,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,hand sorting,August,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Araneida,abundance,hand sorting,October,Spring,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,hand sorting,October,Spring,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,hand sorting,October,Spring,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,hand sorting,October,Spring,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,hand sorting,October,Spring,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,hand sorting,October,Spring,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,hand sorting,October,Spring,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Araneida,abundance,hand sorting,December,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,hand sorting,December,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,hand sorting,December,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,hand sorting,December,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,hand sorting,December,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,hand sorting,December,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,hand sorting,December,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Araneida,abundance,hand sorting,February,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,hand sorting,February,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,hand sorting,February,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,hand sorting,February,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,hand sorting,February,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,hand sorting,February,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,hand sorting,February,Summer,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Araneida,abundance,hand sorting,April,Autumn,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,hand sorting,April,Autumn,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,hand sorting,April,Autumn,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,hand sorting,April,Autumn,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,hand sorting,April,Autumn,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,hand sorting,April,Autumn,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,hand sorting,April,Autumn,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Araneida,abundance,hand sorting,June,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,hand sorting,June,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,hand sorting,June,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,hand sorting,June,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,hand sorting,June,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,hand sorting,June,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,hand sorting,June,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Araneida,abundance,hand sorting,August,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,hand sorting,August,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,hand sorting,August,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,hand sorting,August,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,hand sorting,August,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,hand sorting,August,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,hand sorting,August,Winter,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Araneida,abundance,hand sorting,November,Spring,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,hand sorting,November,Spring,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,hand sorting,November,Spring,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,hand sorting,November,Spring,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,hand sorting,November,Spring,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,hand sorting,November,Spring,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,hand sorting,November,Spring,TRUE,TRUE,FALSE,88.25,5.5,fire,NA,780,kW m-1
+Abbott_1984a_1,Araneida,abundance,pitfall traps,December,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,pitfall traps,December,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,pitfall traps,December,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,pitfall traps,December,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,pitfall traps,December,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,pitfall traps,December,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,pitfall traps,December,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Araneida,abundance,pitfall traps,February,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,pitfall traps,February,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,pitfall traps,February,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,pitfall traps,February,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,pitfall traps,February,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,pitfall traps,February,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,pitfall traps,February,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Araneida,abundance,pitfall traps,April,Autumn,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,pitfall traps,April,Autumn,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,pitfall traps,April,Autumn,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,pitfall traps,April,Autumn,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,pitfall traps,April,Autumn,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,pitfall traps,April,Autumn,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,pitfall traps,April,Autumn,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Araneida,abundance,pitfall traps,June,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,pitfall traps,June,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,pitfall traps,June,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,pitfall traps,June,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,pitfall traps,June,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,pitfall traps,June,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,pitfall traps,June,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Araneida,abundance,pitfall traps,August,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,pitfall traps,August,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,pitfall traps,August,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,pitfall traps,August,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,pitfall traps,August,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,pitfall traps,August,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,pitfall traps,August,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Araneida,abundance,pitfall traps,October,Spring,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,pitfall traps,October,Spring,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,pitfall traps,October,Spring,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,pitfall traps,October,Spring,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,pitfall traps,October,Spring,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,pitfall traps,October,Spring,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,pitfall traps,October,Spring,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Araneida,abundance,pitfall traps,December,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,pitfall traps,December,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,pitfall traps,December,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,pitfall traps,December,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,pitfall traps,December,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,pitfall traps,December,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,pitfall traps,December,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Araneida,abundance,pitfall traps,February,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,pitfall traps,February,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,pitfall traps,February,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,pitfall traps,February,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,pitfall traps,February,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,pitfall traps,February,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,pitfall traps,February,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Araneida,abundance,pitfall traps,April,Autumn,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,pitfall traps,April,Autumn,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,pitfall traps,April,Autumn,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,pitfall traps,April,Autumn,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,pitfall traps,April,Autumn,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,pitfall traps,April,Autumn,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,pitfall traps,April,Autumn,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Araneida,abundance,pitfall traps,June,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,pitfall traps,June,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,pitfall traps,June,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,pitfall traps,June,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,pitfall traps,June,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,pitfall traps,June,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,pitfall traps,June,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Araneida,abundance,pitfall traps,August,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,pitfall traps,August,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,pitfall traps,August,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,pitfall traps,August,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,pitfall traps,August,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,pitfall traps,August,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,pitfall traps,August,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Araneida,abundance,pitfall traps,October,Spring,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,pitfall traps,October,Spring,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,pitfall traps,October,Spring,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,pitfall traps,October,Spring,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,pitfall traps,October,Spring,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,pitfall traps,October,Spring,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,pitfall traps,October,Spring,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Araneida,abundance,pitfall traps,December,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,pitfall traps,December,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,pitfall traps,December,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,pitfall traps,December,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,pitfall traps,December,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,pitfall traps,December,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,pitfall traps,December,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Araneida,abundance,pitfall traps,February,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,pitfall traps,February,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,pitfall traps,February,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,pitfall traps,February,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,pitfall traps,February,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,pitfall traps,February,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,pitfall traps,February,Summer,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Araneida,abundance,pitfall traps,April,Autumn,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,pitfall traps,April,Autumn,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,pitfall traps,April,Autumn,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,pitfall traps,April,Autumn,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,pitfall traps,April,Autumn,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,pitfall traps,April,Autumn,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,pitfall traps,April,Autumn,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Araneida,abundance,pitfall traps,June,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,pitfall traps,June,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,pitfall traps,June,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,pitfall traps,June,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,pitfall traps,June,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,pitfall traps,June,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,pitfall traps,June,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Araneida,abundance,pitfall traps,August,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,pitfall traps,August,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,pitfall traps,August,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,pitfall traps,August,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,pitfall traps,August,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,pitfall traps,August,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,pitfall traps,August,Winter,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Araneida,abundance,pitfall traps,November,Spring,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Pseudoscorpiones,abundance,pitfall traps,November,Spring,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Diplopoda,abundance,pitfall traps,November,Spring,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Chilipoda,abundance,pitfall traps,November,Spring,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isopoda,abundance,pitfall traps,November,Spring,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Isoptera,abundance,pitfall traps,November,Spring,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984a_1,Coleoptera,abundance,pitfall traps,November,Spring,TRUE,TRUE,FALSE,33.18,NA,fire,NA,780,kW m-1
+Abbott_1984b_1,Araneida,abundance,hand sorting,March,Autumn,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Megadrilacea,abundance,hand sorting,March,Autumn,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Diplopoda,abundance,hand sorting,March,Autumn,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Chilipoda,abundance,hand sorting,March,Autumn,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Pseudoscorpiones,abundance,hand sorting,March,Autumn,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Isopoda,abundance,hand sorting,March,Autumn,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Zygentoma ,abundance,hand sorting,March,Autumn,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Blattodea,abundance,hand sorting,March,Autumn,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Isoptera,abundance,hand sorting,March,Autumn,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Dermaptera,abundance,hand sorting,March,Autumn,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Coleoptera,abundance,hand sorting,March,Autumn,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Araneida,abundance,hand sorting,August,Winter,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Megadrilacea,abundance,hand sorting,August,Winter,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Diplopoda,abundance,hand sorting,August,Winter,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Chilipoda,abundance,hand sorting,August,Winter,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Pseudoscorpiones,abundance,hand sorting,August,Winter,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Isopoda,abundance,hand sorting,August,Winter,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Zygentoma ,abundance,hand sorting,August,Winter,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Blattodea,abundance,hand sorting,August,Winter,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Isoptera,abundance,hand sorting,August,Winter,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Dermaptera,abundance,hand sorting,August,Winter,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Coleoptera,abundance,hand sorting,August,Winter,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Araneida,abundance,hand sorting,November,Spring,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Megadrilacea,abundance,hand sorting,November,Spring,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Diplopoda,abundance,hand sorting,November,Spring,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Chilipoda,abundance,hand sorting,November,Spring,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Pseudoscorpiones,abundance,hand sorting,November,Spring,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Isopoda,abundance,hand sorting,November,Spring,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Zygentoma ,abundance,hand sorting,November,Spring,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Blattodea,abundance,hand sorting,November,Spring,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Isoptera,abundance,hand sorting,November,Spring,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Dermaptera,abundance,hand sorting,November,Spring,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Coleoptera,abundance,hand sorting,November,Spring,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Araneida,abundance,pitfall traps,March,Autumn,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Megadrilacea,abundance,pitfall traps,March,Autumn,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Diplopoda,abundance,pitfall traps,March,Autumn,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Chilipoda,abundance,pitfall traps,March,Autumn,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Pseudoscorpiones,abundance,pitfall traps,March,Autumn,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Isopoda,abundance,pitfall traps,March,Autumn,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Zygentoma ,abundance,pitfall traps,March,Autumn,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Blattodea,abundance,pitfall traps,March,Autumn,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Isoptera,abundance,pitfall traps,March,Autumn,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Dermaptera,abundance,pitfall traps,March,Autumn,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Coleoptera,abundance,pitfall traps,March,Autumn,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Araneida,abundance,pitfall traps,August,Winter,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Megadrilacea,abundance,pitfall traps,August,Winter,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Diplopoda,abundance,pitfall traps,August,Winter,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Chilipoda,abundance,pitfall traps,August,Winter,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Pseudoscorpiones,abundance,pitfall traps,August,Winter,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Isopoda,abundance,pitfall traps,August,Winter,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Zygentoma ,abundance,pitfall traps,August,Winter,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Blattodea,abundance,pitfall traps,August,Winter,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Isoptera,abundance,pitfall traps,August,Winter,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Dermaptera,abundance,pitfall traps,August,Winter,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Coleoptera,abundance,pitfall traps,August,Winter,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Araneida,abundance,pitfall traps,November,Spring,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Megadrilacea,abundance,pitfall traps,November,Spring,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Diplopoda,abundance,pitfall traps,November,Spring,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Chilipoda,abundance,pitfall traps,November,Spring,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Pseudoscorpiones,abundance,pitfall traps,November,Spring,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Isopoda,abundance,pitfall traps,November,Spring,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Zygentoma ,abundance,pitfall traps,November,Spring,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Blattodea,abundance,pitfall traps,November,Spring,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Isoptera,abundance,pitfall traps,November,Spring,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Dermaptera,abundance,pitfall traps,November,Spring,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Abbott_1984b_1,Coleoptera,abundance,pitfall traps,November,Spring,FALSE,TRUE,FALSE,22.06,5.5,fire,NA,NA,NA
+Alvarez_1993a_1,Mollusca,abundance,visual observation,March,Dry season,TRUE,TRUE,TRUE,8,NA,windthrow,NA,NA,NA
+Alvarez_1993a_1,Mollusca,abundance,visual observation,March,Dry season,TRUE,TRUE,TRUE,8,NA,windthrow,NA,NA,NA
+Antunes_2009a_1,Macroarthropods,abundance,pitfall traps,November,Autumn,TRUE,TRUE,TRUE,50.27,NA,fire,NA,NA,NA
+Antunes_2009a_1,Macroarthropods,abundance,pitfall traps,April,Autumn,TRUE,TRUE,TRUE,50.27,NA,fire,NA,NA,NA
+Antunes_2009a_1,Macroarthropods,alpha diversity,pitfall traps,November,Autumn,TRUE,TRUE,TRUE,50.27,NA,fire,NA,NA,NA
+Antunes_2009a_1,Macroarthropods,alpha diversity,pitfall traps,April,Autumn,TRUE,TRUE,TRUE,50.27,NA,fire,NA,NA,NA
+Antunes_2009a_1,Macroarthropods,evenness,pitfall traps,November,Autumn,TRUE,TRUE,TRUE,50.27,NA,fire,NA,NA,NA
+Antunes_2009a_1,Macroarthropods,evenness,pitfall traps,April,Autumn,TRUE,TRUE,TRUE,50.27,NA,fire,NA,NA,NA
+Antunes_2009a_1,Macroarthropods,community composition,pitfall traps,November,Autumn,FALSE,FALSE,FALSE,50.27,NA,fire,NA,NA,NA
+Antunes_2009a_1,Macroarthropods,community composition,pitfall traps,April,Autumn,FALSE,FALSE,FALSE,50.27,NA,fire,NA,NA,NA
+Anwar_2012a_1,Nematoda,abundance,baerman funnel,NA,NA,TRUE,TRUE,FALSE,NA,NA,pathogens,NA,NA,NA
+Apigian_2006a_1,Coleoptera,abundance,pitfall traps,,,TRUE,TRUE,TRUE,NA,NA,fire,NA,NA,NA
+Apigian_2006a_1,Araneida,abundance,pitfall traps,,,TRUE,TRUE,TRUE,NA,NA,fire,NA,NA,NA
+Aslam_2015a_1,Oribatida,abundance,tullgren funnel,October,Autumn,TRUE,TRUE,TRUE,50.27,10,fire,NA,NA,NA
+Aslam_2015a_1,Mesostigmata,abundance,tullgren funnel,October,Autumn,TRUE,TRUE,TRUE,50.27,10,fire,NA,NA,NA
+Aslam_2015a_1,Nematoda,abundance,tullgren funnel,October,Autumn,TRUE,TRUE,TRUE,50.27,10,fire,NA,NA,NA
+Athias-Binches_1987a_1,Mesostigmata,abundance,berlese funnel,,,TRUE,TRUE,FALSE,250,7,fire,NA,NA,NA
+Athias-Binches_1987a_1,Myriapoda ,abundance,berlese funnel,,,TRUE,TRUE,FALSE,250,7,fire,NA,NA,NA
+Athias-Binches_1987a_1,Dermaptera,abundance,pitfall traps,,,TRUE,TRUE,FALSE,NA,7,fire,NA,NA,NA
+Athias-Binches_1987a_1,Collembola,abundance,pitfall traps,,,TRUE,TRUE,FALSE,NA,7,fire,NA,NA,NA
+Athias-Binches_1987a_1,Coleoptera,abundance,pitfall traps,,,TRUE,TRUE,FALSE,NA,7,fire,NA,NA,NA
+Athias-Binches_1987a_1,Araneida,abundance,pitfall traps,,,TRUE,TRUE,FALSE,NA,7,fire,NA,NA,NA
+Athias-Binches_1987a_1,Pseudoscorpiones,abundance,pitfall traps,,,TRUE,TRUE,FALSE,NA,7,fire,NA,NA,NA
+Badejo_1994a_1,Acari,abundance,berlese funnel,,,TRUE,TRUE,TRUE,56.75,7.5,fire,NA,NA,NA
+Bakonyi_2007a_1,Nematoda,abundance,Cobb's decanting and sieving method,June,Summer,TRUE,TRUE,TRUE,3.14,10,drought,NA,NA,NA
+Bakonyi_2007a_1,Nematoda,alpha diversity,Cobb's decanting and sieving method,June,Summer,TRUE,TRUE,TRUE,3.14,10,drought,NA,NA,NA
+Bakonyi_2007a_1,Nematoda,community composition,Cobb's decanting and sieving method,June,Summer,FALSE,TRUE,FALSE,3.14,10,drought,NA,NA,NA
+Baretta_2007a_1,Megadrilacea,abundance,formol application,August,NA,TRUE,TRUE,TRUE,1,NA,fire,NA,NA,NA
+Baretta_2007a_1,Megadrilacea,abundance,excavated soil blocks,August,NA,TRUE,TRUE,TRUE,625,40,fire,NA,NA,NA
+Baretta_2007a_1,Megadrilacea,abundance,excavated soil blocks,August,NA,TRUE,TRUE,TRUE,1600,40,fire,NA,NA,NA
+Baretta_2007a_1,Megadrilacea,community composition,formol application,August,NA,FALSE,TRUE,FALSE,1,NA,fire,NA,NA,NA
+Baretta_2007a_1,Megadrilacea,community composition,excavated soil blocks,August,NA,FALSE,TRUE,FALSE,625,40,fire,NA,NA,NA
+Baretta_2007a_1,Megadrilacea,community composition,excavated soil blocks,August,NA,FALSE,TRUE,FALSE,1600,40,fire,NA,NA,NA
+Baretta_2007b_1,Araneida,abundance,excavated soil blocks,,,TRUE,TRUE,FALSE,625,30,fire,NA,NA,NA
+Baretta_2007b_1,Araneida,abundance,pitfall traps,,,TRUE,TRUE,FALSE,28.27,30,fire,NA,NA,NA
+Baretta_2007b_1,Araneida,community composition,excavated soil blocks,,,FALSE,TRUE,FALSE,625,30,fire,NA,NA,NA
+Baretta_2007b_1,Araneida,community composition,pitfall traps,,,FALSE,TRUE,FALSE,28.27,30,fire,NA,NA,NA
+Battigelli_1994a_1,Nematoda,abundance,baerman funnel,,,TRUE,TRUE,FALSE,20.428,100,windthrow,NA,NA,NA
+Battigelli_1994a_1,Rotifera,abundance,high-gradient canister,,,TRUE,TRUE,FALSE,20.428,100,windthrow,NA,NA,NA
+Battigelli_1994a_1,Mollusca,abundance,hand sorting,,,TRUE,TRUE,FALSE,900,7.5,windthrow,NA,NA,NA
+Battigelli_1994a_1,Enchytraeidae,abundance,baerman funnel,,,TRUE,TRUE,FALSE,20.428,100,windthrow,NA,NA,NA
+Battigelli_1994a_1,Tardigrada ,abundance,high-gradient canister,,,TRUE,TRUE,FALSE,20.428,100,windthrow,NA,NA,NA
+Battigelli_1994a_1,Acari,abundance,high-gradient canister,,,TRUE,TRUE,FALSE,20.428,100,windthrow,NA,NA,NA
+Battigelli_1994a_1,Araneida,abundance,hand sorting,,,TRUE,TRUE,FALSE,900,7.5,windthrow,NA,NA,NA
+Battigelli_1994a_1,Isopoda,abundance,hand sorting,,,TRUE,TRUE,FALSE,900,7.5,windthrow,NA,NA,NA
+Battigelli_1994a_1,Myriapoda ,abundance,high-gradient canister,,,TRUE,TRUE,FALSE,20.428,100,windthrow,NA,NA,NA
+Battigelli_1994a_1,Collembola,abundance,high-gradient canister,,,TRUE,TRUE,FALSE,20.428,100,windthrow,NA,NA,NA
+Battigelli_1994a_1,Diplura,abundance,hand sorting,,,TRUE,TRUE,FALSE,900,7.5,windthrow,NA,NA,NA
+Battigelli_1994a_1,Coleoptera,abundance,hand sorting,,,TRUE,TRUE,FALSE,900,7.5,windthrow,NA,NA,NA
+Berch_2007a_1,Acari,abundance,high-gradient canister,,,TRUE,TRUE,TRUE,15.9,6,fire,NA,NA,NA
+Berch_2007a_1,Collembola,abundance,high-gradient canister,,,TRUE,TRUE,TRUE,15.9,6,fire,NA,NA,NA
+Berch_2007a_1,Acari,alpha diversity,high-gradient canister,,,TRUE,TRUE,TRUE,15.9,6,fire,NA,NA,NA
+Berch_2007a_1,Collembola,alpha diversity,high-gradient canister,,,TRUE,TRUE,TRUE,15.9,6,fire,NA,NA,NA
+Sun_2020a_1,Nematoda,abundance,cotton wool filter method,August,NA,FALSE,TRUE,FALSE,19.63,10,precipication increases,62,25,%
+Chikoski_2006a_1,Acari,abundance,visual observation,,,TRUE,TRUE,TRUE,199.5,NA,precipication increases,NA,10,litres
+Chikoski_2006a_1,Collembola,abundance,visual observation,,,TRUE,TRUE,TRUE,199.5,NA,precipication increases,NA,10,litres
+Chikoski_2006a_1,Araneida,abundance,visual observation,,,TRUE,TRUE,TRUE,199.5,NA,precipication increases,NA,10,litres
+Chikoski_2006a_1,Coleoptera,abundance,visual observation,,,TRUE,TRUE,TRUE,199.5,NA,precipication increases,NA,10,litres
+Chikoski_2006a_1,Chilipoda,abundance,visual observation,,,TRUE,TRUE,TRUE,199.5,NA,precipication increases,NA,10,litres
+Chikoski_2006a_1,Diplura,abundance,visual observation,,,TRUE,TRUE,TRUE,199.5,NA,precipication increases,NA,10,litres
+Sohlenius_1984a_1,Nematoda,abundance,wet funnel method,,,TRUE,TRUE,TRUE,4.15,10,precipication increases,NA,NA,NA
+Sohlenius_1984a_1,Nematoda,alpha diversity,wet funnel method,,,TRUE,TRUE,TRUE,4.15,10,precipication increases,NA,NA,NA
+Sohlenius_1984a_1,Nematoda,community composition,wet funnel method,,,TRUE,TRUE,FALSE,4.15,10,precipication increases,NA,NA,NA
+Lindberg_2004a_1,Oribatida,abundance,tullgren funnel,September,Autumn,TRUE,TRUE,TRUE,100,5,precipication increases,4827,NA,NA
+Lindberg_2004a_1,Mesostigmata,abundance,tullgren funnel,September,Autumn,TRUE,TRUE,TRUE,100,5,precipication increases,4827,NA,NA
+Lindberg_2004a_1,Collembola,abundance,tullgren funnel,September,Autumn,TRUE,TRUE,TRUE,100,5,precipication increases,4827,NA,NA
+Lindberg_2004a_1,Macroarthropods,abundance,tullgren funnel,September,Autumn,TRUE,TRUE,TRUE,100,5,precipication increases,4827,NA,NA
+Lindberg_2004a_1,Oribatida,alpha diversity,tullgren funnel,September,Autumn,TRUE,TRUE,TRUE,100,5,precipication increases,4827,NA,NA
+Lindberg_2004a_1,Collembola,alpha diversity,tullgren funnel,September,Autumn,TRUE,TRUE,TRUE,100,5,precipication increases,4827,NA,NA
+Lindberg_2004a_1,Mesofauna,community composition,tullgren funnel,September,Autumn,FALSE,TRUE,FALSE,100,5,precipication increases,4827,NA,NA
+Frew_2013a_1,Nematoda,abundance,NA ,January,Summer,TRUE,TRUE,TRUE,400,10,precipication increases,NA,NA,NA
+Hou_2019a_1,Araneida,abundance,berlese funnel,,,TRUE,TRUE,TRUE,2500,NA,windthrow,NA,NA,NA
+Hou_2019a_1,Araneida,alpha diversity,berlese funnel,,,TRUE,TRUE,TRUE,2500,NA,windthrow,NA,NA,NA
+Hou_2019a_1,Araneida,evenness,berlese funnel,,,TRUE,TRUE,TRUE,2500,NA,windthrow,NA,NA,NA
+Hou_2019a_1,Araneida,community composition,berlese funnel,,,FALSE,TRUE,FALSE,2500,NA,windthrow,NA,NA,NA
+Hou_2019a_1,Acari,abundance,tullgren funnel,,,TRUE,TRUE,FALSE,400,NA,windthrow,NA,NA,NA
+Hou_2019a_1,Collembola,abundance,tullgren funnel,,,TRUE,TRUE,FALSE,400,NA,windthrow,NA,NA,NA
+Hou_2019a_1,Pseudoscorpiones,abundance,tullgren funnel,,,TRUE,TRUE,FALSE,400,NA,windthrow,NA,NA,NA
+Hou_2019a_1,Isopoda,abundance,tullgren funnel,,,TRUE,TRUE,FALSE,400,NA,windthrow,NA,NA,NA
+Hou_2019a_1,Coleoptera,abundance,tullgren funnel,,,TRUE,TRUE,FALSE,400,NA,windthrow,NA,NA,NA
+Hou_2019a_1,Megadrilacea,abundance,tullgren funnel,,,TRUE,TRUE,FALSE,400,NA,windthrow,NA,NA,NA
+Hou_2019a_1,Diplopoda,abundance,tullgren funnel,,,TRUE,TRUE,FALSE,400,NA,windthrow,NA,NA,NA
+Hou_2019a_1,Chilipoda,abundance,tullgren funnel,,,TRUE,TRUE,FALSE,400,NA,windthrow,NA,NA,NA
+Ferguson_2002a_1,Acari,abundance,visual observation,,,TRUE,TRUE,FALSE,200,NA,precipication increases,365,NA,NA
+Ferguson_2002a_1,Collembola,abundance,visual observation,,,FALSE,TRUE,FALSE,200,NA,precipication increases,365,NA,NA
+Liu_2020a_1,Nematoda,abundance,baerman funnel,,,TRUE,TRUE,TRUE,19.63,10,precipication increases,1157,30,%
+Sun_2013a_1,Nematoda,abundance,cotton wool filter method,,,TRUE,TRUE,TRUE,19.63,25,precipication increases,1060,30,%
+Sun_2013a_1,Nematoda,alpha diversity,cotton wool filter method,,,TRUE,TRUE,TRUE,19.63,25,precipication increases,1060,30,%
+Johnson_2018a_1,Arthropods,abundance,pitfall traps,,,TRUE,TRUE,TRUE,204,NA,precipication increases,NA,17.73,mm
+Johnson_2018a_1,Collembola,abundance,pitfall traps,,,TRUE,TRUE,TRUE,204,NA,precipication increases,NA,17.73,mm
+Johnson_2018a_1,Isoptera,abundance,pitfall traps,,,TRUE,TRUE,TRUE,204,NA,precipication increases,NA,17.73,mm
+Johnson_2018a_1,Coleoptera,abundance,pitfall traps,,,TRUE,TRUE,TRUE,204,NA,precipication increases,NA,17.73,mm
+Johnson_2018a_1,Acari,abundance,pitfall traps,,,TRUE,TRUE,TRUE,204,NA,precipication increases,NA,17.73,mm
+Johnson_2018a_1,Arthropods,alpha diversity,pitfall traps,,,TRUE,TRUE,TRUE,204,NA,precipication increases,NA,17.73,mm
+Johnson_2018a_1,Arthropods,community composition,pitfall traps,,,FALSE,TRUE,FALSE,204,NA,precipication increases,NA,17.73,mm
+Riutta_2012a_1,Isopoda,abundance,hand sorting,,,TRUE,TRUE,TRUE,90000,NA,precipication increases,NA,15.3,mm
+Riutta_2012a_1,Isopoda,alpha diversity,hand sorting,,,TRUE,TRUE,TRUE,90000,NA,precipication increases,NA,15.3,mm
+Riutta_2012a_1,Diplopoda,abundance,hand sorting,,,TRUE,TRUE,TRUE,90000,NA,precipication increases,NA,15.3,mm
+Riutta_2012a_1,Diplopoda,abundance,hand sorting,,,TRUE,TRUE,TRUE,90000,NA,precipication increases,NA,15.3,mm
+Dawes-Gromadzki_2003a_1,Isoptera,alpha diversity,toilet roll baiting,,,TRUE,TRUE,TRUE,NA,NA,fire,NA,NA,NA
+Bezkorova?naia_2007a_1,Arthropods,abundance,tullgren funnel,,,TRUE,TRUE,TRUE,19.63,5,fire,NA,1648,kW m-1
+Bhadauria_2000a_1,Megadrilacea,abundance,excavated soil blocks,,,TRUE,TRUE,TRUE,625,40,fire,NA,NA,NA
+Bogorodskaya_2010a_1,Collembola,abundance,tullgren funnel,,,TRUE,TRUE,TRUE,NA,5,fire,NA,3000,kW m-1
+Bogorodskaya_2010a_1,Oribatida,abundance,tullgren funnel,,,TRUE,TRUE,TRUE,NA,5,fire,NA,3000,kW m-1
+Bogorodskaya_2010a_1,Mesostigmata,abundance,tullgren funnel,,,TRUE,TRUE,TRUE,NA,5,fire,NA,3000,kW m-1
+Bokhorst_2014a_1,Acari,abundance,tullgren funnel,,,TRUE,TRUE,TRUE,78.54,8,fire,NA,NA,NA
+Bokhorst_2014a_1,Collembola,abundance,tullgren funnel,,,TRUE,TRUE,TRUE,78.54,8,fire,NA,NA,NA
+Bokhorst_2017a_1,Collembola,abundance,tullgren funnel,,,TRUE,TRUE,TRUE,78.54,8,fire,NA,NA,NA
+Bokhorst_2017a_1,Collembola,alpha diversity,tullgren funnel,,,TRUE,TRUE,TRUE,78.54,8,fire,NA,NA,NA
+Bokhorst_2017a_1,Acari,abundance,tullgren funnel,,,TRUE,TRUE,TRUE,78.54,8,fire,NA,NA,NA
+Bokhorst_2017a_1,Acari,alpha diversity,tullgren funnel,,,TRUE,TRUE,TRUE,78.54,8,fire,NA,NA,NA
+Brand_2002a_1,Collembola,abundance,tullgren funnel,,,TRUE,TRUE,TRUE,2000,NA,fire,NA,NA,NA
+Brand_2002a_1,Collembola,alpha diversity,tullgren funnel,,,TRUE,TRUE,TRUE,2000,NA,fire,NA,NA,NA
+Brand_2020a_1,Mollusca,abundance,NA ,,,FALSE,TRUE,FALSE,1,NA,fire,NA,NA,NA
+Brennan_2009a_1,Invertebrates,abundance,tullgren funnel,,,TRUE,TRUE,TRUE,324,NA,fire,NA,NA,NA
+Brennan_2009a_1,Invertebrates,abundance,hand sorting,,,TRUE,TRUE,TRUE,324,NA,fire,NA,NA,NA
+Brennan_2009a_1,Invertebrates,community composition,tullgren funnel,,,FALSE,TRUE,FALSE,324,NA,fire,NA,NA,NA
+Brennan_2009a_1,Invertebrates,community composition,hand sorting,,,FALSE,TRUE,FALSE,324,NA,fire,NA,NA,NA
+Bros_2011a_1,Mollusca,community composition,visual observation,,,FALSE,TRUE,FALSE,10000,NA,fire,NA,NA,NA
+Bros_2011a_1,Mollusca,abundance,visual observation,,,TRUE,TRUE,FALSE,10000,NA,fire,NA,NA,NA
+Broza_1993a_1,Acari,abundance,berlese funnel,,,FALSE,TRUE,FALSE,NA,NA,fire,NA,NA,NA
+Broza_1993a_1,Pseudoscorpiones,abundance,berlese funnel,,,FALSE,TRUE,FALSE,NA,NA,fire,NA,NA,NA
+Broza_1993a_1,Araneida,abundance,berlese funnel,,,FALSE,TRUE,FALSE,NA,NA,fire,NA,NA,NA
+Broza_1993a_1,Chilopoda,abundance,berlese funnel,,,FALSE,TRUE,FALSE,NA,NA,fire,NA,NA,NA
+Broza_1993a_1,Collembola,abundance,berlese funnel,,,TRUE,TRUE,FALSE,NA,NA,fire,NA,NA,NA
+Broza_1993a_1,Protura,abundance,berlese funnel,,,FALSE,TRUE,FALSE,NA,NA,fire,NA,NA,NA
+Broza_1993a_1,Diplura,abundance,berlese funnel,,,FALSE,TRUE,FALSE,NA,NA,fire,NA,NA,NA
+Broza_1993a_1,Coleoptera,abundance,berlese funnel,,,FALSE,TRUE,FALSE,NA,NA,fire,NA,NA,NA
+Broza_1997a_1,Collembola,abundance,berlese funnel,,,TRUE,TRUE,TRUE,19.63,15,fire,NA,NA,NA
+Broza_1997a_1,Protura,abundance,berlese funnel,,,TRUE,TRUE,TRUE,19.63,15,fire,NA,NA,NA
+Broza_1997a_1,Acari,abundance,berlese funnel,,,TRUE,TRUE,TRUE,19.63,15,fire,NA,NA,NA
+Broza_1997a_1,Palpigradi,abundance,berlese funnel,,,TRUE,TRUE,TRUE,19.63,15,fire,NA,NA,NA
+Broza_1997a_1,Myriapoda ,abundance,berlese funnel,,,TRUE,TRUE,TRUE,19.63,15,fire,NA,NA,NA
+Broza_1997a_1,Pseudoscorpiones,abundance,berlese funnel,,,TRUE,TRUE,TRUE,19.63,15,fire,NA,NA,NA
+Broza_1997a_1,Araneida,abundance,berlese funnel,,,TRUE,TRUE,TRUE,19.63,15,fire,NA,NA,NA
+Broza_1997a_1,Chilopoda,abundance,berlese funnel,,,TRUE,TRUE,TRUE,19.63,15,fire,NA,NA,NA
+Broza_1997a_1,Diplopoda,abundance,berlese funnel,,,TRUE,TRUE,TRUE,19.63,15,fire,NA,NA,NA
+Broza_1997a_1,Symphyla,abundance,berlese funnel,,,TRUE,TRUE,TRUE,19.63,15,fire,NA,NA,NA
+Broza_1997a_1,Diplura,abundance,berlese funnel,,,TRUE,TRUE,TRUE,19.63,15,fire,NA,NA,NA
+Broza_1997a_1,Thysanoptera,abundance,berlese funnel,,,TRUE,TRUE,TRUE,19.63,15,fire,NA,NA,NA
+Broza_1997a_1,Psocoptera,abundance,berlese funnel,,,TRUE,TRUE,TRUE,19.63,15,fire,NA,NA,NA
+Broza_1997a_1,Homoptera,abundance,berlese funnel,,,TRUE,TRUE,TRUE,19.63,15,fire,NA,NA,NA
+Broza_1997a_1,Hemiptera,abundance,berlese funnel,,,TRUE,TRUE,TRUE,19.63,15,fire,NA,NA,NA
+Broza_1997a_1,Coleoptera,abundance,berlese funnel,,,TRUE,TRUE,TRUE,19.63,15,fire,NA,NA,NA
+Buckingham_2019a_1,Invertebrates,alpha diversity,tullgren funnel,,,TRUE,TRUE,TRUE,324,NA,fire,NA,NA,NA
+Buckingham_2019a_1,Invertebrates,abundance,tullgren funnel,,,TRUE,TRUE,TRUE,324,NA,fire,NA,NA,NA
+Buddle_2000a_1,Araneida,abundance,pitfall traps,,,TRUE,TRUE,FALSE,78.54,NA,fire,NA,NA,NA
+Buddle_2000a_1,Araneida,alpha diversity,pitfall traps,,,TRUE,TRUE,FALSE,78.54,NA,fire,NA,NA,NA
+Buddle_2000a_1,Araneida,community composition,pitfall traps,,,FALSE,TRUE,FALSE,78.54,NA,fire,NA,NA,NA
+Buddle_2006a_1,Araneida,abundance,pitfall traps,,,TRUE,TRUE,TRUE,78.54,NA,fire,NA,NA,NA
+Buddle_2006a_1,Coleoptera,abundance,pitfall traps,,,TRUE,TRUE,TRUE,78.54,NA,fire,NA,NA,NA
+Buddle_2006a_1,Araneida,alpha diversity,pitfall traps,,,TRUE,TRUE,TRUE,78.54,NA,fire,NA,NA,NA
+Buddle_2006a_1,Coleoptera,alpha diversity,pitfall traps,,,TRUE,TRUE,TRUE,78.54,NA,fire,NA,NA,NA
+Buddle_2006a_1,Araneida,community composition,pitfall traps,,,FALSE,TRUE,FALSE,78.54,NA,fire,NA,NA,NA
+Buddle_2006a_1,Coleoptera,community composition,pitfall traps,,,FALSE,TRUE,FALSE,78.54,NA,fire,NA,NA,NA
+Butenko_2017a_1,Nematoda,abundance,baerman funnel,,,TRUE,TRUE,TRUE,NA,5,fire,NA,moderate fire,categorical based on De Bano et al (1998)
+Butenko_2017a_1,Nematoda,alpha diversity,baerman funnel,,,TRUE,TRUE,TRUE,NA,5,fire,NA,moderate fire,categorical based on De Bano et al (1998)
+Butenko_2017a_2,Nematoda,abundance,baerman funnel,,,TRUE,TRUE,TRUE,NA,5,fire,NA,moderate fire,categorical based on De Bano et al (1998)
+Butenko_2017a_2,Nematoda,alpha diversity,baerman funnel,,,TRUE,TRUE,TRUE,NA,5,fire,NA,moderate fire,categorical based on De Bano et al (1998)
+Butenko_2017a_3,Nematoda,abundance,baerman funnel,,,TRUE,TRUE,TRUE,NA,5,fire,NA,moderate fire,categorical based on De Bano et al (1998)
+Butenko_2017a_3,Nematoda,alpha diversity,baerman funnel,,,TRUE,TRUE,TRUE,NA,5,fire,NA,moderate fire,categorical based on De Bano et al (1998)
+Butenko_2017a_4,Nematoda,abundance,baerman funnel,,,TRUE,TRUE,TRUE,NA,5,fire,NA,moderate fire,categorical based on De Bano et al (1998)
+Butenko_2017a_4,Nematoda,alpha diversity,baerman funnel,,,TRUE,TRUE,TRUE,NA,5,fire,NA,moderate fire,categorical based on De Bano et al (1998)
+Butenko_2017a_5,Nematoda,abundance,baerman funnel,,,TRUE,TRUE,TRUE,NA,5,fire,NA,moderate fire,categorical based on De Bano et al (1998)
+Butenko_2017a_5,Nematoda,alpha diversity,baerman funnel,,,TRUE,TRUE,TRUE,NA,5,fire,NA,moderate fire,categorical based on De Bano et al (1998)
+Butler_2019a_1,Araneida,abundance,pitfall traps,,,TRUE,TRUE,TRUE,324,NA,fire,NA,NA,NA
+Butler_2019a_1,Pseudoscorpiones,abundance,pitfall traps,,,TRUE,TRUE,TRUE,324,NA,fire,NA,NA,NA
+Butler_2019a_1,Chilopoda,abundance,pitfall traps,,,TRUE,TRUE,TRUE,324,NA,fire,NA,NA,NA
+Butler_2019a_1,Diplopoda,abundance,pitfall traps,,,TRUE,TRUE,TRUE,324,NA,fire,NA,NA,NA
+Butler_2019a_1,Collembola,abundance,pitfall traps,,,TRUE,TRUE,TRUE,324,NA,fire,NA,NA,NA
+Butler_2019a_1,Diplura,abundance,pitfall traps,,,TRUE,TRUE,TRUE,324,NA,fire,NA,NA,NA
+Butler_2019a_1,Coleoptera,abundance,pitfall traps,,,TRUE,TRUE,TRUE,324,NA,fire,NA,NA,NA
+Butler_2019a_1,Dermaptera,abundance,pitfall traps,,,TRUE,TRUE,TRUE,324,NA,fire,NA,NA,NA
+Butler_2019a_1,Hemiptera,abundance,pitfall traps,,,TRUE,TRUE,TRUE,324,NA,fire,NA,NA,NA
+Butler_2019a_1,Isoptera,abundance,pitfall traps,,,TRUE,TRUE,TRUE,324,NA,fire,NA,NA,NA
+Butler_2019a_1,Psocoptera,abundance,pitfall traps,,,TRUE,TRUE,TRUE,324,NA,fire,NA,NA,NA
+Butler_2019a_1,Thysanoptera,abundance,pitfall traps,,,TRUE,TRUE,TRUE,324,NA,fire,NA,NA,NA
+Butler_2019a_1,Isopoda,abundance,pitfall traps,,,TRUE,TRUE,TRUE,324,NA,fire,NA,NA,NA
+Butler_2021a_1,Araneida,abundance,pitfall traps,,,TRUE,TRUE,TRUE,NA,NA,fire,NA,2500,kW m-1
+Butler_2021a_1,Pseudoscorpiones,abundance,pitfall traps,,,TRUE,TRUE,TRUE,NA,NA,fire,NA,2500,kW m-1
+Butler_2021a_1,Chilopoda,abundance,pitfall traps,,,TRUE,TRUE,TRUE,NA,NA,fire,NA,2500,kW m-1
+Butler_2021a_1,Diplopoda,abundance,pitfall traps,,,TRUE,TRUE,TRUE,NA,NA,fire,NA,2500,kW m-1
+Butler_2021a_1,Collembola,abundance,pitfall traps,,,TRUE,TRUE,TRUE,NA,NA,fire,NA,2500,kW m-1
+Butler_2021a_1,Diplura,abundance,pitfall traps,,,TRUE,TRUE,TRUE,NA,NA,fire,NA,2500,kW m-1
+Butler_2021a_1,Coleoptera,abundance,pitfall traps,,,TRUE,TRUE,TRUE,NA,NA,fire,NA,2500,kW m-1
+Butler_2021a_1,Dermaptera,abundance,pitfall traps,,,TRUE,TRUE,TRUE,NA,NA,fire,NA,2500,kW m-1
+Butler_2021a_1,Hemiptera,abundance,pitfall traps,,,TRUE,TRUE,TRUE,NA,NA,fire,NA,2500,kW m-1
+Butler_2021a_1,Orthoptera,abundance,pitfall traps,,,TRUE,TRUE,TRUE,NA,NA,fire,NA,2500,kW m-1
+Butler_2021a_1,Psocoptera,abundance,pitfall traps,,,TRUE,TRUE,TRUE,NA,NA,fire,NA,2500,kW m-1
+Butler_2021a_1,Thysanoptera,abundance,pitfall traps,,,TRUE,TRUE,TRUE,NA,NA,fire,NA,2500,kW m-1
+Butler_2021a_1,Zygentoma ,abundance,pitfall traps,,,TRUE,TRUE,TRUE,NA,NA,fire,NA,2500,kW m-1
+Butler_2021a_1,Isopoda,abundance,pitfall traps,,,TRUE,TRUE,TRUE,NA,NA,fire,NA,2500,kW m-1
+Butler_2021a_1,Invertebrates,alpha diversity,pitfall traps,,,TRUE,TRUE,TRUE,NA,NA,fire,NA,2500,kW m-1
+Caruso_2006a_1,Oribatida,community composition,berlese funnel,,,FALSE,TRUE,FALSE,64,8,fire,NA,NA,NA
+Caruso_2006a_1,Oribatida,abundance,berlese funnel,,,TRUE,TRUE,TRUE,64,8,fire,NA,NA,NA
+Castro-Huerta_2021a_1,Acari,abundance,tullgren funnel,,,TRUE,TRUE,FALSE,100,10,fire,NA,NA,NA
+Castro-Huerta_2021a_1,Araneida,abundance,tullgren funnel,,,TRUE,TRUE,FALSE,100,10,fire,NA,NA,NA
+Castro-Huerta_2021a_1,Pseudoscorpiones,abundance,tullgren funnel,,,TRUE,TRUE,FALSE,100,10,fire,NA,NA,NA
+Castro-Huerta_2021a_1,Coleoptera,abundance,tullgren funnel,,,TRUE,TRUE,FALSE,100,10,fire,NA,NA,NA
+Castro-Huerta_2021a_1,Hemiptera,abundance,tullgren funnel,,,TRUE,TRUE,FALSE,100,10,fire,NA,NA,NA
+Castro-Huerta_2021a_1,Isopoda,abundance,tullgren funnel,,,TRUE,TRUE,FALSE,100,10,fire,NA,NA,NA
+Castro-Huerta_2021a_1,Protura,abundance,tullgren funnel,,,TRUE,TRUE,FALSE,100,10,fire,NA,NA,NA
+Castro-Huerta_2021a_1,Psocoptera,abundance,tullgren funnel,,,TRUE,TRUE,FALSE,100,10,fire,NA,NA,NA
+Castro-Huerta_2021a_1,Thysanoptera,abundance,tullgren funnel,,,TRUE,TRUE,FALSE,100,10,fire,NA,NA,NA
+Castro-Huerta_2021a_1,Collembola,abundance,tullgren funnel,,,TRUE,TRUE,FALSE,100,10,fire,NA,NA,NA
+Castro-Huerta_2021a_1,Diplura,abundance,tullgren funnel,,,TRUE,TRUE,FALSE,100,10,fire,NA,NA,NA
+Castro-Huerta_2021a_1,Myriapoda ,abundance,tullgren funnel,,,TRUE,TRUE,FALSE,100,10,fire,NA,NA,NA
+Castro-Huerta_2021a_1,Arthropods,alpha diversity,tullgren funnel,,,TRUE,TRUE,TRUE,100,10,fire,NA,NA,NA
+Castro-Huerta_2021a_1,Arthropods,community composition,tullgren funnel,,,FALSE,TRUE,FALSE,100,10,fire,NA,NA,NA
+?erevková_2009a_1,Nematoda,abundance,baerman funnel,,,TRUE,TRUE,TRUE,NA,10,windthrow,NA,NA,NA
+?erevková_2009a_1,Nematoda,alpha diversity,baerman funnel,,,TRUE,TRUE,TRUE,NA,10,windthrow,NA,NA,NA
+?erevková_2013a_1,Nematoda,abundance,baerman funnel,,,TRUE,TRUE,FALSE,NA,10,windthrow,NA,NA,NA
+?erevková_2013a_1,Nematoda,alpha diversity,baerman funnel,,,TRUE,TRUE,FALSE,NA,10,windthrow,NA,NA,NA
+Classen_2007a_1,Araneida,abundance,tullgren funnel,,,TRUE,TRUE,TRUE,NA,NA,insect pests,NA,NA,NA
+Classen_2007a_1,Chilopoda,abundance,tullgren funnel,,,TRUE,TRUE,TRUE,NA,NA,insect pests,NA,NA,NA
+Classen_2007a_1,Coleoptera,abundance,tullgren funnel,,,TRUE,TRUE,TRUE,NA,NA,insect pests,NA,NA,NA
+Classen_2007a_1,Collembola,abundance,tullgren funnel,,,TRUE,TRUE,TRUE,NA,NA,insect pests,NA,NA,NA
+Classen_2007a_1,Diplura,abundance,tullgren funnel,,,TRUE,TRUE,TRUE,NA,NA,insect pests,NA,NA,NA
+Classen_2007a_1,Mesostigmata,abundance,tullgren funnel,,,TRUE,TRUE,TRUE,NA,NA,insect pests,NA,NA,NA
+Classen_2007a_1,Oribatida,abundance,tullgren funnel,,,TRUE,TRUE,TRUE,NA,NA,insect pests,NA,NA,NA
+Classen_2007a_1,Diplopoda,abundance,tullgren funnel,,,TRUE,TRUE,TRUE,NA,NA,insect pests,NA,NA,NA
+Classen_2007a_1,Prostigmata,abundance,tullgren funnel,,,TRUE,TRUE,TRUE,NA,NA,insect pests,NA,NA,NA
+Classen_2007a_1,Pseudoscorpiones,abundance,tullgren funnel,,,TRUE,TRUE,TRUE,NA,NA,insect pests,NA,NA,NA
+Classen_2007a_1,Psocoptera,abundance,tullgren funnel,,,TRUE,TRUE,TRUE,NA,NA,insect pests,NA,NA,NA
+Classen_2007a_1,Thysanoptera,abundance,tullgren funnel,,,TRUE,TRUE,TRUE,NA,NA,insect pests,NA,NA,NA
+Classen_2007a_1,Arthropods,abundance,berlese funnel,,,TRUE,TRUE,TRUE,1100,NA,fire,NA,low intensity,categorical
+Classen_2007a_1,Arthropods,alpha diversity,berlese funnel,,,TRUE,TRUE,FALSE,1100,NA,fire,NA,low intensity,categorical
+Collett_1993a_1,Araneida,abundance,pitfall traps,,,TRUE,TRUE,FALSE,2.827433388,NA,fire,NA,173,kW m-1
+Collett_1993a_1,Pseudoscorpiones,abundance,pitfall traps,,,TRUE,TRUE,FALSE,2.827433388,NA,fire,NA,173,kW m-1
+Collett_1993a_1,Opiliones,abundance,pitfall traps,,,TRUE,TRUE,FALSE,2.827433388,NA,fire,NA,173,kW m-1
+Collett_1993a_1,Acari,abundance,pitfall traps,,,TRUE,TRUE,FALSE,2.827433388,NA,fire,NA,173,kW m-1
+Collett_1993a_1,Amphipoda,abundance,pitfall traps,,,TRUE,TRUE,FALSE,2.827433388,NA,fire,NA,173,kW m-1
+Collett_1993a_1,Isopoda,abundance,pitfall traps,,,TRUE,TRUE,FALSE,2.827433388,NA,fire,NA,173,kW m-1
+Collett_1993a_1,Chilopoda,abundance,pitfall traps,,,TRUE,TRUE,FALSE,2.827433388,NA,fire,NA,173,kW m-1
+Collett_1993a_1,Diplopoda,abundance,pitfall traps,,,TRUE,TRUE,FALSE,2.827433388,NA,fire,NA,173,kW m-1
+Collett_1993a_1,Collembola,abundance,pitfall traps,,,TRUE,TRUE,FALSE,2.827433388,NA,fire,NA,173,kW m-1
+Collett_1993a_1,Protura,abundance,pitfall traps,,,TRUE,TRUE,FALSE,2.827433388,NA,fire,NA,173,kW m-1
+Collett_1993a_1,Insecta,abundance,pitfall traps,,,TRUE,TRUE,FALSE,2.827433388,NA,fire,NA,173,kW m-1
+Collett_1993a_1,Arthropods,alpha diversity,pitfall traps,,,TRUE,TRUE,TRUE,2.827433388,NA,fire,NA,173,kW m-1
+Collett_1993a_1,Earthworm,abundance,pitfall traps,,,TRUE,TRUE,TRUE,361,10,fire,NA,173,kW m-1
+Collett_1995a_1,Coleoptera,abundance,pitfall traps,,,TRUE,TRUE,TRUE,2.827433388,NA,fire,NA,173,kW m-1
+Collett_1998a_1,Arthropods,alpha diversity,pitfall traps,,,TRUE,TRUE,TRUE,2.827433388,NA,fire,NA,98.25,kW m-1
+Collett_1998a_1,Arthropods,evenness,pitfall traps,,,TRUE,TRUE,TRUE,2.827433388,NA,fire,NA,98.25,kW m-1
+Collett_1998a_1,Arthropods,abundance,pitfall traps,,,TRUE,TRUE,TRUE,2.827433388,NA,fire,NA,98.25,kW m-1
+Collett_1999a_1,Arthropods,abundance,pitfall traps,,,TRUE,TRUE,TRUE,2.827433388,NA,fire,NA,137,kW m-1
+Collett_1999a_1,Arthropods,alpha diversity,pitfall traps,,,TRUE,TRUE,TRUE,2.827433388,NA,fire,NA,137,kW m-1
+Collett_1999a_1,Arthropods,evenness,pitfall traps,,,TRUE,TRUE,TRUE,2.827433388,NA,fire,NA,137,kW m-1
+Collett_2003a_1,Arthropods,abundance,pitfall traps,,,TRUE,TRUE,FALSE,2.827433388,NA,fire,NA,278,kW m-1
+Collett_2003a_1,Insecta,abundance,pitfall traps,,,TRUE,TRUE,FALSE,2.827433388,NA,fire,NA,278,kW m-1
+Collett_2003a_1,Araneida,abundance,pitfall traps,,,TRUE,TRUE,FALSE,2.827433388,NA,fire,NA,278,kW m-1
+Collett_2003a_1,Acari,abundance,pitfall traps,,,TRUE,TRUE,FALSE,2.827433388,NA,fire,NA,278,kW m-1
+Collett_2003a_1,Collembola,abundance,pitfall traps,,,TRUE,TRUE,FALSE,2.827433388,NA,fire,NA,278,kW m-1
+Collett_2003a_1,Dermaptera,abundance,pitfall traps,,,TRUE,TRUE,FALSE,2.827433388,NA,fire,NA,278,kW m-1
+Collett_2003a_1,Coleoptera,abundance,pitfall traps,,,TRUE,TRUE,FALSE,2.827433388,NA,fire,NA,278,kW m-1
+Collett_2003a_1,Arthropods,alpha diversity,pitfall traps,,,TRUE,TRUE,FALSE,2.827433388,NA,fire,NA,278,kW m-1
+Collett_2003a_1,Arthropods,evenness,pitfall traps,,,TRUE,TRUE,FALSE,2.827433388,NA,fire,NA,278,kW m-1
+?uchta_2012a_1,Collembola,abundance,high-gradient canister,,,TRUE,TRUE,TRUE,10,9.5,windthrow,NA,NA,NA
+?uchta_2012a_1,Collembola,alpha diversity,high-gradient canister,,,TRUE,TRUE,FALSE,10,9.5,windthrow,NA,NA,NA
+?uchta_2012a_1,Collembola,evenness,high-gradient canister,,,TRUE,TRUE,FALSE,10,9.5,windthrow,NA,NA,NA
+?uchta_2012a_1,Collembola,community composition,high-gradient canister,,,FALSE,FALSE,FALSE,10,9.5,windthrow,NA,NA,NA
+?uchta_2013a_1,Collembola,abundance,high-gradient canister,,,TRUE,TRUE,TRUE,10,9.5,windthrow,NA,NA,NA
+?uchta_2013a_1,Collembola,alpha diversity,high-gradient canister,,,TRUE,TRUE,FALSE,10,9.5,windthrow,NA,NA,NA
+?uchta_2013a_1,Collembola,evenness,high-gradient canister,,,TRUE,TRUE,FALSE,10,9.5,windthrow,NA,NA,NA
+?uchta_2013a_1,Collembola,community composition,high-gradient canister,,,FALSE,FALSE,FALSE,10,9.5,windthrow,NA,NA,NA
+?uchta_2019a_1,Collembola,abundance,high-gradient canister,,,TRUE,TRUE,TRUE,10,9.5,windthrow,NA,NA,NA
+?uchta_2019a_1,Collembola,alpha diversity,high-gradient canister,,,TRUE,TRUE,FALSE,10,9.5,windthrow,NA,NA,NA
+?uchta_2019a_1,Collembola,evenness,high-gradient canister,,,TRUE,TRUE,FALSE,10,9.5,windthrow,NA,NA,NA
+?uchta_2019a_1,Collembola,community composition,high-gradient canister,,,FALSE,FALSE,FALSE,10,9.5,windthrow,NA,NA,NA
+?uchta_2019b_1,Collembola,abundance,high-gradient canister,,,TRUE,TRUE,TRUE,10,10,windthrow,NA,NA,NA
+?uchta_2019b_1,Collembola,alpha diversity,high-gradient canister,,,TRUE,TRUE,FALSE,10,10,windthrow,NA,NA,NA
+?uchta_2019b_1,Collembola,community composition,high-gradient canister,,,TRUE,TRUE,FALSE,10,10,windthrow,NA,NA,NA
+Dai_2021a_1,Protista,alpha diversity,DNA extraction,,,TRUE,TRUE,FALSE,19.63495408,20,fire,NA,NA,NA
+Dai_2021a_2,Protista,alpha diversity,DNA extraction,,,TRUE,TRUE,FALSE,19.63495408,20,fire,NA,NA,NA
+Dai_2021a_3,Protista,alpha diversity,DNA extraction,,,TRUE,TRUE,FALSE,19.63495408,20,fire,NA,NA,NA
+Davies_1997a_1,Isoptera,alpha diversity,visual observation,,,TRUE,TRUE,FALSE,10,NA,fire,NA,NA,NA
+Dawes-Gromadzki_2007a,Isoptera,abundance,hand sorting,,,TRUE,TRUE,TRUE,625,10,fire,NA,NA,NA
+Dawes-Gromadzki_2007a,Araneae,abundance,hand sorting,,,TRUE,TRUE,TRUE,625,10,fire,NA,NA,NA
+Dawes-Gromadzki_2007a,Chilopoda,abundance,hand sorting,,,TRUE,TRUE,TRUE,625,10,fire,NA,NA,NA
+Dawes-Gromadzki_2007a,Coleoptera,abundance,hand sorting,,,TRUE,TRUE,TRUE,625,10,fire,NA,NA,NA
+Dawes-Gromadzki_2007a,Oligochaeta,abundance,hand sorting,,,TRUE,TRUE,TRUE,625,10,fire,NA,NA,NA
+Dawes-Gromadzki_2007a,Blattodea,abundance,hand sorting,,,TRUE,TRUE,TRUE,625,10,fire,NA,NA,NA
+Dawes-Gromadzki_2007a,Pseudoscorpiones,abundance,hand sorting,,,TRUE,TRUE,TRUE,625,10,fire,NA,NA,NA
+de Andrade_2014a_1,Scarabaeoidea,abundance,pitfall traps,,,TRUE,TRUE,TRUE,NA,NA,fire,NA,NA,NA
+de Andrade_2014a_1,Scarabaeoidea,alpha diversity,pitfall traps,,,TRUE,TRUE,TRUE,NA,NA,fire,NA,NA,NA
+de Andrade_2014a_1,Scarabaeoidea,community composition,pitfall traps,,,FALSE,FALSE,FALSE,NA,NA,fire,NA,NA,NA
+De Long_2016a,Nematoda,abundance,sugar flotation,,,FALSE,FALSE,FALSE,2.269800692,6,fire,NA,NA,NA
+Doamba_2014a_1,Araneae,abundance,hand sorting,,,TRUE,TRUE,TRUE,625,30,fire,NA,NA,NA
+Doamba_2014a_1,Chilopoda,abundance,hand sorting,,,TRUE,TRUE,TRUE,625,30,fire,NA,NA,NA
+Doamba_2014a_1,Diplopoda,abundance,hand sorting,,,TRUE,TRUE,TRUE,625,30,fire,NA,NA,NA
+Doamba_2014a_1,Isoptera,abundance,hand sorting,,,TRUE,TRUE,TRUE,625,30,fire,NA,NA,NA
+Doamba_2014a_1,Coleoptera,abundance,hand sorting,,,TRUE,TRUE,TRUE,625,30,fire,NA,NA,NA
+Doamba_2014a_1,Hemiptera,abundance,hand sorting,,,TRUE,TRUE,TRUE,625,30,fire,NA,NA,NA
+Doamba_2014a_1,Lumbricidae,abundance,hand sorting,,,TRUE,TRUE,TRUE,625,30,fire,NA,NA,NA
+Doamba_2014a_1,Macrofauna,alpha diversity,hand sorting,,,TRUE,TRUE,TRUE,625,30,fire,NA,NA,NA
+Domínguez-Begines_2019a_1,Nematoda,abundance,sucrose centrifugation,,,FALSE,TRUE,FALSE,7.068583471,20,pathogens,NA,NA,NA
+Domínguez-Begines_2019a_1,Nematoda,alpha diversity,sucrose centrifugation,,,FALSE,TRUE,FALSE,7.068583471,20,pathogens,NA,NA,NA
+Dosso_2010a_1,Isoptera,,,,,,,,1000,,,,,
