@@ -218,22 +218,43 @@ sites$study_design<-ifelse(sites$randomized==TRUE,paste("R-",sites$study_design,
 sites$study_design<-ifelse(sites$blocked==TRUE,paste("blocked",sites$study_design,sep=" "),sites$study_design)
 sites$study_design<-ifelse(sites$paired==TRUE,paste("paired",sites$study_design,sep=" "),sites$study_design)
 
-unique_study_design<-unique(sites[c("study_design","Study_ID")])
 
-unique(unique_study_design$study_design)
-
-#now plot this
-design_summary<-unique_study_design%>%group_by(study_design)%>%dplyr::summarise(no_studies=length(Study_ID))
-design_summary$design_label<-c("","BA","BACI","blocked\nBACI","blocked\nCI","blocked\nR-BACI","blocked\nR-CI",
-                               "CI","paired\nCI","R-BACI","R-CI")
-design_summary$design_label<-fct_relevel(design_summary$design_label,"BA","CI","paired\nCI",
-                                         "blocked\nCI","R-CI","blocked\nR-CI",
-                                         "BACI","R-BACI","blocked\nBACI","blocked\nR-BACI")
-
-design_plot<-
-  ggplot(design_summary,aes(x=design_label,y=no_studies))+geom_bar(stat="identity")+
-  theme_cowplot()+xlab("Study design")+
+sites%>%gather(key="disturbance",value="value",fire,drought,precip_inc,windthrow,insect_pest,pathogen)%>%
+  dplyr::filter(value==TRUE)%>%
+  group_by(study_design,disturbance)%>%
+  summarise(no_studies=length(unique(Study_ID)))%>%
+  mutate(design_label=as.factor(gsub("blocked ","blocked\n",study_design)))%>%
+  mutate(design_label=as.factor(gsub("paired ","paired\n",design_label)))%>%
+  print(n=40)%>%
+  mutate(design_label2=fct_relevel(design_label,"BA","CI","paired\nCI",
+                     "blocked\nCI","R-CI","blocked\nR-CI",
+                     "BACI","R-BACI","blocked\nBACI","blocked\nR-BACI"))%>%
+  ggplot(aes(x=design_label2,y=no_studies))+geom_bar(stat="identity")+
+  facet_wrap(~disturbance,scales ="free",ncol = 2)+
+  theme_cowplot()+
+  xlab("Study design")+
   ylab("Number of studies")+
-  theme(plot.margin = unit(c(0,0,0,0), "cm"),strip.background = element_blank())
-ggsave(filename = "figures/study_methods_counts.png",height=6,width=10,dpi = 320,units = "in")
+  theme(axis.text=element_text(size=8))
 
+ggsave(filename = "figures/study_methods_counts.pdf",height=25,width=25,dpi = 150,units = "cm")
+
+#alternative version showing whether studies are experimental or not
+sites%>%gather(key="disturbance",value="value",fire,drought,precip_inc,windthrow,insect_pest,pathogen)%>%
+  dplyr::filter(value==TRUE)%>%
+  group_by(study_design,disturbance,exp_obs)%>%
+  summarise(no_studies=length(unique(Study_ID)))%>%
+  mutate(design_label=as.factor(gsub("blocked ","blocked\n",study_design)))%>%
+  mutate(design_label=as.factor(gsub("paired ","paired\n",design_label)))%>%
+  print(n=40)%>%
+  mutate(design_label2=fct_relevel(design_label,"BA","CI","paired\nCI",
+                                   "blocked\nCI","R-CI","blocked\nR-CI",
+                                   "BACI","R-BACI","blocked\nBACI","blocked\nR-BACI"))%>%
+  ggplot(aes(x=design_label2,y=no_studies,fill=exp_obs))+
+  geom_bar(stat="identity",position = position_dodge(),alpha=0.5)+
+  facet_wrap(~disturbance,scales ="free",ncol = 2)+
+  theme_cowplot()+
+  xlab("Study design")+
+  ylab("Number of studies")+
+  theme(axis.text=element_text(size=8))+
+  scale_fill_viridis_d("Study type",option = "C")
+ggsave(filename = "figures/study_methods_counts_exp_obs.pdf",height=25,width=25,dpi = 150,units = "cm")
