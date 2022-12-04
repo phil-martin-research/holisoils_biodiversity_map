@@ -8,8 +8,9 @@ library(rgdal)
 library(tidyverse)
 library(dismo)
 library(statip)
+library(cowplot)
 
-
+install.packages("sp")
 
 #stop problems with spherical geometry
 sf::sf_use_s2(FALSE)
@@ -20,7 +21,7 @@ fire_dur<-lapply(dur_files, raster)
 fire_brick<-brick(fire_dur)
 
 #get median fire duration
-fire_dur_median<-calc(fire_brick,fun=median,na.rm=TRUE)
+fire_dur_sum<-calc(fire_brick,fun=mean,na.rm=TRUE)
 
 #load in data on ecoregions
 ecoregions<-read_sf("data/spatial_data/ecoregions/Ecoregions2017.shp")
@@ -33,16 +34,17 @@ fs_ecoregions<-er_simple%>%
 fs_ecoregions
 
 #turn into a raster?
-forest_raster<-raster::rasterize(fs_ecoregions,fire_dur_median,field=1)
+forest_raster<-raster::rasterize(fs_ecoregions,fire_dur_sum,field=1)
 
 #intersect the fire duration data with the forest/savannah extent data
-fire_dur_forest<-forest_raster*fire_dur_median
+fire_dur_forest<-forest_raster*fire_dur_sum
 fire_forest_mask<-fire_dur_forest
 raster::values(fire_forest_mask)[!is.na(raster::values(fire_forest_mask))]<-1
 
+
 #sample random points in forest/savannah biomes
 fire_stats<-data.frame(run=numeric(),fire_duration=numeric(),type=character(),map_type=character())
-for (i in 1:100){
+for (i in 1:1000){
   #random sample from all forests
   rand_forest<-randomPoints(mask=forest_raster,196,prob=TRUE,lonlatCorrection = TRUE)
   #extract fire data from raster
@@ -81,22 +83,60 @@ sites_summary<-long_sites%>%
 fire_stats%>%
   group_by(run,map_type)%>%
   summarise(m_duration=mean(fire_duration))%>%
-  ggplot(aes(x=map_type,y=m_duration))+geom_violin()+
-  geom_point(data=sites_summary)
+  ggplot(aes(x=map_type,y=m_duration))+geom_violin(draw_quantiles = TRUE)+
+  geom_point(data=sites_summary,size=3)+
+  theme_cowplot()+
+  ylab("Fire duration (days)")+
+  xlab("Comparison type")
+ggsave("figures/fire_biases.pdf",width = 8,height = 6,units = "in",dpi=300)
   
 #should calculate both types of distribution and then produce violin plots for the two of them
 
+study_sites%>%
+  filter(fire==TRUE)%>%
+  mutate(dec_lat=ifelse(is.na(Lat_dec_deg),Latitude_deg+(Latitude_min/60)+(Latitude_sec/3600),Lat_dec_deg),
+         dec_lon=ifelse(is.na(Lon_dec_deg),Longitude_deg+(Longitude_min/60)+(Longitude_sec/3600),Lon_dec_deg))%>%
+  filter_at(vars(dec_lat,dec_lon),all_vars(!is.na(.)))%>%
+  filter(abs(dec_lat)<24)%>%
+  #group_by(Study_ID)%>%
+  summarise(no_site=length(Site_ID))%>%
+  print(n=30)
 
-#bias relative to all forests
+#################################
+#spei data#######################
+#################################
+library(ncdf4)
+spei_3<-nc_open("data/spatial_data/spei/spei03.nc")
 
-ggplot(fire_stats,aes(x=fire_duration))+geom_histogram()+facet_wrap(~run)
+# Save the print(nc) dump to a text file
+{
+  sink('data/spatial_data/spei/spei03.nc')
+  print(spei_3)
+  sink()
+}
 
-fire_stats%>%
-  group_by(run)%>%
-  summarise(med_duration=mean(fire_duration))
+lon <- ncvar_get(spei_3, "lon")
+lat <- ncvar_get(spei_3, "lat", verbose = F)
+t <- ncvar_get(spei_3, "time")
+#read in the data from the spei variable
+spei_array<-ncvar_get(spei_3, "spei")
+fillvalue <- ncatt_get(spei_3, "spei", "_FillValue")
+#fill in missing values
+spei_array[spei_array == fillvalue$value] <- NA
+
+spei.slice <- spei_array[, , 1] 
+dim(spei.slice)
+
+#convert to a raster
+r <- raster(t(spei.slice), xmn=min(lon), xmx=max(lon), ymn=min(lat), 
+            ymx=max(lat), crs=CRS("+proj=longlat +ellps=WGS84 +datum=WGS84 +no_defs+ towgs84=0,0,0"))
+
+plot(r)
+
+spei_stack<-stack("data/spatial_data/spei/spei03.nc",varname="spei")
+spei_stack
+spei_stack%>%
+  filter(Date)
 
 
-
-hellinger(fire_dur_rand1,fire_dur_rand)
-
-#hellinger distance
+stack("data/spatial_data/spei/spei03.nc")
