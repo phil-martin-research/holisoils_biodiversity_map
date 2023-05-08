@@ -9,8 +9,8 @@ library(tidyverse)
 library(dismo)
 library(statip)
 library(cowplot)
-
-install.packages("sp")
+library(plotrix)
+library(dismo)
 
 #stop problems with spherical geometry
 sf::sf_use_s2(FALSE)
@@ -80,6 +80,14 @@ sites_summary<-long_sites%>%
   summarise(m_duration=mean(fire_duration))
 
 
+#calculate effect size of difference in fire duration
+fire_summary<-fire_stats%>%
+  filter(map_type=="Burnt forests")%>%
+  group_by(run)%>%
+  summarise(m_duration=mean(fire_duration))%>%
+  mutate(logrr=log(mean(long_sites$fire_duration))-log(m_duration))
+
+
 fire_stats%>%
   group_by(run,map_type)%>%
   summarise(m_duration=mean(fire_duration))%>%
@@ -106,37 +114,160 @@ study_sites%>%
 #spei data#######################
 #################################
 library(ncdf4)
-spei_3<-nc_open("data/spatial_data/spei/spei03.nc")
+library(lubridate)
+library(terra)
 
-# Save the print(nc) dump to a text file
-{
-  sink('data/spatial_data/spei/spei03.nc')
-  print(spei_3)
-  sink()
+spei_12<-nc_open("data/spatial_data/spei/spei12.nc")
+
+spei_raster<-brick("data/spatial_data/spei/spei06.nc",varname='spei')
+
+#select years since 2000
+length(names(spei_raster))
+tail(names(spei_raster))
+spei_2000<-spei_raster[[1200:1440]]
+
+
+#intersect to only give values for forests
+#intersect the fire duration data with the forest/savannah extent data
+agg_forest<-aggregate(forest_raster, fact=2)
+spei_forest<-agg_forest*spei_2000
+
+#work out locations that have been un drought at least once since 2000
+#drought defined as spei of <=-1
+
+plot(spei_2000[[1]])
+hist(spei_2000[[1]])
+
+spei_add<-spei_forest[[1]]<=(-1)
+for (i in 2:240){
+  spei_temp<-spei_forest[[i]]<=(-1)
+  spei_add<-(spei_add+spei_temp)
 }
 
-lon <- ncvar_get(spei_3, "lon")
-lat <- ncvar_get(spei_3, "lat", verbose = F)
-t <- ncvar_get(spei_3, "time")
-#read in the data from the spei variable
-spei_array<-ncvar_get(spei_3, "spei")
-fillvalue <- ncatt_get(spei_3, "spei", "_FillValue")
-#fill in missing values
-spei_array[spei_array == fillvalue$value] <- NA
+plot(spei_add)
 
-spei.slice <- spei_array[, , 1] 
-dim(spei.slice)
-
-#convert to a raster
-r <- raster(t(spei.slice), xmn=min(lon), xmx=max(lon), ymn=min(lat), 
-            ymx=max(lat), crs=CRS("+proj=longlat +ellps=WGS84 +datum=WGS84 +no_defs+ towgs84=0,0,0"))
-
-plot(r)
-
-spei_stack<-stack("data/spatial_data/spei/spei03.nc",varname="spei")
-spei_stack
-spei_stack%>%
-  filter(Date)
+#create mask for drought data
+drought_forest_mask<-spei_add
+raster::values(drought_forest_mask)[!is.na(raster::values(drought_forest_mask))]<-1
+points(drought_rand)
 
 
-stack("data/spatial_data/spei/spei03.nc")
+#sample random points in forest/savannah biomes
+drought_stats<-data.frame(run=numeric(),drought_duration=numeric(),type=character())
+for (i in 1:1000){
+  #random sample from forests where droughts have occurred
+  rand_drought_forest<-randomPoints(mask=drought_forest_mask,196,prob=TRUE,lonlatCorrection = TRUE)
+  #extract drought data from raster
+  drought_dur_rand<-raster::extract(spei_add,rand_drought_forest)
+  drought_dur_rand<-ifelse(is.na(drought_dur_rand),0,drought_dur_rand)
+  drought_stats_temp<-data.frame(run=i,drought_duration=drought_dur_rand,type="sample")
+  drought_stats<-rbind(drought_stats,drought_stats_temp)
+  print(paste(i/10,"% complete",sep=""))
+}
+
+
+#calculate difference for precipitation decrease studies
+precip_decrease_sites<-study_sites%>%
+  filter(drought==TRUE)%>%
+  mutate(dec_lat=ifelse(is.na(Lat_dec_deg),Latitude_deg+(Latitude_min/60)+(Latitude_sec/3600),Lat_dec_deg),
+         dec_lon=ifelse(is.na(Lon_dec_deg),Longitude_deg+(Longitude_min/60)+(Longitude_sec/3600),Lon_dec_deg))%>%
+  filter_at(vars(dec_lat,dec_lon),all_vars(!is.na(.)))
+summary(precip_decrease_sites)
+#extract fire duration for study sites
+coordinates(precip_decrease_sites)<-~dec_lon+dec_lat
+drought_site_duration<-data.frame(run=1001,drought_duration=raster::extract(spei_add,precip_decrease_sites)
+                                  ,type="Sites")
+drought_site_duration$drought_duration<-ifelse(is.na(drought_site_duration$drought_duration),0,drought_site_duration$drought_duration)
+drought_sites_summary<-drought_site_duration%>%
+  summarise(m_duration=mean(drought_duration))
+
+#calculate effect size of difference in drought duration
+drought_summary<-drought_stats%>%
+  group_by(run)%>%
+  summarise(m_duration=mean(drought_duration))%>%
+  mutate(logrr=log(drought_sites_summary$m_duration)-log(m_duration))
+
+#########################################################
+#calculate difference for precipitation increase studies#
+#########################################################
+
+spei_add_inc<-spei_forest[[1]]>=1
+for (i in 2:240){
+  spei_temp<-spei_forest[[i]]>=1
+  spei_add_inc<-(spei_add_inc+spei_temp)
+}
+
+
+#sample random points in forest/savannah biomes
+precip_inc_stats<-data.frame(run=numeric(),precip_inc_duration=numeric(),type=character())
+for (i in 1:1000){
+  #random sample from forests where droughts have occurred
+  rand_precip_forest<-randomPoints(mask=drought_forest_mask,196,prob=TRUE,lonlatCorrection = TRUE)
+  #extract drought data from raster
+  precip_dur_rand<-raster::extract(spei_add_inc,rand_precip_forest)
+  precip_dur_rand<-ifelse(is.na(precip_dur_rand),0,precip_dur_rand)
+  precip_stats_temp<-data.frame(run=i,precip_inc_duration=precip_dur_rand,type="sample")
+  precip_inc_stats<-rbind(precip_inc_stats,precip_stats_temp)
+  print(paste(i/10,"% complete",sep=""))
+}
+
+precip_increase_sites<-study_sites%>%
+  filter(precip_inc==TRUE)%>%
+  mutate(dec_lat=ifelse(is.na(Lat_dec_deg),Latitude_deg+(Latitude_min/60)+(Latitude_sec/3600),Lat_dec_deg),
+         dec_lon=ifelse(is.na(Lon_dec_deg),Longitude_deg+(Longitude_min/60)+(Longitude_sec/3600),Lon_dec_deg))%>%
+  filter_at(vars(dec_lat,dec_lon),all_vars(!is.na(.)))
+summary(precip_increase_sites)
+#extract fire duration for study sites
+coordinates(precip_increase_sites)<-~dec_lon+dec_lat
+precip_site_duration<-data.frame(run=1001,precip_inc_duration=raster::extract(spei_add_inc,precip_increase_sites)
+                                  ,type="Sites")
+precip_site_duration$precip_inc_duration<-ifelse(is.na(precip_site_duration$precip_inc_duration),0,precip_site_duration$precip_inc_duration)
+precip_sites_summary<-precip_site_duration%>%
+  summarise(m_duration=mean(precip_inc_duration))
+
+#calculate effect size of difference in drought duration
+precip_inc_summary<-precip_inc_stats%>%
+  group_by(run)%>%
+  summarise(m_duration=mean(precip_inc_duration))%>%
+  mutate(logrr=log(precip_sites_summary$m_duration)-log(m_duration))
+head(precip_inc_stats)
+
+
+
+#quick graph for poster
+dist_summary_comb<-rbind(fire_summary,drought_summary,precip_inc_summary)
+dist_summary_comb$disturbance<-rep(c("fire","precipitation\ndecreases","precipitation\nincreases"),each=1000)
+
+ggplot(dist_summary_comb,aes((y=exp(logrr)-1)*100,x=disturbance))+
+  geom_violin(fill="#FFC055",trim = FALSE)+
+  geom_hline(yintercept = 0,lty=2,size=2)+
+  theme_cowplot()+
+  ylab("Difference in length of disturbance \nbetween random points and study sites (%)")+
+  xlab("Disturbance type")+
+  theme(text=element_text(size=24),axis.text = element_text(size = 24),
+        axis.title.x = element_text(margin = margin(t = 20, r = 0, b = 0, l = 0)))
+ggsave(filename = "figures/for_poster/disturbance_length.png",height=19.6,width=30,dpi = 600,units = "cm")
+
+#summary graph for presentations
+ggplot(dist_summary_comb,aes((y=exp(logrr)-1)*100,x=disturbance))+
+  geom_violin(fill="#0000B0",trim = FALSE,alpha=0.5)+
+  geom_hline(yintercept = 0,lty=2,size=1)+
+  theme_cowplot()+
+  ylab("Difference in length of disturbance \nbetween random points and study sites (%)")+
+  xlab("Disturbance type")+
+  theme(text=element_text(size=20),axis.text = element_text(size = 20),
+        axis.title.x = element_text(margin = margin(t = 20, r = 0, b = 0, l = 0)))
+ggsave(filename = "figures/for_presentations/disturbance_length.png",height=18,width=25,dpi = 600,units = "cm")
+
+#blank graph for presentations
+ggplot(dist_summary_comb,aes((y=exp(logrr)-1)*100,x=disturbance))+
+  geom_blank()+
+  geom_hline(yintercept = 0,lty=2,size=1)+
+  theme_cowplot()+
+  ylab("Difference in length of disturbance \nbetween random points and study sites (%)")+
+  xlab("Disturbance type")+
+  theme(text=element_text(size=20),axis.text = element_text(size = 20),
+        axis.title.x = element_text(margin = margin(t = 20, r = 0, b = 0, l = 0)))
+ggsave(filename = "figures/for_presentations/_blank_disturbance_length.png",height=18,width=25,dpi = 600,units = "cm")
+
+

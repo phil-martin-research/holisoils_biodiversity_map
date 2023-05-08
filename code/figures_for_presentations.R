@@ -10,7 +10,7 @@ library(tidyverse)
 library(ggbeeswarm)
 
 #load in location data
-sites<-read.csv("data/extracted/sites_2022_09_28.csv")
+sites<-read.csv("data/extracted/sites_2023_04_28.csv")
 
 
 sites$lat_cal<-ifelse(is.na(sites$Lat_dec_deg),
@@ -81,7 +81,7 @@ biome_plot <- ggplot() +
                    fill = biome),
                # adjust polygon borders
                colour = "gray98",
-               size   = 1)+
+               linewidth   = 1)+
   # fill the polygons with predefined colors
   scale_fill_manual(name   = "Whittaker biomes",
                     breaks = names(Ricklefs_colors),
@@ -221,53 +221,27 @@ save_plot(combined_plot,filename = "figures/combined_map_biomes_disturbance.pdf"
 #have very little data (4 and 3 data points respectively)
 med_maximum<-sites%>%gather(key="disturbance",value="value",fire,drought,precip_inc,windthrow)%>%
   dplyr::filter(value==TRUE)%>%
-  group_by(disturbance)%>%
   summarise(med_max=median((as.numeric(Max_after_disturbance)/365),na.rm = TRUE))
 
 sites%>%gather(key="disturbance",value="value",fire,drought,precip_inc,windthrow)%>%
   dplyr::filter(value==TRUE&(as.numeric(Max_after_disturbance)/365)<100)%>%
   ggplot(aes(x=as.numeric(Max_after_disturbance)/365))+
-  geom_histogram()+
+  geom_histogram(fill="#0000B0",alpha=0.5)+
   scale_x_continuous()+
-  facet_wrap(~disturbance,scales = "free")+
-  theme_bw()+
+  theme_cowplot()+
   theme(panel.grid.major = element_blank(), 
         panel.grid.minor = element_blank(),
-        text = element_text(size = 20))+
+        text = element_text(size = 20),
+        axis.text = element_text(size = 20))+
   xlab("Maximum time after disturbance (years)")+
   ylab("Number of studies")+
   scale_x_continuous(expand = c(0, 0)) +
   scale_y_continuous(expand = c(0, 0))+
-  geom_vline(data=med_maximum,aes(xintercept = med_max),size=2,lty=2)
-ggsave("figures/for_presentations/max_time_hist.png",width = 12,height = 8,units = "in",dpi=300)
+  geom_vline(xintercept = 3.16,lty=2,size=1)
+ggsave("figures/for_presentations/max_time_hist.png",width = 10,height = 7,units = "in",dpi=300)
 
 
 
-#minimum time after disturbance
-#at the moment I have removed insect pests and pathogens because they 
-#have very little data (4 and 3 data points respectively)
-
-med_minimum<-sites%>%gather(key="disturbance",value="value",fire,drought,precip_inc,windthrow)%>%
-  dplyr::filter(value==TRUE)%>%
-  group_by(disturbance)%>%
-  summarise(med_min=median((as.numeric(Min_after_disturbance)/365),na.rm = TRUE))
-
-names(sites)
-sites%>%gather(key="disturbance",value="value",fire,drought,precip_inc,windthrow)%>%
-  dplyr::filter(value==TRUE&(as.numeric(Min_after_disturbance)/365)<100)%>%
-  ggplot(aes(x=as.numeric(Min_after_disturbance)/365))+
-  geom_histogram()+
-  scale_x_continuous()+
-  facet_wrap(~disturbance,scales = "free")+
-  theme_bw()+
-  theme(panel.grid.major = element_blank(), 
-        panel.grid.minor = element_blank())+
-  xlab("Minimum time after disturbance (years)")+
-  ylab("Number of studies")+
-  scale_x_continuous(expand = c(0, 0)) +
-  scale_y_continuous(expand = c(0, 0))+
-  geom_vline(data=med_minimum,aes(xintercept = med_min),size=1,lty=2)
-ggsave("figures/min_time_hist.pdf",width = 8,height = 6,units = "in",dpi=300)
 
 
 ###########################################
@@ -302,7 +276,7 @@ sites$study_design<-ifelse(sites$paired==TRUE,paste("paired",sites$study_design,
 
 sites%>%gather(key="disturbance",value="value",fire,drought,precip_inc,windthrow,insect_pest,pathogen)%>%
   dplyr::filter(value==TRUE)%>%
-  group_by(study_design,disturbance)%>%
+  group_by(study_design)%>%
   summarise(no_studies=length(unique(Study_ID)))%>%
   mutate(design_label=as.factor(gsub("blocked ","blocked\n",study_design)))%>%
   mutate(design_label=as.factor(gsub("paired ","paired\n",design_label)))%>%
@@ -310,8 +284,8 @@ sites%>%gather(key="disturbance",value="value",fire,drought,precip_inc,windthrow
   mutate(design_label2=fct_relevel(design_label,"BA","CI","paired\nCI",
                                    "blocked\nCI","R-CI","blocked\nR-CI",
                                    "BACI","R-BACI","blocked\nBACI","blocked\nR-BACI"))%>%
-  ggplot(aes(x=design_label2,y=no_studies))+geom_bar(stat="identity")+
-  facet_wrap(~disturbance,scales ="free",ncol = 2)+
+  ggplot(aes(x=design_label2,y=no_studies))+
+  geom_bar(stat="identity")+
   theme_cowplot()+
   xlab("Study design")+
   ylab("Number of studies")+
@@ -322,7 +296,7 @@ ggsave(filename = "figures/for_presentations/study_methods_counts.png",height=25
 #alternative version showing whether studies are experimental or not
 sites%>%gather(key="disturbance",value="value",fire,drought,precip_inc,windthrow,insect_pest,pathogen)%>%
   dplyr::filter(value==TRUE)%>%
-  group_by(study_design,disturbance,exp_obs)%>%
+  group_by(study_design,exp_obs)%>%
   summarise(no_studies=length(unique(Study_ID)))%>%
   mutate(design_label=as.factor(gsub("blocked ","blocked\n",study_design)))%>%
   mutate(design_label=as.factor(gsub("paired ","paired\n",design_label)))%>%
@@ -332,13 +306,35 @@ sites%>%gather(key="disturbance",value="value",fire,drought,precip_inc,windthrow
                                    "BACI","R-BACI","blocked\nBACI","blocked\nR-BACI"))%>%
   ggplot(aes(x=design_label2,y=no_studies,fill=exp_obs))+
   geom_bar(stat="identity",position = position_dodge(),alpha=0.5)+
-  facet_wrap(~disturbance,scales ="free",ncol = 2)+
   theme_cowplot()+
   xlab("Study design")+
   ylab("Number of studies")+
-  theme(axis.text=element_text(size=8))+
+  theme(axis.text=element_text(size=12),
+        text=element_text(size=20))+
   scale_fill_viridis_d("Study type",option = "C")
-ggsave(filename = "figures/study_methods_counts_exp_obs.pdf",height=25,width=25,dpi = 150,units = "cm")
+ggsave(filename = "figures/for_presentations/study_methods_counts_exp_obs.png",height=6,width=10,dpi = 300,units = "in")
+
+#alternative version showing whether studies are experimental or not
+sites%>%gather(key="disturbance",value="value",fire,drought,precip_inc,windthrow,insect_pest,pathogen)%>%
+  dplyr::filter(value==TRUE)%>%
+  group_by(study_design,exp_obs)%>%
+  summarise(no_studies=length(unique(Study_ID)))%>%
+  mutate(design_label=as.factor(gsub("blocked ","blocked\n",study_design)))%>%
+  mutate(design_label=as.factor(gsub("paired ","paired\n",design_label)))%>%
+  print(n=40)%>%
+  mutate(design_label2=fct_relevel(design_label,"BA","CI","paired\nCI",
+                                   "blocked\nCI","R-CI","blocked\nR-CI",
+                                   "BACI","R-BACI","blocked\nBACI","blocked\nR-BACI"))%>%
+  ggplot(aes(x=design_label2,y=no_studies,fill=exp_obs))+
+  geom_bar(stat="identity",position = position_dodge(),alpha=0.5,fill="white")+
+  theme_cowplot()+
+  xlab("Study design")+
+  ylab("Number of studies")+
+  theme(axis.text=element_text(size=12),
+        text=element_text(size=20))+
+  scale_fill_viridis_d("Study type",option = "C")
+ggsave(filename = "figures/for_presentations/blank_study_methods_counts_exp_obs.png",height=6,width=10,dpi = 300,units = "in")
+
 
 #alternative heatmap version
 
@@ -387,7 +383,7 @@ fact_table$sample_area<-as.numeric(fact_table$sample_area)
 fact_table%>%distinct(Site_name,sampling_depth,disturbance_type)%>%#give unique values
   mutate(med_depth=median(sampling_depth,na.rm = TRUE))%>%#calculate median depth
   ggplot(aes(x=sampling_depth))+#plot this as a histogram
-  geom_histogram()+
+  geom_histogram(fill="#0000B0",alpha=0.5)+
   theme_cowplot()+
   scale_y_continuous(expand = c(0, 0))+
   scale_x_continuous(expand = c(0, 0))+
@@ -396,7 +392,7 @@ fact_table%>%distinct(Site_name,sampling_depth,disturbance_type)%>%#give unique 
   geom_vline(aes(xintercept=med_depth),size=1,lty=2)+
   theme(axis.text=element_text(size=20),
         text=element_text(size=20))
-ggsave(filename = "figures/for_presentations/depth_histogram.png",height=25,width=28,dpi = 300,units = "cm")
+ggsave(filename = "figures/for_presentations/depth_histogram.png",height=7,width=10,dpi = 300,units = "in")
 
 #############
 #sample area#
@@ -430,15 +426,46 @@ ggsave(filename = "figures/for_presentations/area_histogram.png",height=20,width
 #knowledge gaps and clusters##
 ##############################
 
-taxa<-read.csv("data/extracted/taxa_2022_08_27.csv")
+taxa<-read.csv("data/extracted/taxa_2022_12_01.csv")
 
+
+#blank taxonomic heatmap
+fact_table%>%
+  mutate(disturbance_type=fct_recode(disturbance_type,"multiple\ndisturbances"="insect pests and fire",
+                                     "multiple\ndisturbances"="insect pests and windthrow","precipitation\ndecreases"="drought",
+                                     "precipitation\nincreases"="precipication increases","pests and\npathogens"="pathogens",
+                                     "pests and\npathogens"="insect pests"))%>%
+  mutate(disturbance_type=fct_relevel(disturbance_type,"fire","precipitation\ndecreases","precipitation\nincreases",
+                                      "windthrow","pests and\npathogens","multiple\ndisturbances"))%>%
+  left_join(taxa,by = "Highest_taxonomic_resolution")%>%
+  filter(Functional_group_size!="?"&
+           !is.na(Functional_group_size))%>%
+  group_by(Functional_group_size,disturbance_type,.drop = FALSE)%>%
+  summarise(heat_count=n_distinct(Site_name))%>%
+  ungroup %>%
+  mutate(Functional_group_size=fct_relevel(Functional_group_size,"megafauna"))%>%
+  complete(Functional_group_size, disturbance_type, fill = list(heat_count = 0))%>%
+  ggplot(aes(x=disturbance_type,y=reorder(Functional_group_size ,desc(Functional_group_size)),
+             fill=heat_count))+
+  geom_tile(colour = "black",fill="white")+
+  theme_cowplot()+
+  scale_fill_continuous("No. of sites",low ="white",high="#0000B0",na.value = "white",trans="sqrt")+
+  theme(text=element_text(size=16),axis.text = element_text(size = 16))+
+  ylab("Faunal size class")+
+  scale_x_discrete(expand = c(0,0))+
+  scale_y_discrete(expand = c(0,0))+
+  xlab("Disturbance type")
+ggsave(filename = "figures/for_presentations/blank_size_disturbance_heatmap.png",height=15,width=27,dpi = 300,units = "cm")
+
+names(fact_table)
 #taxonomic heatmap
 fact_table%>%
   mutate(disturbance_type=fct_recode(disturbance_type,"multiple\ndisturbances"="insect pests and fire",
                                      "multiple\ndisturbances"="insect pests and windthrow","precipitation\ndecreases"="drought",
-                                     "precipication\nincreases"="precipication increases"))%>%
-  mutate(disturbance_type=fct_relevel(disturbance_type,"fire","precipitation\ndecreases","precipication\nincreases",
-                                      "windthrow","pathogens","insect pests","multiple\ndisturbances"))%>%
+                                     "precipitation\nincreases"="precipication increases","pests and\npathogens"="pathogens",
+                                     "pests and\npathogens"="insect pests"))%>%
+  mutate(disturbance_type=fct_relevel(disturbance_type,"fire","precipitation\ndecreases","precipitation\nincreases",
+                                      "windthrow","pests and\npathogens","multiple\ndisturbances"))%>%
   left_join(taxa,by = "Highest_taxonomic_resolution")%>%
   filter(Functional_group_size!="?"&
            !is.na(Functional_group_size))%>%
@@ -452,21 +479,25 @@ fact_table%>%
   geom_tile(colour = "black")+
   theme_cowplot()+
   scale_fill_continuous("No. of sites",low ="white",high="#0000B0",na.value = "white",trans="sqrt")+
-  theme(text=element_text(size=14),axis.text = element_text(size = 14))+
+  theme(text=element_text(size=16),axis.text = element_text(size = 16))+
   ylab("Faunal size class")+
   scale_x_discrete(expand = c(0,0))+
   scale_y_discrete(expand = c(0,0))+
-  xlab("Disturbance type")
-ggsave(filename = "figures/for_presentations/size_disturbance_heatmap.png",height=20,width=35,dpi = 300,units = "cm")
+  xlab("Disturbance type")+
+  theme(legend.key.height = unit(1,"cm"))
+ggsave(filename = "figures/for_presentations/size_disturbance_heatmap.png",height=15,width=30,dpi = 300,units = "cm")
 
 
 #detailed taxonomic heatmap
+names(fact_table)
+
 fact_table%>%
   mutate(disturbance_type=fct_recode(disturbance_type,"multiple\ndisturbances"="insect pests and fire",
                                      "multiple\ndisturbances"="insect pests and windthrow","precipitation\ndecreases"="drought",
-                                     "precipication\nincreases"="precipication increases"))%>%
-  mutate(disturbance_type=fct_relevel(disturbance_type,"fire","precipitation\ndecreases","precipication\nincreases",
-                                      "windthrow","pathogens","insect pests","multiple\ndisturbances"))%>%
+                                     "precipitation\nincreases"="precipication increases","pests and\npathogens"="pathogens",
+                                     "pests and\npathogens"="insect pests"))%>%
+  mutate(disturbance_type=fct_relevel(disturbance_type,"fire","precipitation\ndecreases","precipitation\nincreases",
+                                      "windthrow","pests and\npathogens","multiple\ndisturbances"))%>%
   left_join(taxa,by = "Highest_taxonomic_resolution")%>%
   filter(!is.na(taxon_to_use))%>%
   group_by(taxon_to_use,disturbance_type,.drop = FALSE)%>%
@@ -482,17 +513,19 @@ fact_table%>%
   ylab("Faunal taxonomic group")+
   scale_x_discrete(expand = c(0,0))+
   scale_y_discrete(expand = c(0,0))+
-  xlab("Disturbance type")
-ggsave(filename = "figures/taxa_disturbance_heatmap.pdf",height=30,width=25,dpi = 300,units = "cm")
+  xlab("Disturbance type")+
+  theme(legend.key.height = unit(1,"cm"))
+ggsave(filename = "figures/for_presentations/taxa_disturbance_heatmap.png",height=20,width=25,dpi = 300,units = "cm")
 
 
 #outcome vs disturbance heatmap
 table_check<-fact_table%>%
   mutate(disturbance_type=fct_recode(disturbance_type,"multiple\ndisturbances"="insect pests and fire",
                                      "multiple\ndisturbances"="insect pests and windthrow","precipitation\ndecreases"="drought",
-                                     "precipication\nincreases"="precipication increases"))%>%
-  mutate(disturbance_type=fct_relevel(disturbance_type,"fire","precipitation\ndecreases","precipication\nincreases",
-                                      "windthrow","pathogens","insect pests","multiple\ndisturbances"))%>%
+                                     "precipitation\nincreases"="precipication increases","pests and\npathogens"="pathogens",
+                                     "pests and\npathogens"="insect pests"))%>%
+  mutate(disturbance_type=fct_relevel(disturbance_type,"fire","precipitation\ndecreases","precipitation\nincreases",
+                                      "windthrow","pests and\npathogens","multiple\ndisturbances"))%>%
   group_by(disturbance_type,outcome,.drop = FALSE)%>%
   summarise(heat_count=n_distinct(Site_name))%>%
   ungroup %>%
@@ -507,17 +540,10 @@ table_check<-fact_table%>%
   scale_x_discrete(expand = c(0,0))+
   scale_y_discrete(expand = c(0,0))+
   xlab("Disturbance type")+
-  theme(axis.text=element_text(size=17),
-        text=element_text(size=17))
-ggsave(filename = "figures/for_presentations/outcome_disturbance_heatmap.png",height=25,width=35,dpi = 300,units = "cm")
+  theme(axis.text=element_text(size=16),
+        text=element_text(size=16))+
+  theme(legend.key.height = unit(1,"cm"))
+ggsave(filename = "figures/for_presentations/outcome_disturbance_heatmap.png",height=17,width=30,dpi = 300,units = "cm")
 
 
-#plot area
-ggplot(data=sites,aes(x=as.numeric(plot_area)))+
-  geom_histogram()+
-  theme_cowplot()+
-  ylab("number of sites")+
-  scale_x_continuous(expand = c(0,100),limits = c(0,5000))+
-  scale_y_continuous(expand = c(0,0))+
-  xlab("Plot area (m2)")
-ggsave(filename = "figures/plot_area.pdf",height=20,width=20,dpi = 300,units = "cm")
+

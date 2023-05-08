@@ -413,7 +413,7 @@ ggsave(filename = "figures/area_histogram.png",height=15,width=25,dpi = 300,unit
 #knowledge gaps and clusters##
 ##############################
 
-taxa<-read.csv("data/extracted/taxa_2022_08_27.csv")
+taxa<-read.csv("data/extracted/taxa_2022_12_01.csv")
 
 fact_table%>%
   mutate(disturbance_type=fct_recode(disturbance_type,"multiple\ndisturbances"="insect pests and fire",
@@ -427,33 +427,36 @@ fact_table%>%
   group_by(disturbance_type,.drop = FALSE)%>%
   summarise(heat_count=n_distinct(Site_name))
 
-#taxonomic heatmap
+#size class heatmap
 fact_table%>%
   mutate(disturbance_type=fct_recode(disturbance_type,"multiple\ndisturbances"="insect pests and fire",
          "multiple\ndisturbances"="insect pests and windthrow","precipitation\ndecreases"="drought",
-         "precipication\nincreases"="precipication increases"))%>%
+         "precipication\nincreases"="precipication increases","pests and\npathogens"="insect pests",
+         "pests and\npathogens"="pathogens"))%>%
   mutate(disturbance_type=fct_relevel(disturbance_type,"fire","precipitation\ndecreases","precipication\nincreases",
-                                      "windthrow","pathogens","insect pests","multiple\ndisturbances"))%>%
+                                      "windthrow","pests and\npathogens","multiple\ndisturbances"))%>%
   left_join(taxa,by = "Highest_taxonomic_resolution")%>%
   filter(Functional_group_size!="?"&
            !is.na(Functional_group_size))%>%
   group_by(Functional_group_size,disturbance_type,.drop = FALSE)%>%
   summarise(heat_count=n_distinct(Site_name))%>%
   ungroup %>%
-  mutate( Functional_group_size=fct_relevel(Functional_group_size,"megafauna"))%>%
+  mutate(Functional_group_size=fct_relevel(Functional_group_size,"megafauna"))%>%
   complete(Functional_group_size, disturbance_type, fill = list(heat_count = 0))%>%
-  ggplot(aes(x=disturbance_type,y=reorder(Functional_group_size ,desc(Functional_group_size)),
+  ggplot(aes(y=reorder(disturbance_type ,desc(disturbance_type)),x=Functional_group_size,
              fill=heat_count))+
   geom_tile(colour = "black")+
   theme_cowplot()+
   scale_fill_continuous("No. of sites",low ="white",high="#0000B0",na.value = "white",trans="sqrt")+
   theme(text=element_text(size=12),axis.text = element_text(size = 12))+
-  ylab("Faunal size class")+
+  xlab("Faunal size class")+
   scale_x_discrete(expand = c(0,0))+
   scale_y_discrete(expand = c(0,0))+
-  xlab("Disturbance type")
-ggsave(filename = "figures/size_disturbance_heatmap.pdf",height=15,width=30,dpi = 300,units = "cm")
-ggsave(filename = "figures/size_disturbance_heatmap.png",height=15,width=30,dpi = 300,units = "cm")
+  ylab("Disturbance type")+
+  theme(legend.position="bottom",
+        legend.key.width= unit(1, 'cm'))
+ggsave(filename = "figures/size_disturbance_heatmap.pdf",height=10,width=12,dpi = 300,units = "cm")
+ggsave(filename = "figures/size_disturbance_heatmap.png",height=10,width=12,dpi = 300,units = "cm")
 
 
 #detailed taxonomic heatmap

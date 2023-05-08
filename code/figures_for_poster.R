@@ -7,8 +7,6 @@ library(raster)
 library(maptools)
 library(cowplot)
 library(tidyverse)
-library(ggbeeswarm)
-library(RColorBrewer)
 
 #load in location data
 sites<-read.csv("data/extracted/sites_2022_09_28.csv")
@@ -74,14 +72,14 @@ biome_plot <- ggplot() +
                  y = precipitation), 
              size   = 6,
              shape  = 16,
-             colour = "dark blue",
-             alpha  = 0.4)+
+             colour = "black",
+             alpha  = 0.2)+
   ylab("Mean annual precipitation (mm)")+
   xlab("Mean annual temperature (°C)")+
   theme_bw()+
   theme(text = element_text(size = 24),axis.text = element_text(size=24)) 
 biome_plot
-ggsave("figures/for_poster/biome_plot.png",width = 35,height = 20,units = "cm",dpi=300)
+ggsave("figures/for_poster/biome_plot.png",width = 35,height = 20,units = "cm",dpi=600)
 
 
 ########################################
@@ -105,21 +103,28 @@ sites$study_design_score<-ifelse(sites$blocked==TRUE,sites$study_design_score+1,
 sites$study_design_score<-ifelse(sites$paired==TRUE,sites$study_design_score+1,sites$study_design_score)
 sites$study_design_score<-ifelse(sites$exp_obs=="experimental",sites$study_design_score+1,sites$study_design_score)
 
-unique(sites$exp_obs)
 
 #histogram version
-sites%>%gather(key="disturbance",value="value",fire,drought,precip_inc,windthrow,insect_pest,pathogen)%>%
+dist_study_design<-sites%>%gather(key="disturbance",value="value",fire,drought,precip_inc,windthrow,insect_pest,pathogen)%>%
   dplyr::filter(value==TRUE)%>%
-ggplot(aes(x=study_design_score))+
-  geom_bar()+
-  facet_wrap(~disturbance,scales = "free_y")+
+  mutate(disturbance_type=fct_recode(disturbance,"precipitation\ndecreases"="drought",
+                                     "precipication\nincreases"="precip_inc","insect pests"="insect_pest",
+                                     "pathogens"="pathogen"))%>%
+  mutate(disturbance_type=fct_relevel(disturbance_type,"fire","precipitation\ndecreases","precipication\nincreases",
+                                      "windthrow","pathogens","insect pests"))
+
+
+ggplot(dist_study_design,aes(x=study_design_score))+
+  geom_bar(fill="#FFDFAA")+
+  facet_wrap(~disturbance_type,scales = "free_y")+
   theme_cowplot()+
   scale_x_continuous(expand = c(0,0))+
   scale_y_continuous(expand = c(0,0))+
   xlab("Study design score")+
   ylab("Number of studies")+
-  theme(text=element_text(size=24),axis.text = element_text(size=24))
-ggsave(filename = "figures/for_poster/methods_histogram.png",height=20,width=30,dpi = 300,units = "cm")
+  theme(text=element_text(size=24),axis.text = element_text(size=24),
+        strip.background =element_rect(fill="#FFA100"))
+ggsave(filename = "figures/for_poster/methods_histogram.png",height=20,width=30,dpi = 600,units = "cm")
 
 
 ##############################
@@ -150,19 +155,22 @@ fact_table%>%
   ggplot(aes(y=reorder(disturbance_type ,desc(disturbance_type)),x=Functional_group_size,
              fill=countfactor))+
   geom_tile(colour = "white",size=3)+
-  theme_grey(base_size=30)+
+  theme_cowplot()+
   scale_fill_manual("No. of sites",values=rev(c("#FFFFFF","#FFE7BF","#FFD07F","#FFB83F","#FFA100")), na.value = "grey90")+
   xlab("Faunal size class")+
   scale_x_discrete(expand = c(0,0))+
   scale_y_discrete(expand = c(0,0))+
   ylab("Disturbance type")+
   theme(text=element_text(size=24),axis.text = element_text(size = 24),
-        legend.key.height= unit(3, 'cm'),legend.key.width=unit(2,'cm'),
+        legend.key.height= unit(2, 'cm'),legend.key.width=unit(2,'cm'),
         legend.text=element_text(face="bold"),
         plot.background=element_blank(),
-        panel.border=element_blank()
-  )
-ggsave(filename = "figures/for_poster/size_class_heatmap.png",height=20,width=30,dpi = 300,units = "cm")
+        panel.border=element_blank(),
+        axis.line=element_blank(),
+        axis.ticks=element_blank(),
+        axis.title.x = element_text(margin = margin(t = 100, r = 0, b = 0, l = 0)))
+ggsave(filename = "figures/for_poster/size_class_heatmap.png",height=20,width=30,dpi = 600,units = "cm")
+ggsave(filename = "figures/for_poster/size_class_heatmap.svg",height=20,width=30,dpi = 600,units = "cm")
 
 
 #circles representing screened papers

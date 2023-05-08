@@ -42,5 +42,20 @@ sysrev_output<-read.csv("data/screening/Screened_full_text.csv")
 #merge references together
 review_refs_merged <- left_join(sysrev_output, results, by = c("title"))
 
-#svae csv
+#save csv
 write.csv(review_refs_merged,"data/screening/merged_sysrev_refs.csv")
+
+#merge new papers
+#read in refs
+all_refs <- read_refs(
+  filename = "data/citation_chasing/deduplicated_citation_chasing.ris",
+  return_df = TRUE)
+#import new sysrev references
+sysrev_output_new<-read.csv("data/screening/updated_screened_full_text.csv")
+#merge references together
+review_refs_merged_new<-left_join(sysrev_output_new, all_refs, by = c("title"))
+
+#save csv
+write.csv(review_refs_merged_new,"data/screening/merged_sysrev_refs_new.csv")
+
+write_refs(review_refs_merged_new,format="ris",file = "data/screening/merged_sysrev_refs_new.ris")
