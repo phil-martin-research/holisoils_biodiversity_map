@@ -10,7 +10,6 @@ library(taxize)
 library(ggtree)
 library(ggplot2)
 
-
 #load in data
 fact_table<-read.csv("data/extracted/fact_table_2023_05_03.csv")  
 taxa<-read.csv("data/extracted/taxa_2023_05_05.csv")
@@ -63,7 +62,6 @@ fact_table%>%
         axis.ticks=element_blank())
 ggsave(filename = "figures/for_paper/size_class_heatmap.png",height=15,width=15,dpi = 600,units = "cm")
 
-
 #####################################
 #2-Phylogenetic treemap##############
 #####################################
@@ -97,7 +95,5 @@ d1<-data.frame(id=order_phylo$tip.label)%>%
 tree_tips%<+% d1 + geom_tippoint(aes(fill=site_count,size=site_count),shape=21)+
   scale_color_continuous()+
   scale_fill_viridis_c("No. of sites",guide = "legend") +
-  scale_size_continuous("No. of sites",range = c(1, 12))
+  scale_size_continuous("No. of sites",range = c(1, 12),limits=c(1,140))
 ggsave(filename = "figures/for_paper/order_phylogeny_count_v2.png",height=17,width=17,dpi = 300,units = "cm")
-
-
