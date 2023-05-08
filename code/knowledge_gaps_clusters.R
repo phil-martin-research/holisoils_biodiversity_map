@@ -90,10 +90,43 @@ tree_tips<-ggtree(order_phylo, branch.length = "none", layout = "circular") +
 #crate dataframe to associate label tips with numbers of sites at which data was recorded
 d1<-data.frame(id=order_phylo$tip.label)%>%
   left_join(order_count,by="id")
-#plot tips with colour and size that varies depending on the number of sites at wihich
+#plot tips with colour and size that varies depending on the number of sites at which
 #data for each order was recorded
 tree_tips%<+% d1 + geom_tippoint(aes(fill=site_count,size=site_count),shape=21)+
   scale_color_continuous()+
   scale_fill_viridis_c("No. of sites",guide = "legend") +
   scale_size_continuous("No. of sites",range = c(1, 12),limits=c(1,140))
 ggsave(filename = "figures/for_paper/order_phylogeny_count_v2.png",height=17,width=17,dpi = 300,units = "cm")
+
+
+################################################
+#3 - outcomes###################################
+################################################
+
+#outcome vs disturbance heatmap
+table_check<-fact_table%>%
+  mutate(disturbance_type=fct_recode(disturbance_type,"multiple\ndisturbances"="insect pests and fire",
+                                     "multiple\ndisturbances"="insect pests and windthrow","precipitation\ndecreases"="drought",
+                                     "precipitation\nincreases"="precipication increases","pests and\npathogens"="pathogens",
+                                     "pests and\npathogens"="insect pests","multiple\ndisturbances"="insect pests and drought"))%>%
+  mutate(disturbance_type=fct_relevel(disturbance_type,"fire","precipitation\ndecreases","precipitation\nincreases",
+                                      "windthrow","pests and\npathogens","multiple\ndisturbances"))%>%
+  group_by(disturbance_type,outcome,.drop = FALSE)%>%
+  summarise(heat_count=n_distinct(Site_name))%>%
+  ungroup %>%
+  complete(outcome, disturbance_type, fill = list(heat_count = 0))
+ggplot(data=table_check,aes(x=disturbance_type,y=reorder(outcome,desc(outcome)),
+                            fill=heat_count))+
+  geom_tile(colour = "black")+
+  theme_cowplot()+
+  scale_fill_continuous("No. of sites",low ="white",high="#0000B0",na.value = "white",trans="sqrt")+
+  theme(text=element_text(size=12),axis.text = element_text(size = 12))+
+  ylab("Outcome")+
+  scale_x_discrete(expand = c(0,0))+
+  scale_y_discrete(expand = c(0,0))+
+  xlab("Disturbance type")+
+  theme(axis.text=element_text(size=12),
+        text=element_text(size=12))+
+  theme(legend.key.height = unit(1,"cm"))
+ggsave(filename = "figures/for_paper/outcome_disturbance_heatmap.png",height=17,width=24,dpi = 300,units = "cm")
+
