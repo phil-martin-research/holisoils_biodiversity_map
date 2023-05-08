@@ -64,7 +64,6 @@ fact_table%>%
 ggsave(filename = "figures/for_paper/size_class_heatmap.png",height=15,width=15,dpi = 600,units = "cm")
 
 
-
 #####################################
 #2-Phylogenetic treemap##############
 #####################################
@@ -80,105 +79,21 @@ order_count<-fact_table%>%
   filter(!is.na(order)&order!="")%>%
   mutate(sqrt_count=sqrt(site_count))
 
-order_count%>%
-  print(n=40)
-
+#assign id as the order for each taxonomic group to allow for join later on
 order_count$id<-order_count$order
 
 #use taxize to find taxonomy for different orders
 order_class<-classification(order_count$order, db = "itis")
 order_tree<-class2tree(order_class,check=TRUE) 
 
-#create an object based on the phlogenetic tree produced by taxize
-order_phylo<-order_tree$phylo
-
-order_phylo$site_count<-order_count$site_count
-
-
-order_tree$phylo$tip.label
-
-
-#try plotting this with ggplot
-tree_tips<-ggtree(order_phylo,branch.length = "none",layout = "circular")+
-  geom_tiplab2(hjust=-0.5)+
-  geom_tippoint(aes(color=tip.label))+
-  scale_x_continuous(expand = expansion(mult=c(0.05,0.40)))
-
-
-?geom_tippoint
-
-order_phylo$count
-
-ggtree(order_phylo,branch.length = "none")+
-  geom_text(aes(label=node),hjust=-0.3)
-
-#add points to tip
-tree_tips+
-  geom_tippoint(aes(color=count))
-
-order_phylo$count
-
-#put a point representing Dermaptera
-tree_tips+
-  geom_point2(aes(subset=(node==7)),shape=16,size=3.87)+#dermaptera
-  geom_point2(aes(subset=(node==4)),shape=16,size=7.07)+#blattodea
-  geom_point2(aes(subset=(node==17)),shape=16,size=4.24)+#orthoptera
-  geom_point2(aes(subset=(node==22)),shape=16,size=1)+#Siphonaptera
-  geom_point2(aes(subset=(node==5)),shape=16,size=11.5)+#Coleoptera
-  geom_point2(aes(subset=(node==23)),shape=16,size=4.8)+#thysanoptera
-  geom_point2(aes(subset=(node==9)),shape=16,size=4.9)+#hemiptera
-  geom_point2(aes(subset=(node==3)),shape=16,size=1.41)+#archaeognatha
-  geom_point2(aes(subset=(node==6)),shape=16,size=10.5)+#collembola
-  geom_point2(aes(subset=(node==24)),shape=16,size=2.45)+#trombidiformes
-  geom_point2(aes(subset=(node==16)),shape=16,size=6.48)+#oribatida
-  geom_point2(aes(subset=(node==12)),shape=16,size=5.10)+#mesostigmata
-  geom_point2(aes(subset=(node==2)),shape=16,size=7.55)+#araneae
-  geom_point2(aes(subset=(node==14)),shape=16,size=4.12)+#opilones
-  geom_point2(aes(subset=(node==18)),shape=16,size=1)+#palpigradi
-  geom_point2(aes(subset=(node==19)),shape=16,size=5.66)+#pseudoscorpion
-  geom_point2(aes(subset=(node==21)),shape=16,size=1.41)+#scorpiones
-  geom_point2(aes(subset=(node==11)),shape=16,size=6.24)+#isopoda
-  geom_point2(aes(subset=(node==1)),shape=16,size=3)+#amphipoda
-  geom_point2(aes(subset=(node==15)),shape=16,size=4.8)+#opisthopora
-  geom_point2(aes(subset=(node==8)),shape=16,size=3.74)+#enchytraeidae
-  geom_point2(aes(subset=(node==13)),shape=16,size=1.41)+#neoophora
-  geom_point2(aes(subset=(node==10)),shape=16,size=3.46)+#homoptera
-  geom_point2(aes(subset=(node==20)),shape=16,size=3.61)#psocoptera
-ggsave("figures/for_paper/order_phylogeny_count.png",width = 20,height = 20,units="cm",dpi=300)
-
-?ggtree
-
-#play around with ggtree examples
-
-set.seed(2020)
-x <- rtree(30)
-d <- data.frame(label=x$tip.label, var1=abs(rnorm(30)), var2=abs(rnorm(30)))
-tree <- full_join(x, d, by='label')
-trs <- list(TREE1 = tree, TREE2 = tree)
-
-
-
-class(trs) <- 'treedataList'
-ggtree(trs) + facet_wrap(~.id) + 
-  geom_tippoint(aes(subset=.id == 'TREE1', colour=var1)) + 
-  scale_colour_gradient(low='blue', high='red') +  
-  ggnewscale::new_scale_colour()  + 
-  geom_tippoint(aes(colour=var2), data=td_filter(.id == "TREE2")) + 
-  scale_colour_viridis_c()
-
-
-dput(order_phylo)
-
-
-#attempt to fix code
-
+#plot this data as a tree using ggtree
 tree_tips<-ggtree(order_phylo, branch.length = "none", layout = "circular") +
-  geom_tiplab2(hjust = -0.25)
-
-
+  geom_tiplab2(hjust = -0.25)+scale_x_continuous(expand = expansion(mult=c(0.05,0.40)))
+#crate dataframe to associate label tips with numbers of sites at which data was recorded
 d1<-data.frame(id=order_phylo$tip.label)%>%
   left_join(order_count,by="id")
-
+#plot tips with colour and size that varies depending on the number of sites at wihich
+#data for each order was recorded
 tree_tips%<+% d1 + geom_tippoint(aes(fill=site_count,size=site_count),shape=21)+
   scale_color_continuous()+
   scale_fill_viridis_c("No. of sites",guide = "legend") +
