@@ -8,18 +8,23 @@ library(treemap)
 library(ggdendro)
 library(taxize)
 library(ggtree)
-library(ggplot2)
 
 #load in data
 fact_table<-read.csv("data/extracted/fact_table_2023_05_03.csv")  
 taxa<-read.csv("data/extracted/taxa_2023_05_05.csv")
 
+#these are the colours to use in figures for the paper
+#"#00348c",
+#"#fdad00",
+#"#808af0",
+#"#ffdf00"
+
 ###############################
 #1- size class vs disturbance##
 ###############################
 
-#taxonomic heatmap
-fact_table%>%
+#size class heatmap
+size_heatmap<-fact_table%>%
   mutate(disturbance_type=fct_recode(disturbance_type,
                                      "multiple\ndisturbances"="insect pests and fire",
                                      "multiple\ndisturbances"="insect pests and windthrow",
@@ -48,19 +53,20 @@ fact_table%>%
   scale_fill_manual("No. of sites",values=rev(c("#FFFFFF","#FFE7BF","#FFD07F","#FFB83F","#FFA100")), na.value = "grey90")+
   xlab("Faunal size class")+
   scale_x_discrete(expand = c(0,0))+
-  scale_y_discrete(expand = expand_scale(mult=c(0.4,0)))+
+  scale_y_discrete(expand = expansion(mult=c(0.4,0)))+
   ylab("Disturbance type")+
   draw_image("data/images/carabid_vector.png",x=0.5,y=-0.8,scale=1.4)+
   draw_image("data/images/collembola_vector.png",x=1.5,y=-0.8,scale=1.3)+
   draw_image("data/images/nematode_vector.png",x=2.5,y=-0.8,scale=0.8)+
-  theme(text=element_text(size=14),axis.text = element_text(size = 10),
+  theme(text=element_text(size=8),axis.text = element_text(size = 8),
         legend.key.height= unit(1, 'cm'),legend.key.width=unit(1,'cm'),
         legend.text=element_text(face="bold"),
         plot.background=element_blank(),
         panel.border=element_blank(),
         axis.line=element_blank(),
         axis.ticks=element_blank())
-ggsave(filename = "figures/for_paper/size_class_heatmap.png",height=15,width=15,dpi = 600,units = "cm")
+size_heatmap
+ggsave(filename = "figures/for_paper/size_class_heatmap.png",height=10,width=10,dpi = 600,units = "cm")
 
 #####################################
 #2-Phylogenetic treemap##############
@@ -86,18 +92,24 @@ order_tree<-class2tree(order_class,check=TRUE)
 
 #plot this data as a tree using ggtree
 tree_tips<-ggtree(order_phylo, branch.length = "none", layout = "circular") +
-  geom_tiplab2(hjust = -0.25)+scale_x_continuous(expand = expansion(mult=c(0.05,0.40)))
+  geom_tiplab2(hjust = -0.25,size=4)+scale_x_continuous(expand = expansion(mult=c(0.05,0.40)))
 #crate dataframe to associate label tips with numbers of sites at which data was recorded
 d1<-data.frame(id=order_phylo$tip.label)%>%
   left_join(order_count,by="id")
 #plot tips with colour and size that varies depending on the number of sites at which
 #data for each order was recorded
-tree_tips%<+% d1 + geom_tippoint(aes(fill=site_count,size=site_count),shape=21)+
-  scale_color_continuous()+
-  scale_fill_viridis_c("No. of sites",guide = "legend") +
-  scale_size_continuous("No. of sites",range = c(1, 12),limits=c(1,140))
+tree_tips2<-tree_tips%<+% d1 + geom_tippoint(aes(fill=site_count,size=site_count),shape=21)+
+  scale_fill_continuous("No. of sites",guide = "legend",limits=c(1,150),breaks=c(10,25,50,75,100,125,150),low ="light grey",high="#00348c",na.value = "white",trans="sqrt")+
+  scale_size_continuous("No. of sites",range = c(1, 12),limits=c(1,150),breaks=c(10,25,50,75,100,125,150))+
+  theme(legend.position = "bottom",
+        text=element_text(size=8),
+        axis.text = element_text(size=6))+
+  guides(fill=guide_legend(nrow=1))
+tree_tips2
 ggsave(filename = "figures/for_paper/order_phylogeny_count_v2.png",height=17,width=17,dpi = 300,units = "cm")
 
+
+#combine size class and phylogeny into one figure
 
 ################################################
 #3 - outcomes###################################
