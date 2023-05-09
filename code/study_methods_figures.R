@@ -6,6 +6,17 @@ library(tidyverse)
 library(cowplot)
 library(ggbeeswarm)
 
+#these are the colours to use in figures for the paper
+#"#00348c", - navy blue
+#"#808af0" - light blue
+#"#e9ecff" - very light blue
+#"#fdad00" - orange
+#"#ffdf00" - yellow
+#"#fffdae" - light yellow
+
+#blue palette - '#00348c', '#4854a3', '#7377ba', '#9a9dd1', '#c2c4e8', '#e9ecff'
+
+
 #load in data on study sites
 sites<-read.csv("data/extracted/sites_2023_05_03.csv")
 
@@ -56,44 +67,34 @@ site_data <- site_data %>%
 # Reorder the factor levels
 site_data$design_label <- fct_relevel(site_data$design_label, design_levels)
 
-
-site_data%>%
-  group_by(design_label)%>%
-  summarise(no_studies=sum(no_studies))%>%
-  ggplot(aes(x=design_label,y=no_studies))+
-  geom_bar(stat="identity")+
-  theme_cowplot()+
-  xlab("Study design")+
-  ylab("Number of sites")+
-  theme(axis.text=element_text(size=8))
-ggsave(filename = "figures/for_paper/study_methods_counts.png",height=15,width=15,dpi = 150,units = "cm")
-
-#alternative version showing whether studies are experimental or not
+#plot showing whether studies are experimental or not
 study_design_bar_obs_exp<-site_data%>%
   group_by(design_label,exp_obs)%>%
   summarise(no_studies=sum(no_studies))%>%
+  
   ggplot(aes(x=design_label,y=no_studies,fill=exp_obs))+
-  geom_bar(stat="identity",position = position_dodge(),alpha=0.5)+
+  geom_bar(stat="identity",position = position_dodge())+
   theme_cowplot()+
   xlab("Study design")+
   ylab("Number of sites")+
-  theme(axis.text=element_text(size=8),
+  theme(axis.text=element_text(size=10),
         text=element_text(size=12),
         legend.position = "bottom")+
-  scale_fill_viridis_d("Study type",option = "C")
+  scale_fill_manual("Study type",values = c("#808af0","#fffdae"))+
+  scale_y_continuous(expand = c(0,0))
 study_design_bar_obs_exp
-ggsave(filename = "figures/for_paper/study_methods_counts_exp_obs.png",height=15,width=15,dpi = 300,units = "cm")
+ggsave(filename = "figures/for_paper/study_methods_counts_exp_obs.png",height=10,width=18,dpi = 300,units = "cm")
 
-#alternative facetted version
+#alternative version facetted by disturbance
 ggplot(site_data,aes(x=design_label,y=no_studies,fill=exp_obs))+
-geom_bar(stat="identity",position = position_dodge(),alpha=0.5)+
+geom_bar(stat="identity",position = position_dodge())+
 theme_cowplot()+
 xlab("Study design")+
 ylab("Number of sites")+
 theme(axis.text=element_text(size=8),
       text=element_text(size=12),
       legend.position = "bottom")+
-scale_fill_viridis_d("Study type",option = "C")+
+scale_fill_manual("Study type",values = c("#808af0","#fffdae"))+
 facet_wrap(~disturbance_label,scales = "free",ncol = 2)
 ggsave(filename = "figures/for_paper/study_methods_counts_exp_obs_dist.png",height=25,width=25,dpi = 300,units = "cm")
 
