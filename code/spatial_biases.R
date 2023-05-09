@@ -1,4 +1,4 @@
-#script to assess the bias of studies related to fire
+#script to assess the geographic biases of studies
 rm(list = ls())
 
 library(raster)
@@ -11,9 +11,126 @@ library(statip)
 library(cowplot)
 library(plotrix)
 library(dismo)
+library(plotbiomes)
 
 #stop problems with spherical geometry
 sf::sf_use_s2(FALSE)
+
+
+#####################################
+#1 - map and biome plot##############
+#####################################
+
+#load in location data
+sites<-read.csv("data/extracted/sites_2023_05_03.csv")
+
+
+sites$lat_cal<-ifelse(is.na(sites$Lat_dec_deg),
+                      sites$Latitude_deg+(sites$Latitude_min/60)+(sites$Latitude_sec/3600),
+                      sites$Lat_dec_deg)
+sites$lon_cal<-ifelse(is.na(sites$Lon_dec_deg),
+                      sites$Longitude_deg+(sites$Longitude_min/60)+(sites$Longitude_sec/3600),
+                      sites$Lon_dec_deg)
+
+#filter data to remove duplicate coordinates
+unique_sites<-sites%>%distinct(lat_cal,lon_cal,.keep_all = TRUE)%>%
+  filter(!is.na(lat_cal))%>%
+  mutate(lat_1_deg=round(lat_cal/4)*4,lon_1_deg=round(lon_cal/4)*4)%>%
+  group_by(lat_1_deg,lon_1_deg)%>%
+  summarise(no_sites=length(lat_1_deg),mean_lat=mean(lat_cal),mean_lon=mean(lon_cal))
+
+
+#make global map
+world_map <- map_data("world")
+site_map<-ggplot(world_map, aes(x = long, y = lat, group = group)) +
+  geom_polygon(fill="lightgray",colour="dark grey")+
+  theme_bw()+
+  geom_point(data=unique_sites,aes(x=mean_lon,y=mean_lat,size=no_sites),
+             group=NA,shape=16,alpha=0.4,colour="dark blue")+
+  coord_equal(ylim = c(-55,80))+
+  scale_size_continuous("Number\nof sites",labels = c(1,3,6,9,11),breaks = c(1,3,6,9,11),range = c(2,5))+
+  theme(axis.title = element_text(colour="white"),
+        axis.text = element_text(colour="white"),
+        axis.ticks=element_blank(),
+        panel.grid.major = element_blank(), 
+        panel.grid.minor = element_blank(),
+        legend.position = "bottom",
+        legend.margin=margin(t=-30),
+        text = element_text(size = 10))+
+  scale_y_continuous(expand = expansion(0,5))+
+  scale_x_continuous(expand = expansion(0,0))
+
+site_map
+
+#biome plot
+
+#turn coordinates into spatial points dataframe
+xy <-dplyr::select(sites,lon_cal,lat_cal)%>%filter(!is.na(lon_cal)&!is.na(lat_cal))
+
+sites_filtered<-sites%>%
+  filter(!is.na(lon_cal)&!is.na(lat_cal))
+
+spdf <- SpatialPointsDataFrame(coords = xy, data = sites_filtered,
+                               proj4string = CRS("+proj=longlat +datum=WGS84 +ellps=WGS84 +towgs84=0,0,0"))
+
+# ===== Prepare raster stack
+# Read temperature and precipitation as raster stack.
+# Low resolution raster datasets come with 'plotbiomes' package.
+path <- system.file("extdata", "temp_pp.tif", package = "plotbiomes")
+temp_pp <- raster::stack(path)
+names(temp_pp) <- c("temperature", "precipitation")
+
+# ===== Extract from raster stack
+# Extract temperature and precipitation values from the raster datasets
+extractions <- raster::extract(temp_pp, spdf, df = TRUE)
+# Adjust temperature values to normal scale because WorldClim temperature data
+# has a scale factor of 10 (integer storage for saving space).
+extractions$temperature <- extractions$temperature/10
+
+
+#plot biome plot
+biome_plot <- ggplot() +
+  # add biome polygons
+  geom_polygon(data = Whittaker_biomes,
+               aes(x    = temp_c,
+                   y    = precp_cm*10,
+                   fill = biome),
+               # adjust polygon borders
+               colour = "gray98",
+               size   = 1)+
+  # fill the polygons with predefined colors
+  scale_fill_manual(name   = "Whittaker biomes",
+                    breaks = names(Ricklefs_colors),
+                    labels = names(Ricklefs_colors),
+                    values = Ricklefs_colors)+
+  #add site data
+  geom_point(data = extractions, 
+             aes(x = temperature, 
+                 y = precipitation), 
+             size   = 3,
+             shape  = 16,
+             colour = "black",
+             alpha  = 0.2)+
+  ylab("Mean annual precipitation (mm)")+
+  xlab("Mean annual temperature (°C)")+
+  theme_bw()+
+  theme(text = element_text(size = 10),
+        axis.text = element_text(size=10))+
+  scale_y_continuous(expand = expansion(0,0))+
+  scale_x_continuous(expand = expansion(0,0))
+biome_plot
+
+plot_grid(NULL,site_map,NULL,biome_plot,
+          align = "hv",
+          axis = "l",
+          rel_heights=c(-0.2,1.4,-0.3,1),
+          labels = c("(a)","(a)","","(b)"),
+          nrow = 4,ncol = 1)
+ggsave("figures/for_paper/map_biomes.png",width = 20,height = 20,units = "cm",dpi=300)
+
+#####################################
+#2- biases in disturbance length#####
+#####################################
 
 #load in fire duration data
 dur_files<-list.files("data/spatial_data/fires/fire_duration/",full.names = TRUE)
