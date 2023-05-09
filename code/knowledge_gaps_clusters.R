@@ -14,10 +14,14 @@ fact_table<-read.csv("data/extracted/fact_table_2023_05_03.csv")
 taxa<-read.csv("data/extracted/taxa_2023_05_05.csv")
 
 #these are the colours to use in figures for the paper
-#"#00348c",
-#"#fdad00",
-#"#808af0",
-#"#ffdf00"
+#"#00348c", - navy blue
+#"#808af0" - light blue
+#"#e9ecff" - very light blue
+#"#fdad00" - orange
+#"#ffdf00" - yellow
+#"#fffdae" - light yellow
+
+#blue palette - '#00348c', '#4854a3', '#7377ba', '#9a9dd1', '#c2c4e8', '#e9ecff'
 
 ###############################
 #1- size class vs disturbance##
@@ -50,7 +54,7 @@ size_heatmap<-fact_table%>%
              fill=countfactor))+
   geom_tile(colour = "white",size=3)+
   theme_cowplot()+
-  scale_fill_manual("No. of sites",values=rev(c("#FFFFFF","#FFE7BF","#FFD07F","#FFB83F","#FFA100")), na.value = "grey90")+
+  scale_fill_manual("No. of sites",values=rev(c("#e9ecff","#b8bae2","#878ac5","#535da8","#00348c")), na.value = "grey90")+
   xlab("Faunal size class")+
   scale_x_discrete(expand = c(0,0))+
   scale_y_discrete(expand = expansion(mult=c(0.4,0)))+
@@ -58,13 +62,16 @@ size_heatmap<-fact_table%>%
   draw_image("data/images/carabid_vector.png",x=0.5,y=-0.8,scale=1.4)+
   draw_image("data/images/collembola_vector.png",x=1.5,y=-0.8,scale=1.3)+
   draw_image("data/images/nematode_vector.png",x=2.5,y=-0.8,scale=0.8)+
-  theme(text=element_text(size=8),axis.text = element_text(size = 8),
-        legend.key.height= unit(1, 'cm'),legend.key.width=unit(1,'cm'),
+  theme(text=element_text(size=10),axis.text = element_text(size = 10),
+        legend.key.height= unit(0.7, 'cm'),legend.key.width=unit(0.7,'cm'),
         legend.text=element_text(face="bold"),
         plot.background=element_blank(),
         panel.border=element_blank(),
         axis.line=element_blank(),
-        axis.ticks=element_blank())
+        axis.ticks=element_blank(),
+        legend.position = "bottom",
+        legend.justification = "left")+
+  guides(fill = guide_legend(reverse = TRUE))
 size_heatmap
 ggsave(filename = "figures/for_paper/size_class_heatmap.png",height=10,width=10,dpi = 600,units = "cm")
 
@@ -92,18 +99,22 @@ order_tree<-class2tree(order_class,check=TRUE)
 
 #plot this data as a tree using ggtree
 tree_tips<-ggtree(order_phylo, branch.length = "none", layout = "circular") +
-  geom_tiplab2(hjust = -0.25,size=4)+scale_x_continuous(expand = expansion(mult=c(0.05,0.40)))
+  geom_tiplab2(hjust = -0.3,size=3)+
+  scale_x_continuous(expand = expansion(mult=c(0,0.4)))
 #crate dataframe to associate label tips with numbers of sites at which data was recorded
 d1<-data.frame(id=order_phylo$tip.label)%>%
   left_join(order_count,by="id")
 #plot tips with colour and size that varies depending on the number of sites at which
 #data for each order was recorded
 tree_tips2<-tree_tips%<+% d1 + geom_tippoint(aes(fill=site_count,size=site_count),shape=21)+
-  scale_fill_continuous("No. of sites",guide = "legend",limits=c(1,150),breaks=c(10,25,50,75,100,125,150),low ="light grey",high="#00348c",na.value = "white",trans="sqrt")+
-  scale_size_continuous("No. of sites",range = c(1, 12),limits=c(1,150),breaks=c(10,25,50,75,100,125,150))+
+  scale_fill_continuous("No. of sites",guide = "legend",limits=c(1,150),breaks=c(10,25,50,75,100,150),low ="#b8bae2",high="#00348c",na.value = "white",trans="sqrt")+
+  scale_size_continuous("No. of sites",range = c(1, 12),limits=c(1,150),breaks=c(10,25,50,75,100,150))+
   theme(legend.position = "bottom",
-        text=element_text(size=8),
-        axis.text = element_text(size=6))+
+        text=element_text(size=10),
+        axis.text = element_text(size=6),
+        legend.key.width = unit(0.25, 'cm'),
+        legend.key.height = unit(0.25, 'cm'),
+        legend.justification = "left")+
   guides(fill=guide_legend(nrow=1))
 tree_tips2
 ggsave(filename = "figures/for_paper/order_phylogeny_count_v2.png",height=17,width=17,dpi = 300,units = "cm")
@@ -111,34 +122,48 @@ ggsave(filename = "figures/for_paper/order_phylogeny_count_v2.png",height=17,wid
 
 #combine size class and phylogeny into one figure
 
+comb_size_phlyo<-plot_grid(size_heatmap,tree_tips2,labels=c("(a)","(b)"),align = "hv",rel_widths = c(0.9,1))
+save_plot("figures/for_paper/size_phylo_comb.png",comb_size_phlyo,base_height = 15,base_width = 30,units="cm",dpi=300)
+save_plot("figures/for_paper/size_phylo_comb.pdf",comb_size_phlyo,base_height = 15,base_width = 30,units="cm",dpi=300)
+
+
 ################################################
 #3 - outcomes###################################
 ################################################
 
 #outcome vs disturbance heatmap
+
 table_check<-fact_table%>%
-  mutate(disturbance_type=fct_recode(disturbance_type,"multiple\ndisturbances"="insect pests and fire",
-                                     "multiple\ndisturbances"="insect pests and windthrow","precipitation\ndecreases"="drought",
-                                     "precipitation\nincreases"="precipication increases","pests and\npathogens"="pathogens",
-                                     "pests and\npathogens"="insect pests","multiple\ndisturbances"="insect pests and drought"))%>%
-  mutate(disturbance_type=fct_relevel(disturbance_type,"fire","precipitation\ndecreases","precipitation\nincreases",
-                                      "windthrow","pests and\npathogens","multiple\ndisturbances"))%>%
-  group_by(disturbance_type,outcome,.drop = FALSE)%>%
+  mutate(disturbance_type=fct_recode(disturbance_type,"Multiple\ndisturbances"="insect pests and fire",
+                                     "Multiple\ndisturbances"="insect pests and windthrow","Precipitation\ndecreases"="drought",
+                                     "Precipitation\nincreases"="precipication increases","Pests and\npathogens"="pathogens",
+                                     "Pests and\npathogens"="insect pests","Multiple\ndisturbances"="insect pests and drought",
+                                     "Fire"="fire","Windthrow"="windthrow"))%>%
+  mutate(outcome_type=fct_recode(outcome,
+                                 "Abundance"="abundance",
+                                 "Alpha diversity"="alpha diversity",
+                                 "Beta diversity"="beta diversity",
+                                 "Community\ncomposition"="community composition",
+                                 "Evenness"="evenness",
+                                 "Newtoworks"="network ",
+                                 "Survival"="survival "))%>%
+  mutate(disturbance_type=fct_relevel(disturbance_type,"Fire","Precipitation\ndecreases","Precipitation\nincreases",
+                                      "Windthrow","Pests and\npathogens","Multiple\ndisturbances"))%>%
+  group_by(disturbance_type,outcome_type,.drop = FALSE)%>%
   summarise(heat_count=n_distinct(Site_name))%>%
   ungroup %>%
-  complete(outcome, disturbance_type, fill = list(heat_count = 0))
-ggplot(data=table_check,aes(x=disturbance_type,y=reorder(outcome,desc(outcome)),
-                            fill=heat_count))+
+  complete(outcome_type, disturbance_type, fill = list(heat_count = 0))
+ggplot(data=table_check,aes(y=disturbance_type,x=reorder(outcome_type,desc(outcome_type)),fill=heat_count))+
   geom_tile(colour = "black")+
   theme_cowplot()+
-  scale_fill_continuous("No. of sites",low ="white",high="#0000B0",na.value = "white",trans="sqrt")+
-  theme(text=element_text(size=12),axis.text = element_text(size = 12))+
-  ylab("Outcome")+
-  scale_x_discrete(expand = c(0,0))+
-  scale_y_discrete(expand = c(0,0))+
-  xlab("Disturbance type")+
-  theme(axis.text=element_text(size=12),
+  scale_fill_continuous("No. of sites",low ="white",high="#00348c",na.value = "white",trans="sqrt")+
+  theme(text=element_text(size=8),axis.text = element_text(size = 8))+
+  ylab("Disturbance type")+
+  scale_x_discrete(expand = c(0,0),limits=rev)+
+  scale_y_discrete(expand = c(0,0),limits=rev)+
+  xlab("Outcome")+
+  theme(legend.key.height=unit(1,"cm"),
+        axis.text=element_text(size=12),
         text=element_text(size=12))+
-  theme(legend.key.height = unit(1,"cm"))
-ggsave(filename = "figures/for_paper/outcome_disturbance_heatmap.png",height=17,width=24,dpi = 300,units = "cm")
-
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
+ggsave(filename = "figures/for_paper/outcome_disturbance_heatmap.png",height=16,width=18,dpi = 300,units = "cm")
