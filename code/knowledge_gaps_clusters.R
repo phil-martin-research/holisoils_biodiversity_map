@@ -54,7 +54,7 @@ size_count<-fact_table%>%
 size_heatmap<-ggplot(size_count,aes(y=reorder(disturbance_type ,desc(disturbance_type)),x=Functional_group_size,
              fill=countfactor))+
   geom_tile(colour = "white",size=3)+
-  geom_text(data=size_count,aes(label=heat_count))+
+  geom_text(data=size_count,aes(label=heat_count),colour="grey50")+
   theme_cowplot()+
   scale_fill_manual("No. of sites",values=rev(c("#e9ecff","#b8bae2","#878ac5","#535da8","#00348c")), na.value = "grey90")+
   xlab("Faunal size class")+
@@ -101,6 +101,11 @@ order_tree<-class2tree(order_class,check=TRUE)
 order_phylo<-order_tree$phylo
 order_phylo$site_count<-order_count$site_count
 order_tree$phylo$tip.label
+
+#output numbers of sites as a table
+order_count%>%
+  arrange(-site_count)%>%
+  print(n=30)
 
 
 #plot this data as a tree using ggtree
@@ -151,7 +156,7 @@ table_check<-fact_table%>%
                                  "Beta diversity"="beta diversity",
                                  "Community\ncomposition"="community composition",
                                  "Evenness"="evenness",
-                                 "Newtoworks"="network ",
+                                 "Networks"="network ",
                                  "Survival"="survival "))%>%
   mutate(disturbance_type=fct_relevel(disturbance_type,"Fire","Precipitation\ndecreases","Precipitation\nincreases",
                                       "Windthrow","Pests and\npathogens","Multiple\ndisturbances"))%>%
@@ -161,6 +166,7 @@ table_check<-fact_table%>%
   complete(outcome_type, disturbance_type, fill = list(heat_count = 0))
 ggplot(data=table_check,aes(y=disturbance_type,x=reorder(outcome_type,desc(outcome_type)),fill=heat_count))+
   geom_tile(colour = "black")+
+  geom_text(aes(label=heat_count),colour="grey50")+
   theme_cowplot()+
   scale_fill_continuous("No. of sites",low ="white",high="#00348c",na.value = "white",trans="sqrt")+
   theme(text=element_text(size=8),axis.text = element_text(size = 8))+
