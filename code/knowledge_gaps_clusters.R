@@ -81,8 +81,6 @@ ggsave(filename = "figures/for_paper/size_class_heatmap.png",height=10,width=10,
 #2-Phylogenetic treemap##############
 #####################################
 
-names(fact_table)
-
 #count the number of sites where organisms were identified
 #for a particular order
 order_count<-fact_table%>%
@@ -99,7 +97,10 @@ order_count$id<-order_count$order
 order_class<-classification(order_count$order, db = "itis")
 order_tree<-class2tree(order_class,check=TRUE) 
 
-?class2tree
+#create an object based on the phlogenetic tree produced by taxize
+order_phylo<-order_tree$phylo
+order_phylo$site_count<-order_count$site_count
+order_tree$phylo$tip.label
 
 
 #plot this data as a tree using ggtree
