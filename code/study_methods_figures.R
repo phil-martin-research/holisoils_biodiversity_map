@@ -11,7 +11,7 @@ library(ggbeeswarm)
 #"#808af0" - light blue
 #"#e9ecff" - very light blue
 #"#fdad00" - orange
-#"#ffdf00" - yellow
+#"#ffdf4b" - yellow
 #"#fffdae" - light yellow
 
 #blue palette - '#00348c', '#4854a3', '#7377ba', '#9a9dd1', '#c2c4e8', '#e9ecff'
@@ -19,7 +19,6 @@ library(ggbeeswarm)
 
 #load in data on study sites
 sites<-read.csv("data/extracted/sites_2023_05_03.csv")
-
 
 ########################################
 #1 - Study design (BA, CI, BACI etc)###
@@ -34,8 +33,9 @@ sites$study_design<-ifelse(sites$before_after==TRUE,"BA","")
 sites$study_design<-ifelse(sites$controlled==TRUE,paste(sites$study_design,"CI",sep=""),sites$study_design)
 sites$study_design<-ifelse(sites$randomized==TRUE,paste("R-",sites$study_design,sep=""),sites$study_design)
 sites$study_design<-ifelse(sites$blocked==TRUE,paste("blocked",sites$study_design,sep=" "),sites$study_design)
-sites$study_design<-ifelse(sites$paired==TRUE,paste("paired",sites$study_design,sep=" "),sites$study_design)
+sites$study_design<-ifelse(sites$paired==TRUE,paste("blocked",sites$study_design,sep=" "),sites$study_design)
 sites$study_design<-ifelse(sites$study_design=="","A",sites$study_design)
+sites$study_design<-ifelse(is.na(sites$study_design),"A",sites$study_design)
 
 #create column for different disturbances
 sites<-sites%>%gather(key="disturbance",value="value",fire,drought,precip_inc,windthrow,insect_pest,pathogen)%>%
@@ -53,7 +53,7 @@ sites<-sites%>%
                       "Pests & pathogens"="pathogen"))
 
 # Define factor level order
-design_levels <- c("A", "BA", "CI", "paired\nCI", "blocked\nCI", "R-CI", "blocked\nR-CI", "BACI", "R-BACI", "blocked\nBACI", "blocked\nR-BACI")
+design_levels <- c("A", "BA", "CI", "blocked\nCI", "R-CI", "blocked\nR-CI", "BACI", "R-BACI", "blocked\nBACI", "blocked\nR-BACI")
 
 # Extract relevant sites and summarize data by group
 site_data <- sites %>%
@@ -63,6 +63,9 @@ site_data <- sites %>%
 # Add labels to the factors
 site_data <- site_data %>%
   mutate(design_label = factor(gsub("blocked ", "blocked\n", study_design), levels = design_levels))
+
+site_data%>%
+  print(n=50)
 
 # Reorder the factor levels
 site_data$design_label <- fct_relevel(site_data$design_label, design_levels)
@@ -78,12 +81,15 @@ study_design_bar_obs_exp<-site_data%>%
   xlab("Study design")+
   ylab("Number of sites")+
   theme(axis.text=element_text(size=10),
-        text=element_text(size=12),
-        legend.position = "bottom")+
-  scale_fill_manual("Study type",values = c("#808af0","#fffdae"))+
+        text=element_text(size=10))+
+  scale_fill_manual("Study type",values = c("#808af0","#ffdf4b"))+
   scale_y_continuous(expand = c(0,0))
-study_design_bar_obs_exp
-ggsave(filename = "figures/for_paper/study_methods_counts_exp_obs.png",height=10,width=18,dpi = 300,units = "cm")
+study_design_bar_obs_exp+
+  annotate("segment",x=1,y=-42,xend=10,yend=-42,colour="black",arrow=arrow(length = unit(0.3,"cm"),type="closed"),size=2,)+
+  annotate("text",x=5,y=-35,colour="black",size=4,label="Increasing methodological robustness")+
+  coord_cartesian(ylim=c(0,180),clip="off")+
+  theme(plot.margin = margin(0,0,2,0, "cm"))
+ggsave(filename = "figures/for_paper/study_methods_counts_exp_obs.png",height=12,width=20,dpi = 300,units = "cm")
 
 #alternative version facetted by disturbance
 ggplot(site_data,aes(x=design_label,y=no_studies,fill=exp_obs))+
@@ -169,14 +175,15 @@ ggplot(sites_years_longer,aes(y=no_years,x=disturbance_label,fill=time_type))+
   geom_violin(draw_quantiles = c(0.5),alpha=0.5,dodge.width=0.9)+
   scale_y_continuous(limits = c(-1,50),expand = c(0,0))+
   scale_x_discrete(expand = c(0, 0))+
-  scale_fill_viridis_d("",option = "C",labels=c('Maximum', 'Minimum'))+
-  scale_colour_viridis_d("",option = "C",labels=c('Maximum', 'Minimum'))+
+  scale_fill_manual("",values=c("#808af0","#ffdf4b"),labels=c('Maximum', 'Minimum'))+
+  scale_colour_manual("",values=c("#808af0","#ffdf4b"),labels=c('Maximum', 'Minimum'))+
   ylab("Time after disturbance (years)")+
   xlab("Disturbance type")+
   theme_cowplot()+
   guides(fill = guide_legend(override.aes = list(shape = NA)))+
-  theme(legend.position = "bottom")
-ggsave("figures/for_paper/min_max_violin.png",width = 18,height = 18,dpi = 300,units = "cm")
+  theme(text=element_text(size=10),
+        axis.text = element_text(size=10))
+ggsave("figures/for_paper/min_max_violin.png",width = 18,height = 12,dpi = 300,units = "cm")
 
 ######################################################################################
 #3 -sampling depth####################################################################

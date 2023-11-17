@@ -28,7 +28,7 @@ taxa<-read.csv("data/extracted/taxa_2023_05_05.csv")
 ###############################
 
 #size class heatmap
-size_heatmap<-fact_table%>%
+size_count<-fact_table%>%
   mutate(disturbance_type=fct_recode(disturbance_type,
                                      "multiple\ndisturbances"="insect pests and fire",
                                      "multiple\ndisturbances"="insect pests and windthrow",
@@ -48,11 +48,13 @@ size_heatmap<-fact_table%>%
   #mutate(Functional_group_size=fct_relevel(Functional_group_size,"megafauna"))%>%
   complete(Functional_group_size, disturbance_type, fill = list(heat_count = 0))%>%
   mutate(countfactor=cut(heat_count,breaks=c(-1,0,5,10,25,50,max(heat_count,na.rm=TRUE)),
-                         labels=c("0","1-5","6-10","11-25","26-50","50-164")))%>%
-  mutate(countfactor=factor(as.character(countfactor), levels=rev(levels(countfactor))))%>%
-  ggplot(aes(y=reorder(disturbance_type ,desc(disturbance_type)),x=Functional_group_size,
+                         labels=c("0","1-5","6-10","11-25","26-50","50-165")))%>%
+  mutate(countfactor=factor(as.character(countfactor), levels=rev(levels(countfactor))))
+  
+size_heatmap<-ggplot(size_count,aes(y=reorder(disturbance_type ,desc(disturbance_type)),x=Functional_group_size,
              fill=countfactor))+
   geom_tile(colour = "white",size=3)+
+  geom_text(data=size_count,aes(label=heat_count))+
   theme_cowplot()+
   scale_fill_manual("No. of sites",values=rev(c("#e9ecff","#b8bae2","#878ac5","#535da8","#00348c")), na.value = "grey90")+
   xlab("Faunal size class")+
@@ -72,7 +74,7 @@ size_heatmap<-fact_table%>%
         legend.position = "bottom",
         legend.justification = "left")+
   guides(fill = guide_legend(reverse = TRUE))
-size_heatmap
+
 ggsave(filename = "figures/for_paper/size_class_heatmap.png",height=10,width=10,dpi = 600,units = "cm")
 
 #####################################
@@ -96,6 +98,9 @@ order_count$id<-order_count$order
 #use taxize to find taxonomy for different orders
 order_class<-classification(order_count$order, db = "itis")
 order_tree<-class2tree(order_class,check=TRUE) 
+
+?class2tree
+
 
 #plot this data as a tree using ggtree
 tree_tips<-ggtree(order_phylo, branch.length = "none", layout = "circular") +

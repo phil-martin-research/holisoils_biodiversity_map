@@ -234,14 +234,14 @@ library(ncdf4)
 library(lubridate)
 library(terra)
 
-spei_12<-nc_open("data/spatial_data/spei/spei12.nc")
-
 spei_raster<-brick("data/spatial_data/spei/spei06.nc",varname='spei')
 
 #select years since 2000
 length(names(spei_raster))
 tail(names(spei_raster))
 spei_2000<-spei_raster[[1200:1440]]
+
+plot(spei_2000)
 
 
 #intersect to only give values for forests
