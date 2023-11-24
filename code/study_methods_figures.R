@@ -2,9 +2,7 @@
 
 #load packages
 
-library(tidyverse)
-library(cowplot)
-library(ggbeeswarm)
+pacman::p_load(tidyverse,cowplot,scales,ggtext,lemon,ggbeeswarm,ggpattern)
 
 #these are the colours to use in figures for the paper
 #"#00348c", - navy blue
@@ -46,8 +44,8 @@ sites$disturbance<-as.factor(sites$disturbance)
 sites<-sites%>%
   mutate(disturbance_label=fct_recode(disturbance,
                       "Fire"="fire",
-                      "Precipitation\ndecreases"="drought",
-                      "Precipitation\nincreases"="precip_inc",
+                      "Precipitation\nchanges"="drought",
+                      "Precipitation\nchanges"="precip_inc",
                       "Windthrow"="windthrow",
                       "Pests & pathogens"="insect_pest",
                       "Pests & pathogens"="pathogen"))
@@ -57,51 +55,39 @@ design_levels <- c("A", "BA", "CI", "blocked\nCI", "R-CI", "blocked\nR-CI", "BAC
 
 # Extract relevant sites and summarize data by group
 site_data <- sites %>%
-  group_by(study_design, exp_obs, disturbance_label) %>%
-  summarise(no_studies = length(unique(Study_ID)))
+  complete(study_design, exp_obs,disturbance_label)%>%
+  group_by(disturbance_label,study_design, exp_obs)%>% 
+  summarise(no_studies = sum(!is.na(Site_ID)))%>%
+  mutate(no_studies=if_else(no_studies==0,0.01,no_studies))
 
 # Add labels to the factors
 site_data <- site_data %>%
   mutate(design_label = factor(gsub("blocked ", "blocked\n", study_design), levels = design_levels))
 
-site_data%>%
-  print(n=50)
-
 # Reorder the factor levels
 site_data$design_label <- fct_relevel(site_data$design_label, design_levels)
 
-#plot showing whether studies are experimental or not
-study_design_bar_obs_exp<-site_data%>%
-  group_by(design_label,exp_obs)%>%
-  summarise(no_studies=sum(no_studies))%>%
-  
-  ggplot(aes(x=design_label,y=no_studies,fill=exp_obs))+
-  geom_bar(stat="identity",position = position_dodge())+
-  theme_cowplot()+
-  xlab("Study design")+
-  ylab("Number of sites")+
-  theme(axis.text=element_text(size=10),
-        text=element_text(size=10))+
-  scale_fill_manual("Study type",values = c("#808af0","#ffdf4b"))+
-  scale_y_continuous(expand = c(0,0))
-study_design_bar_obs_exp+
-  annotate("segment",x=1,y=-42,xend=10,yend=-42,colour="black",arrow=arrow(length = unit(0.3,"cm"),type="closed"),size=2,)+
-  annotate("text",x=5,y=-35,colour="black",size=4,label="Increasing methodological robustness")+
-  coord_cartesian(ylim=c(0,180),clip="off")+
-  theme(plot.margin = margin(0,0,2,0, "cm"))
-ggsave(filename = "figures/for_paper/study_methods_counts_exp_obs.png",height=12,width=20,dpi = 300,units = "cm")
 
-#alternative version facetted by disturbance
-ggplot(site_data,aes(x=design_label,y=no_studies,fill=exp_obs))+
-geom_bar(stat="identity",position = position_dodge())+
+ggplot(site_data,aes(y=design_label,x=no_studies,fill=disturbance_label,pattern=exp_obs))+
+  geom_bar_pattern(stat="identity",
+                   position = position_dodge(preserve = "single"),
+                   color = "black", 
+                   pattern_fill = "black",
+                   pattern_angle = 45,
+                   pattern_density = 0.1,
+                   pattern_spacing = 0.025,
+                   pattern_key_scale_factor = 0.6)+
 theme_cowplot()+
-xlab("Study design")+
-ylab("Number of sites")+
-theme(axis.text=element_text(size=8),
-      text=element_text(size=12),
+ylab("Study design")+
+xlab("Number of sites")+
+theme(axis.text=element_text(size=12),
+      text=element_text(size=14),
       legend.position = "bottom")+
-scale_fill_manual("Study type",values = c("#808af0","#fffdae"))+
-facet_wrap(~disturbance_label,scales = "free",ncol = 2)
+  scale_fill_viridis_d("Disturbance")+
+  scale_pattern_manual(values = c(experimental = "stripe", observational = "none"))+
+  guides(pattern = guide_legend(override.aes = list(fill = "white")),
+         fill = guide_legend(override.aes = list(pattern = "none")))+
+  scale_x_continuous(trans = "sqrt")
 ggsave(filename = "figures/for_paper/study_methods_counts_exp_obs_dist.png",height=25,width=25,dpi = 300,units = "cm")
 
 ###############################################################
