@@ -32,11 +32,17 @@ sites$lon_cal<-ifelse(is.na(sites$Lon_dec_deg),
                       sites$Longitude_deg+(sites$Longitude_min/60)+(sites$Longitude_sec/3600),
                       sites$Lon_dec_deg)
 
+#assign disturbance type
+sites$dist_type<-ifelse(sites$fire==TRUE,"Fire",
+                        ifelse(sites$precip_inc==TRUE|sites$drought==TRUE,"Precipitation change",
+                               ifelse(sites$windthrow==TRUE,"Windthrow",
+                                      ifelse(sites$pathogen==TRUE|sites$insect_pest==TRUE,"Pest or pathogen","NA"))))
+
 #filter data to remove duplicate coordinates
 unique_sites<-sites%>%distinct(lat_cal,lon_cal,.keep_all = TRUE)%>%
   filter(!is.na(lat_cal))%>%
   mutate(lat_1_deg=round(lat_cal/4)*4,lon_1_deg=round(lon_cal/4)*4)%>%
-  group_by(lat_1_deg,lon_1_deg)%>%
+  group_by(lat_1_deg,lon_1_deg,dist_type)%>%
   summarise(no_sites=length(lat_1_deg),mean_lat=mean(lat_cal),mean_lon=mean(lon_cal))
 
 
@@ -45,8 +51,8 @@ world_map <- map_data("world")
 site_map<-ggplot(world_map, aes(x = long, y = lat, group = group)) +
   geom_polygon(fill="lightgray",colour="dark grey")+
   theme_bw()+
-  geom_point(data=unique_sites,aes(x=mean_lon,y=mean_lat,size=no_sites),
-             group=NA,shape=16,alpha=0.4,colour="dark blue")+
+  geom_point(data=unique_sites,aes(x=mean_lon,y=mean_lat,size=no_sites,colour=dist_type),
+             group=NA,shape=16,alpha=0.6)+
   coord_equal(ylim = c(-55,80))+
   scale_size_continuous("Number\nof sites",labels = c(1,3,6,9,11),breaks = c(1,3,6,9,11),range = c(2,5))+
   theme(axis.title = element_text(colour="white"),
@@ -58,7 +64,9 @@ site_map<-ggplot(world_map, aes(x = long, y = lat, group = group)) +
         legend.margin=margin(t=-30),
         text = element_text(size = 10))+
   scale_y_continuous(expand = expansion(0,5))+
-  scale_x_continuous(expand = expansion(0,0))
+  scale_x_continuous(expand = expansion(0,0))+
+  scale_colour_viridis_d("Disturbance\ntype")+
+  guides(colour = guide_legend(override.aes = list(size=4)))
 
 site_map
 
