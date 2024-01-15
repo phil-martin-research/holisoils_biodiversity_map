@@ -2,7 +2,7 @@
 
 #load packages
 
-pacman::p_load(tidyverse,cowplot,scales,ggtext,lemon,ggbeeswarm,ggpattern)
+pacman::p_load(tidyverse,cowplot,scales,ggtext,lemon,ggbeeswarm,ggpattern,nlme,lme4,emmeans)
 
 #these are the colours to use in figures for the paper
 #"#00348c", - navy blue
@@ -58,7 +58,7 @@ site_data <- sites %>%
   complete(study_design, exp_obs,disturbance_label)%>%
   group_by(disturbance_label,study_design, exp_obs)%>% 
   summarise(no_studies = sum(!is.na(Site_ID)))%>%
-  mutate(no_studies=if_else(no_studies==0,0.01,no_studies))
+  mutate(no_studies=if_else(no_studies==0,0.0001,no_studies))
 
 # Add labels to the factors
 site_data <- site_data %>%
@@ -76,17 +76,20 @@ ggplot(site_data,aes(y=design_label,x=no_studies,fill=disturbance_label,pattern=
                    pattern_angle = 45,
                    pattern_density = 0.1,
                    pattern_spacing = 0.025,
-                   pattern_key_scale_factor = 0.6)+
+                   pattern_key_scale_factor = 0.6,
+                   alpha=0.8)+
 theme_cowplot()+
 ylab("Study design")+
 xlab("Number of sites")+
 theme(axis.text=element_text(size=12),
       text=element_text(size=14),
-      legend.position = "bottom")+
+      legend.position = "bottom",
+      legend.box="vertical",
+      legend.margin=margin())+
   scale_fill_viridis_d("Disturbance")+
-  scale_pattern_manual(values = c(experimental = "stripe", observational = "none"))+
-  guides(pattern = guide_legend(override.aes = list(fill = "white")),
-         fill = guide_legend(override.aes = list(pattern = "none")))+
+  scale_pattern_manual("Observation/experimental",values = c(experimental = "stripe", observational = "none"))+
+  guides(fill = guide_legend(override.aes = list(pattern = "none")),
+         pattern = guide_legend(override.aes = list(fill = "white")))+
   scale_x_continuous(trans = "sqrt")
 ggsave(filename = "figures/for_paper/study_methods_counts_exp_obs_dist.png",height=25,width=25,dpi = 300,units = "cm")
 
@@ -170,6 +173,33 @@ ggplot(sites_years_longer,aes(y=no_years,x=disturbance_label,fill=time_type))+
   theme(text=element_text(size=10),
         axis.text = element_text(size=10))
 ggsave("figures/for_paper/min_max_violin.png",width = 18,height = 12,dpi = 300,units = "cm")
+
+sites$max_year<-(as.numeric(sites$Max_after_disturbance)/365)
+sites$max_year_log<-log(sites$max_year)
+
+sites_subset<-sites%>%filter(max_year>0&!is.na(max_year))
+
+#model differences
+max_model<-lme(max_year_log~disturbance_label-1,random=~1|Study_ID,data=sites_subset,na.action = na.omit)
+summary(max_model)
+
+emmeans(max_model,list(pairwise ~ disturbance_label), adjust = "tukey")
+
+exp(max_model$coefficients$fixed)
+
+#now do the same for minimum values 
+sites$min_year<-(as.numeric(sites$Min_after_disturbance)/365)
+sites$min_year_log<-log(sites$min_year)
+
+sites_subset_min<-sites%>%filter(min_year>0&!is.na(min_year))
+
+#model differences
+min_model<-lme(min_year_log~disturbance_label-1,random=~1|Study_ID,data=sites_subset_min,na.action = na.omit)
+summary(min_model)
+exp(min_model$coefficients$fixed)
+
+emmeans(min_model,list(pairwise ~ disturbance_label), adjust = "tukey")
+
 
 ######################################################################################
 #3 -sampling depth####################################################################

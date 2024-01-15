@@ -2,12 +2,7 @@
 
 rm(list = ls())
 
-library(cowplot)
-library(tidyverse)
-library(treemap)
-library(ggdendro)
-library(taxize)
-library(ggtree)
+pacman::p_load(cowplot,tidyverse,treemap,ggdendro,taxize,ggtree)
 
 #load in data
 fact_table<-read.csv("data/extracted/fact_table_2023_05_03.csv")  
@@ -54,7 +49,7 @@ size_count<-fact_table%>%
 size_heatmap<-ggplot(size_count,aes(y=reorder(disturbance_type ,desc(disturbance_type)),x=Functional_group_size,
              fill=countfactor))+
   geom_tile(colour = "white",size=3)+
-  geom_text(data=size_count,aes(label=heat_count),colour="grey50")+
+  geom_text(data=size_count,aes(label=heat_count),colour="black",size=4)+
   theme_cowplot()+
   scale_fill_manual("No. of sites",values=rev(c("#e9ecff","#b8bae2","#878ac5","#535da8","#00348c")), na.value = "grey90")+
   xlab("Faunal size class")+
@@ -74,7 +69,7 @@ size_heatmap<-ggplot(size_count,aes(y=reorder(disturbance_type ,desc(disturbance
         legend.position = "bottom",
         legend.justification = "left")+
   guides(fill = guide_legend(reverse = TRUE))
-
+size_heatmap
 ggsave(filename = "figures/for_paper/size_class_heatmap.png",height=10,width=10,dpi = 600,units = "cm")
 
 #####################################
@@ -93,8 +88,9 @@ order_count<-fact_table%>%
 #assign id as the order for each taxonomic group to allow for join later on
 order_count$id<-order_count$order
 
+
 #use taxize to find taxonomy for different orders
-order_class<-classification(order_count$order, db = "itis")
+order_class<-classification(order_count$order, db = "gbif")
 order_tree<-class2tree(order_class,check=TRUE) 
 
 #create an object based on the phlogenetic tree produced by taxize
@@ -164,9 +160,10 @@ table_check<-fact_table%>%
   summarise(heat_count=n_distinct(Site_name))%>%
   ungroup %>%
   complete(outcome_type, disturbance_type, fill = list(heat_count = 0))
+
 ggplot(data=table_check,aes(y=disturbance_type,x=reorder(outcome_type,desc(outcome_type)),fill=heat_count))+
   geom_tile(colour = "black")+
-  geom_text(aes(label=heat_count),colour="grey50")+
+  geom_text(aes(label=heat_count),colour="black",size=4)+
   theme_cowplot()+
   scale_fill_continuous("No. of sites",low ="white",high="#00348c",na.value = "white",trans="sqrt")+
   theme(text=element_text(size=8),axis.text = element_text(size = 8))+
