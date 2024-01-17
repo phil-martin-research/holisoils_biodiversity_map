@@ -52,7 +52,7 @@ site_map<-ggplot(world_map, aes(x = long, y = lat, group = group)) +
   geom_polygon(fill="lightgray",colour="dark grey")+
   theme_bw()+
   geom_point(data=unique_sites,aes(x=mean_lon,y=mean_lat,size=no_sites,colour=dist_type),
-             group=NA,shape=16,alpha=0.6)+
+             group=NA,shape=16,alpha=0.4)+
   coord_equal(ylim = c(-55,80))+
   scale_size_continuous("Number\nof sites",labels = c(1,3,6,9,11),breaks = c(1,3,6,9,11),range = c(2,5))+
   theme(axis.title = element_text(colour="white"),
