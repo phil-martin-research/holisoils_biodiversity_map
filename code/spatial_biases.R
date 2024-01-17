@@ -43,7 +43,7 @@ site_map<-ggplot(world_map, aes(x = long, y = lat, group = group)) +
   theme_bw()+
   geom_point(data=unique_sites,aes(size=no_sites,x=mean_lon,y=mean_lat,fill=dist_type,colour=dist_type),
              group=NA,shape=21,alpha=0.6,stroke = 0.5)+
-  coord_equal(ylim = c(-60,80))+
+  coord_equal(ylim = c(-80,80))+
   scale_size_continuous("Number\nof sites",labels = c(1,3,6,9,11),breaks = c(1,3,6,9,11),range = c(1,4))+
   theme(axis.title = element_text(colour="white"),
         axis.text = element_text(colour="white"),
@@ -59,7 +59,7 @@ site_map<-ggplot(world_map, aes(x = long, y = lat, group = group)) +
   scale_colour_manual("Disturbance\ntype",values = c("#ff615d","#f1e137","#72aedf","#a07aff"))+
   guides(colour = guide_legend(override.aes = list(size=4)))+
   geom_magnify(from=c(xmin=-10,xmax=25,ymin=35,ymax=70),
-               to=c(xmin=-170,xmax=-100,ymin=-60,ymax=10))
+               to=c(xmin=40,xmax=105,ymin=-80,ymax=-15))
 
 site_map
 
@@ -88,8 +88,17 @@ extractions <- raster::extract(temp_pp, spdf, df = TRUE)
 # has a scale factor of 10 (integer storage for saving space).
 extractions$temperature <- extractions$temperature/10
 
-#merge extractions with 
+#merge extractions with disturbance type
 extractions$dist_type<-sites_filtered$dist_type
+
+#create binned data on precipitation and temperature so that we can count the
+#number of studies in a particular range
+#1 degree and 10 mm at the moment
+extractions_summary<-extractions%>%
+  mutate(temperature_round=round(temperature,0),precip_round=round(precipitation,-1))%>%
+  group_by(temperature_round,precip_round,dist_type)%>%
+  summarise(no_sites=length(temperature_round))
+
 
 #plot biome plot
 biome_plot <- ggplot() +
@@ -107,11 +116,11 @@ biome_plot <- ggplot() +
                     labels = names(Ricklefs_colors),
                     values = Ricklefs_colors)
   #add site data
-biome_plot_2<-biome_plot+geom_point(data = extractions, 
-             aes(x = temperature, 
-                 y = precipitation,
-                 colour=dist_type), 
-             size   = 3,
+biome_plot_2<-biome_plot+geom_point(data = extractions_summary, 
+             aes(x = temperature_round, 
+                 y = precip_round,
+                 colour=dist_type,
+                 size=no_sites), 
              shape  = 16,
              alpha  = 0.8)+
   ylab("Mean annual precipitation (mm)")+
@@ -122,7 +131,9 @@ biome_plot_2<-biome_plot+geom_point(data = extractions,
   scale_y_continuous(expand = expansion(0,0))+
   scale_x_continuous(expand = expansion(0,0))+
   scale_colour_manual(values = c("#ff615d","#f1e137","#72aedf","#a07aff"))+
-  guides(colour="none")
+  scale_size_continuous("Number\nof sites",labels = c(1,3,6,9,11),breaks = c(1,3,6,9,11),range = c(1,4))+
+  guides(colour="none",size="none")
+  
 biome_plot_2
 
 plot_grid(NULL,site_map,NULL,biome_plot_2,
