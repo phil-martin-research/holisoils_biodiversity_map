@@ -5,8 +5,8 @@ rm(list = ls())
 pacman::p_load(cowplot,tidyverse,treemap,ggdendro,taxize,ggtree)
 
 #load in data
-fact_table<-read.csv("data/extracted/fact_table_2023_05_03.csv")  
-taxa<-read.csv("data/extracted/taxa_2023_05_05.csv")
+fact_table<-read.csv("data/extracted/fact_table_2024_01_16.csv")  
+taxa<-read.csv("data/extracted/taxa_2024_01_16.csv")
 
 #these are the colours to use in figures for the paper
 #"#00348c", - navy blue
@@ -22,36 +22,52 @@ taxa<-read.csv("data/extracted/taxa_2023_05_05.csv")
 #1- size class vs disturbance##
 ###############################
 
-#size class heatmap
+#to do:
+#1 - tidy up this code so that it's more compact and easier to follow
+#2 - fix problem of order in which disturbances plot - DONE
+#3 - heatmap with taxonomic order vs disturbance type
+#4 - similar heatmap with trophic information for a subset of studies
+#5 - add numbers of sites to outcome heatmap
+#6 - rework study design figure
+#7 - change labels for study length figure
+#8 - change colours for disturbance intensity plot
+#9 - combine all the code for figures in one script
+#10 - produce code to clean and reformat data
+
+
 size_count<-fact_table%>%
-  mutate(disturbance_type=fct_recode(disturbance_type,
-                                     "multiple\ndisturbances"="insect pests and fire",
-                                     "multiple\ndisturbances"="insect pests and windthrow",
-                                     "multiple\ndisturbances"="insect pests and drought",
-                                     "precipitation\ndecreases"="drought",
-                                     "precipication\nincreases"="precipication increases",
-                                     "pests & pathogens"="insect pests",
-                                     "pests & pathogens"="pathogens"))%>%
-  mutate(disturbance_type=fct_relevel(disturbance_type,"fire","precipitation\ndecreases","precipication\nincreases",
-                                      "windthrow","pests & pathogens","multiple\ndisturbances"))%>%
-  left_join(taxa,by = "Highest_taxonomic_resolution")%>%
+  select(disturbance_type,Highest_taxonomic_resolution,Site_name)%>%
+  mutate(disturbance_type=fct_recode(
+    disturbance_type,
+    "Multiple\ndisturbances"="insect pests and fire",
+    "Multiple\ndisturbances"="insect pests and windthrow",
+    "Multiple\ndisturbances"="insect pests and drought",
+    "Precipitation\nchange"="drought",
+    "Precipitation\nchange"="precipication increases",
+    "Pests & pathogens"="insect pests",
+    "Pests & pathogens"="pathogens",
+    "Fire"="fire",
+    "Windthrow"="windthrow"))%>%
+  dplyr::left_join(taxa,by = join_by(Highest_taxonomic_resolution==highest_taxonomic_resolution))%>%
   filter(Functional_group_size!="?"&
            !is.na(Functional_group_size))%>%
   group_by(Functional_group_size,disturbance_type,.drop = FALSE)%>%
   summarise(heat_count=n_distinct(Site_name))%>%
   ungroup %>%
-  #mutate(Functional_group_size=fct_relevel(Functional_group_size,"megafauna"))%>%
   complete(Functional_group_size, disturbance_type, fill = list(heat_count = 0))%>%
   mutate(countfactor=cut(heat_count,breaks=c(-1,0,5,10,25,50,max(heat_count,na.rm=TRUE)),
                          labels=c("0","1-5","6-10","11-25","26-50","50-165")))%>%
-  mutate(countfactor=factor(as.character(countfactor), levels=rev(levels(countfactor))))
+  mutate(countfactor=factor(as.character(countfactor), levels=rev(levels(countfactor))))%>%
+  mutate(disturbance_type=fct_relevel(disturbance_type,"Fire","Precipitation\nchange",
+                                      "Windthrow","Pests & pathogens","Multiple\ndisturbances"))
   
+
 size_heatmap<-ggplot(size_count,aes(y=reorder(disturbance_type ,desc(disturbance_type)),x=Functional_group_size,
              fill=countfactor))+
   geom_tile(colour = "white",size=3)+
   geom_text(data=size_count,aes(label=heat_count),colour="black",size=4)+
   theme_cowplot()+
-  scale_fill_manual("No. of sites",values=rev(c("#e9ecff","#b8bae2","#878ac5","#535da8","#00348c")), na.value = "grey90")+
+  scale_fill_manual("No. of sites",values=rev(c("grey90","#e9ecff","#b8bae2","#878ac5","#535da8","#00348c")), na.value = "grey90")+
   xlab("Faunal size class")+
   scale_x_discrete(expand = c(0,0))+
   scale_y_discrete(expand = expansion(mult=c(0.4,0)))+
@@ -73,66 +89,56 @@ size_heatmap
 ggsave(filename = "figures/for_paper/size_class_heatmap.png",height=10,width=10,dpi = 600,units = "cm")
 
 #####################################
-#2-Phylogenetic treemap##############
+#2-order heatmap##############
 #####################################
 
 #count the number of sites where organisms were identified
 #for a particular order
 order_count<-fact_table%>%
-  left_join(taxa,by="Highest_taxonomic_resolution")%>%
-  group_by(order)%>%
-  summarise(site_count=n_distinct(Site_name))%>%
-  filter(!is.na(order)&order!="")%>%
-  mutate(sqrt_count=sqrt(site_count))
+  mutate(disturbance_type=fct_recode(
+    disturbance_type,
+    "Multiple\ndisturbances"="insect pests and fire",
+    "Multiple\ndisturbances"="insect pests and windthrow",
+    "Multiple\ndisturbances"="insect pests and drought",
+    "Precipitation\nchange"="drought",
+    "Precipitation\nchange"="precipication increases",
+    "Pests & pathogens"="insect pests",
+    "Pests & pathogens"="pathogens",
+    "Fire"="fire",
+    "Windthrow"="windthrow")) %>%
+  left_join(taxa, join_by(Highest_taxonomic_resolution == highest_taxonomic_resolution))%>%
+  group_by(taxon_to_use, Functional_group_size, disturbance_type) %>%
+  summarise(site_count = n_distinct(Site_name)) %>%
+  filter(!is.na(taxon_to_use) & taxon_to_use != "") %>%
+  ungroup() %>%
+  complete(taxon_to_use, Functional_group_size,disturbance_type, fill = list(site_count = 0)) %>%
+  mutate(
+    sqrt_count = sqrt(site_count),
+    disturbance_type = fct_relevel(disturbance_type, "Fire", "Precipitation\nchange", "Windthrow", "Pests & pathogens", "Multiple\ndisturbances"),
+    Functional_group_size = fct_relevel(Functional_group_size, "macrofauna", "mesofauna", "microfauna", "?"),
+    numeric_level = if_else(Functional_group_size == "macrofauna", 1,
+                            if_else(Functional_group_size == "mesofauna", 2,
+                                    if_else(Functional_group_size == "microfauna", 3, 4))),
+    order = fct_reorder(taxon_to_use, numeric_level))
 
-#assign id as the order for each taxonomic group to allow for join later on
-order_count$id<-order_count$order
+taxa$order
+order_count$order
+
+order_count%>%print(n=30)
 
 
-#use taxize to find taxonomy for different orders
-order_class<-classification(order_count$order, db = "gbif")
-order_tree<-class2tree(order_class,check=TRUE) 
+ggplot(order_count,aes(x=disturbance_type,y=taxon_to_use,fill=site_count))+
+  geom_tile(colour = "white",size=0.2)+
+  theme_cowplot()
 
-#create an object based on the phlogenetic tree produced by taxize
-order_phylo<-order_tree$phylo
-order_phylo$site_count<-order_count$site_count
-order_tree$phylo$tip.label
 
-#output numbers of sites as a table
+
 order_count%>%
-  arrange(-site_count)%>%
-  print(n=30)
-
-
-#plot this data as a tree using ggtree
-tree_tips<-ggtree(order_phylo, branch.length = "none", layout = "circular") +
-  geom_tiplab2(hjust = -0.3,size=3)+
-  scale_x_continuous(expand = expansion(mult=c(0,0.4)))
-#crate dataframe to associate label tips with numbers of sites at which data was recorded
-d1<-data.frame(id=order_phylo$tip.label)%>%
-  left_join(order_count,by="id")
-#plot tips with colour and size that varies depending on the number of sites at which
-#data for each order was recorded
-tree_tips2<-tree_tips%<+% d1 + geom_tippoint(aes(fill=site_count,size=site_count),shape=21)+
-  scale_fill_continuous("No. of sites",guide = "legend",limits=c(1,150),breaks=c(10,25,50,75,100,150),low ="#b8bae2",high="#00348c",na.value = "white",trans="sqrt")+
-  scale_size_continuous("No. of sites",range = c(1, 12),limits=c(1,150),breaks=c(10,25,50,75,100,150))+
-  theme(legend.position = "bottom",
-        text=element_text(size=10),
-        axis.text = element_text(size=6),
-        legend.key.width = unit(0.25, 'cm'),
-        legend.key.height = unit(0.25, 'cm'),
-        legend.justification = "left")+
-  guides(fill=guide_legend(nrow=1))
-tree_tips2
-ggsave(filename = "figures/for_paper/order_phylogeny_count_v2.png",height=17,width=17,dpi = 300,units = "cm")
-
-
-#combine size class and phylogeny into one figure
-
-comb_size_phlyo<-plot_grid(size_heatmap,tree_tips2,labels=c("(a)","(b)"),align = "hv",rel_widths = c(0.9,1))
-save_plot("figures/for_paper/size_phylo_comb.png",comb_size_phlyo,base_height = 15,base_width = 30,units="cm",dpi=300)
-save_plot("figures/for_paper/size_phylo_comb.pdf",comb_size_phlyo,base_height = 15,base_width = 30,units="cm",dpi=300)
-
+  mutate(order=fct_reorder(order, desc(numeric_level)))%>%
+  ggplot(aes(x=order,y=numeric_level))+
+  geom_col()+
+  coord_flip()+
+  facet_wrap(~disturbance_type)
 
 ################################################
 #3 - outcomes###################################

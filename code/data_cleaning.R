@@ -13,6 +13,7 @@ taxa<-read.csv("data/extracted/taxa_2024_01_16.csv")
 breaks <- c(-1, 0, 5, 10, 25, 50, max(heat_count, na.rm = TRUE))
 
 size_count<-fact_table%>%
+  select(disturbance_type,Highest_taxonomic_resolution,Site_name)%>%
   mutate(disturbance_type=fct_recode(
     disturbance_type,
     "Multiple\ndisturbances"="insect pests and fire",
