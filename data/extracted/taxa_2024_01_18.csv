@@ -1,0 +1,70 @@
+highest_taxonomic_resolution,kingdom,subkingdom,infrakingdom,superphylum,phylum,sub_pylum,class,subclass,infraclass,superorder,order,suborder,infraorder,superfamily,family,subfamily,genus,species,Functional_group_size,Functional_group_role,Common_name,taxon_to_use
+Acariformes,Animalia,Bilateria,Protostomia,"	Ecdysozoa",Arthropoda,Chelicerata,"	Euchelicerata",Arachnida,NA,Acariformes,NA,NA,NA,NA,NA,NA,NA,NA,mesofauna,,,Acariformes
+Amoebae,Protozoa,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,microfauna,,,Amoebae
+Amphipoda,Animalia,Bilateria,Protostomia,"	Ecdysozoa",Arthropoda,Crustacea,Malacostraca,Eumalacostraca,NA,Peracarida,Amphipoda,NA,NA,NA,NA,NA,NA,NA,mesofauna,,,Nematoda
+Annelida,Animalia,Bilateria,Protostomia,"	Lophozoa",Annelida,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,macrofauna,,,Protista
+Arachnida,Animalia,Bilateria,Protostomia,"	Ecdysozoa",Arthropoda,Chelicerata,"	Euchelicerata",Arachnida,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,macrofauna,,,Protozoa
+Araneae,Animalia,Bilateria,Protostomia,"	Ecdysozoa",Arthropoda,Chelicerata,"	Euchelicerata",Arachnida,NA,NA,Araneae,NA,NA,NA,NA,NA,NA,NA,macrofauna,,,Aranea
+Archaeognatha,Animalia,Bilateria,Protostomia,"	Ecdysozoa",Arthropoda,Hexapoda,Insecta,"	Archaeognatha",NA,NA,Archaeognatha,NA,NA,NA,NA,NA,NA,NA,microfauna,,,Archaeognatha
+Arthropods,Animalia,Bilateria,Protostomia,"	Ecdysozoa",Arthropoda,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,?,,,NA
+Blattodea,Animalia,Bilateria,Protostomia,"	Ecdysozoa",Arthropoda,Hexapoda,Insecta,Pterygota,Neoptera,Polyneoptera,Blattodea,NA,NA,NA,NA,NA,NA,NA,macrofauna,,,Blattodea
+Branchiopoda,Animalia,Bilateria,Protostomia,"	Ecdysozoa",Arthropoda,Crustacea,Branchiopoda,NA,NA,NA,Branchiopoda,NA,NA,NA,NA,NA,NA,NA,mesofauna,,,Branchiopoda
+Carabidae,Animalia,Bilateria,Protostomia,"	Ecdysozoa",Arthropoda,Hexapoda,Insecta,Pterygota,Neoptera,"	Holometabola",Coleoptera,Adephaga,NA,NA,Carabidae,NA,NA,NA,macrofauna,,,Coleoptera
+Chilopoda,Animalia,Bilateria,Protostomia,"	Ecdysozoa",Arthropoda,Myriapoda,Chilopoda,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,macrofauna,,,NA
+Coleoptera,Animalia,Bilateria,Protostomia,"	Ecdysozoa",Arthropoda,Hexapoda,Insecta,Pterygota,Neoptera,"	Holometabola",Coleoptera,NA,NA,NA,NA,NA,NA,NA,macrofauna,,,Coleoptera
+Collembola,Animalia,Bilateria,Protostomia,"	Ecdysozoa",Arthropoda,Hexapoda,Collembola,NA,NA,NA,Collembola,NA,NA,NA,NA,NA,NA,NA,mesofauna,,,Collembola
+Copeoda,Animalia,Bilateria,Protostomia,"	Ecdysozoa",Arthropoda,Crustacea,Maxillopoda,Copepoda,NA,NA,Copeoda,NA,NA,NA,NA,NA,NA,NA,mesofauna,,,Copeoda
+Dermaptera,Animalia,Bilateria,Protostomia,"	Ecdysozoa",Arthropoda,Hexapoda,Insecta,Pterygota,Neoptera,Polyneoptera,Dermaptera,NA,NA,NA,NA,NA,NA,NA,macrofauna,,,Dermaptera
+Dictyoptera,Animalia,Bilateria,Protostomia,"	Ecdysozoa",Arthropoda,Hexapoda,Insecta,Pterygota,Neoptera,"	Holometabola",Coleoptera,Polyphaga,"	Elateriformia",Elateroidea,Lycidae,"	Erotinae",Dictyoptera,NA,macrofauna,,,Coleoptera
+Diplopoda,Animalia,Bilateria,Protostomia,"	Ecdysozoa",Arthropoda,Myriapoda,Diplopoda,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,mesofauna,,,NA
+Diplura,Animalia,Bilateria,Protostomia,"	Ecdysozoa",Arthropoda,Hexapoda,Diplura,Diplura,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,mesofauna,,,NA
+Earthworm,Animalia,Bilateria,Protostomia,Lophozoa,Annelidae,NA,Clitellata,NA,NA,NA,Opisthopora,Crassiclitellata,NA,Lumbricoidea,"	Lumbricidae",NA,NA,NA,macrofauna,,,Opisthopora
+Enchytraeidae,Animalia,Bilateria,Protostomia,Lophozoa,Annelidae,NA,Clitellata,NA,NA,NA,Enchytraeidae,NA,NA,NA,Enchytraeidae,NA,NA,NA,mesofauna,,,Enchytraeidae
+Entomobryomorpha,Animalia,Bilateria,Protostomia,"	Ecdysozoa",Arthropoda,Hexapoda,Collembola,NA,NA,NA,Entomobryomorpha,NA,NA,NA,NA,NA,NA,NA,mesofauna,,,Entomobryomorpha
+Gastropoda,Animalia,Bilateria,Protostomia,Lophozoa,Mollusca,NA,Gastropoda,NA,,NA,NA,NA,NA,NA,NA,NA,NA,NA,macrofauna,,,NA
+Geoplanidae,Animalia,Bilateria,Protostomia,"	Platyzoa",Platyhelminthes,Rhabditophora,Trepaxonemata,NA,NA,NA,Neoophora,Eulecithophora,Adiaphanida,Geoplanoidea,Geoplanidae,NA,NA,NA,macrofauna,,,Neoophora
+Hemiptera,,,,,Arthropoda,NA,Insecta,NA,,NA,Hemiptera,NA,NA,NA,NA,NA,NA,NA,?,,,Hemiptera
+Homoptera,,,,,Arthropoda,NA,Insecta,NA,,NA,Homoptera,NA,NA,NA,NA,NA,NA,NA,?,,,Homoptera
+Insecta,,,,,Arthropoda,NA,Insecta,NA,,NA,NA,NA,NA,NA,NA,NA,NA,NA,?,,,NA
+Invertebrates,,,,,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,,,NA
+Isopoda,,,,,Arthropoda,NA,Malacostraca,NA,,NA,Isopoda,NA,NA,NA,NA,NA,NA,NA,macrofauna,,,Isopoda
+Isoptera,,,,,Arthropoda,NA,Insecta,NA,,NA,Blattodea,NA,Isoptera,NA,NA,NA,NA,NA,macrofauna,,,Blattodea
+Lumbricidae,Animalia,Bilateria,Protostomia,Lophozoa,Annelidae,NA,Clitellata,NA,,NA,Opisthopora,NA,NA,NA,Lumbricidae,NA,NA,NA,macrofauna,,,Opisthopora
+Macroarthropods,Animalia,Bilateria,Protostomia,"	Ecdysozoa",Arthropoda,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,macrofauna,,,NA
+Macrofauna,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,macrofauna,,,NA
+Megadrilacea,Animalia,Bilateria,Protostomia,Lophozoa,Annelidae,NA,Clitellata,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,macrofauna,,,NA
+Megascolecidae,Animalia,Bilateria,Protostomia,Lophozoa,Annelidae,NA,Clitellata,NA,NA,NA,"	Opisthopora",NA,NA,NA,Megascolecidae,NA,NA,NA,macrofauna,,,"	Opisthopora"
+Mesofauna,,,,,Arthropoda,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,mesofauna,,,NA
+Mesostigmata,,,,,Arthropoda,NA,Arachnida,NA,,Parasitiformes,Mesostigmata,NA,NA,NA,NA,NA,NA,NA,mesofauna,,,Mesostigmata
+Microarthropods,,,,,Arthropoda,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,mesofauna,,,NA
+Mollusca,,,,,Mollusca,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,macrofauna,,,NA
+Myriapoda ,,,,,Arthropoda,Myriapoda,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,macrofauna,,,NA
+"	Nanorchestidae",,,,,Arthropoda,Chelicerata,Arachnida,NA,,NA,NA,Endeostigmata,NA,NA,Nanorchestidae,NA,NA,NA,?,,,NA
+Neelipleona,,,,,Arthropoda,NA,Entognatha,Collembola,,NA,Neelipleona,NA,NA,NA,Neelidae,NA,NA,NA,macrofauna,,,Neelipleona
+Nematoda,,,,,Nematoda,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,microfauna,,,Nematoda
+Oligochaeta,Animalia,Bilateria,Protostomia,Lophozoa,Annelidae,NA,Clitellata,Oligochaeta,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,macrofauna,,,NA
+Opiliones,,,,,Arthropoda,NA,Arachnida,NA,,NA,Opiliones,NA,NA,NA,NA,NA,NA,NA,macrofauna,,,Opiliones
+Oribatida,,,,,Arthropoda,NA,Arachnida,Acari,,Acariformes,Oribatida,NA,NA,NA,NA,NA,NA,NA,mesofauna,,,Oribatida
+Orthoptera,,,,,Arthropoda,NA,Insecta,NA,,NA,Orthoptera,NA,NA,NA,NA,NA,NA,NA,macrofauna,,,Orthoptera
+Palpigradi,,,,,Arthropoda,NA,Arachnida,NA,,NA,Palpigradi,NA,NA,NA,NA,NA,NA,NA,mesofauna,,,Palpigradi
+Poduromorpha,,,,,Arthropoda,NA,Entognatha,Collembola,,NA,Poduromorpha,NA,NA,NA,NA,NA,NA,NA,mesofauna,,,Poduromorpha
+Prostigmata,,,,,Arthropoda,NA,Arachnida,NA,,NA,Trombidiformes,NA,Prostigmata,NA,NA,NA,NA,NA,mesofauna,,,Trombidiformes
+Protista,,,,,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,microfauna,,,Protista
+Protozoa,Protozoa,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,microfauna,,,Protozoa
+Protura,,,,,Arthropoda,NA,Entognatha,Protura,,NA,NA,NA,NA,NA,NA,NA,NA,NA,mesofauna,,,NA
+Pseudoscorpiones,,,,,Arthopoda,NA,Arachnida,NA,,NA,Pseudoscorpiones,NA,NA,NA,NA,NA,NA,NA,mesofauna,,,Pseudoscorpiones
+Psocoptera,,,,,Arthopoda,NA,Insecta,NA,,NA,Psocoptera,NA,NA,NA,NA,NA,NA,NA,macrofauna,,,Psocoptera
+Rotifera,Animalia,Bilateria,Protostomia ,Platyzoa,Rotifera,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,microfauna,,,Rotifera
+Scarabaeoidea,,,,,Arthropoda,NA,Insecta,NA,,NA,Coleoptera,NA,"	Scarabaeiformia",Scarabaeoidea,NA,NA,NA,NA,macrofauna,,,Coleoptera
+Scarabaeinae,,,,,Arthropoda,NA,Insecta,NA,,NA,Coleoptera,NA,"	Scarabaeiformia",NA,Scarabaeidea,Scarabaeinae,NA,NA,macrofauna,,,Coleoptera
+Scorpiones,,,,,Arthropoda,Chelicerata,Arachnida,NA,,NA,Scorpiones,NA,NA,NA,NA,NA,NA,NA,macrofauna,,,Scorpiones
+Siphonaptera,,,,,Arthropoda,,Insecta,Pterygota,,Enderopterygota,Siphonaptera,NA,NA,NA,NA,NA,NA,NA,mesofauna,,,Siphonaptera
+Soil fauna,,,,,,,,,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,?,,,NA
+Staphylinidae,,,,,Arthropoda,NA,Insecta,NA,,NA,Coleoptera,Polyphaga,Staphyliniformia,Staphylinoidea,Staphylinidae,NA,NA,NA,macrofauna,,,Coleoptera
+Symphyla,,,,,Arthropoda,NA,Symphyla,NA,,NA,NA,NA,NA,NA,NA,NA,NA,NA,mesofauna,,,NA
+Symphypleona,,,,,Arthropoda,NA,Entognatha,Collembola,,NA,Symphypleona,NA,NA,NA,NA,NA,NA,NA,mesofauna,,,Symphypleona
+Tardigrada,Animalia,Bilateria,Protostomia ,"	Ecdysozoa",Tardigrada,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,microfauna,,,Tardigrada
+Tenebrionidae,,,,,Arthropoda,NA,Insecta,NA,,NA,Coleoptera,Polyphaga,Cucujiformia,Tenebrionoidea,Tenebrionidae,NA,NA,NA,macrofauna,,,Coleoptera
+Trombidiformes,,,,,Arthropoda,NA,Arachnida,Acari,,Acariformes,Trombidiformes,NA,NA,NA,NA,NA,NA,NA,mesofauna,,,Trombidiformes
+Thysanoptera,,,,,Arthropoda,NA,Insecta,NA,,Exopterygota,Thysanoptera,NA,NA,NA,NA,NA,NA,NA,?,,,Thysanoptera
+Zygentoma ,Animalia,Bilateria,Protostomia,"	Ecdysozoa",Arthropoda,Hexapoda,Insecta,Dicondylia,NA,NA,Zygentoma ,NA,NA,NA,NA,NA,NA,NA,mesofauna,,,Zygentoma 

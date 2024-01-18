@@ -6,7 +6,7 @@ pacman::p_load(cowplot,tidyverse,treemap,ggdendro,taxize,ggtree)
 
 #load in data
 fact_table<-read.csv("data/extracted/fact_table_2024_01_16.csv")  
-taxa<-read.csv("data/extracted/taxa_2024_01_16.csv")
+taxa<-read.csv("data/extracted/taxa_2024_01_18.csv")
 
 #these are the colours to use in figures for the paper
 #"#00348c", - navy blue
@@ -92,9 +92,14 @@ ggsave(filename = "figures/for_paper/size_class_heatmap.png",height=10,width=10,
 #2-order heatmap##############
 #####################################
 
+#automate finding taxonomic orders
+order_class<-classification(taxa$highest_taxonomic_resolution, db = "gbif")
+
 #count the number of sites where organisms were identified
 #for a particular order
-order_count<-fact_table%>%
+order_count<-taxa%>%
+  right_join(fact_table, join_by(highest_taxonomic_resolution == Highest_taxonomic_resolution))%>%
+  select(Functional_group_size,taxon_to_use,Site_name,disturbance_type)%>%
   mutate(disturbance_type=fct_recode(
     disturbance_type,
     "Multiple\ndisturbances"="insect pests and fire",
@@ -105,13 +110,11 @@ order_count<-fact_table%>%
     "Pests & pathogens"="insect pests",
     "Pests & pathogens"="pathogens",
     "Fire"="fire",
-    "Windthrow"="windthrow")) %>%
-  left_join(taxa, join_by(Highest_taxonomic_resolution == highest_taxonomic_resolution))%>%
-  group_by(taxon_to_use, Functional_group_size, disturbance_type) %>%
-  summarise(site_count = n_distinct(Site_name)) %>%
-  filter(!is.na(taxon_to_use) & taxon_to_use != "") %>%
+    "Windthrow"="windthrow"))%>%
+group_by(taxon_to_use, Functional_group_size, disturbance_type) %>%
+  summarise(site_count = n_distinct(Site_name))%>%
   ungroup() %>%
-  complete(taxon_to_use, Functional_group_size,disturbance_type, fill = list(site_count = 0)) %>%
+  filter(!is.na(taxon_to_use) & taxon_to_use != "")%>%
   mutate(
     sqrt_count = sqrt(site_count),
     disturbance_type = fct_relevel(disturbance_type, "Fire", "Precipitation\nchange", "Windthrow", "Pests & pathogens", "Multiple\ndisturbances"),
@@ -119,19 +122,18 @@ order_count<-fact_table%>%
     numeric_level = if_else(Functional_group_size == "macrofauna", 1,
                             if_else(Functional_group_size == "mesofauna", 2,
                                     if_else(Functional_group_size == "microfauna", 3, 4))),
-    order = fct_reorder(taxon_to_use, numeric_level))
-
-taxa$order
-order_count$order
-
-order_count%>%print(n=30)
+    order = fct_reorder(taxon_to_use, numeric_level,.desc = FALSE))
 
 
-ggplot(order_count,aes(x=disturbance_type,y=taxon_to_use,fill=site_count))+
-  geom_tile(colour = "white",size=0.2)+
-  theme_cowplot()
+ggplot(order_count,aes(y=disturbance_type,x=order,fill=site_count))+
+  geom_tile(colour = "black",linewidth=0.5)+
+  scale_fill_gradient(low = "#DCF0F8",high = "#0B2130",na.value ="#DCF0F8",trans = "sqrt")+
+  theme_cowplot()+
+  theme(axis.text.x = element_text(angle = 45,vjust = -0.1, hjust=-0.1))+
+  scale_x_discrete(position = "top",expand = c(0,0))+
+  scale_y_discrete(limits=rev,expand = c(0,0))
 
-
+order_count$disturbance_type
 
 order_count%>%
   mutate(order=fct_reorder(order, desc(numeric_level)))%>%
