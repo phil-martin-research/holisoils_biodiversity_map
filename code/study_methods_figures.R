@@ -200,7 +200,7 @@ sites_years_longer%>%
   scale_colour_manual("Disturbance\ntype",values = c("#ff615d","#f1e137","#72aedf","#a07aff"))+
   ylab(label = "Time (years)")+
   xlab(label = "Disturbance type")+
-  scale_y_continuous(limits = c(-1,50),expand = c(0,0),trans="sqrt")+
+  scale_y_continuous(limits = c(-1,25),expand = c(0,0))+
   scale_x_discrete(expand = c(0, 0))+
   theme_bw()+
   guides(fill = guide_legend(override.aes = list(shape = NA)))+
