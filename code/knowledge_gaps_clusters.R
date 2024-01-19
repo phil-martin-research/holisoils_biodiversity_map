@@ -129,9 +129,13 @@ ggplot(order_count,aes(y=disturbance_type,x=order,fill=site_count))+
   geom_tile(colour = "black",linewidth=0.5)+
   scale_fill_gradient(low = "#DCF0F8",high = "#0B2130",na.value ="#DCF0F8",trans = "sqrt")+
   theme_cowplot()+
-  theme(axis.text.x = element_text(angle = 45,vjust = -0.1, hjust=-0.1))+
+  theme(axis.text.x = element_text(angle = 45,vjust = -0.1, hjust=-0.1,size=9),
+        axis.text.y = element_text(size=9))+
   scale_x_discrete(position = "top",expand = c(0,0))+
   scale_y_discrete(limits=rev,expand = c(0,0))
+
+ggsave(filename = "figures/for_paper/taxa_disturbance_heatmap.png",height=8,width=20,dpi = 600,units = "cm")
+
 
 order_count$disturbance_type
 
