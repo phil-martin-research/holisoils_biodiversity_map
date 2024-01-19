@@ -16,7 +16,7 @@ pacman::p_load(tidyverse,cowplot,scales,ggtext,lemon,ggbeeswarm,ggpattern,nlme,l
 
 
 #load in data on study sites
-sites<-read.csv("data/extracted/sites_2023_05_03.csv")
+sites<-read.csv("data/extracted/sites_2024_01_16.csv")
 
 ########################################
 #1 - Study design (BA, CI, BACI etc)###
@@ -36,27 +36,27 @@ sites$study_design<-ifelse(sites$study_design=="","A",sites$study_design)
 sites$study_design<-ifelse(is.na(sites$study_design),"A",sites$study_design)
 
 #create column for different disturbances
-sites<-sites%>%gather(key="disturbance",value="value",fire,drought,precip_inc,windthrow,insect_pest,pathogen)%>%
-  dplyr::filter(value==TRUE)
 
-#reformat disturbance column
-sites$disturbance<-as.factor(sites$disturbance)
-sites<-sites%>%
-  mutate(disturbance_label=fct_recode(disturbance,
-                      "Fire"="fire",
-                      "Precipitation\nchanges"="drought",
-                      "Precipitation\nchanges"="precip_inc",
-                      "Windthrow"="windthrow",
-                      "Pests & pathogens"="insect_pest",
-                      "Pests & pathogens"="pathogen"))
+unique(sites$disturbance)
+
+sites<-sites%>%gather(key="disturbance",value="value",fire,drought,precip_inc,windthrow,insect_pest,pathogen)%>%
+  dplyr::filter(value==TRUE)%>%
+  mutate(disturbance_type=fct_recode(
+    disturbance,
+    "Precipitation\nchange"="drought",
+    "Precipitation\nchange"="precip_inc",
+    "Pests & pathogens"="insect_pest",
+    "Pests & pathogens"="pathogen",
+    "Fire"="fire",
+    "Windthrow"="windthrow"))
 
 # Define factor level order
 design_levels <- c("A", "BA", "CI", "blocked\nCI", "R-CI", "blocked\nR-CI", "BACI", "R-BACI", "blocked\nBACI", "blocked\nR-BACI")
 
 # Extract relevant sites and summarize data by group
 site_data <- sites %>%
-  complete(study_design, exp_obs,disturbance_label)%>%
-  group_by(disturbance_label,study_design, exp_obs)%>% 
+  complete(study_design, exp_obs,disturbance_type)%>%
+  group_by(disturbance_type,study_design, exp_obs)%>% 
   summarise(no_studies = sum(!is.na(Site_ID)))%>%
   mutate(no_studies=if_else(no_studies==0,0.0001,no_studies))
 
@@ -67,8 +67,11 @@ site_data <- site_data %>%
 # Reorder the factor levels
 site_data$design_label <- fct_relevel(site_data$design_label, design_levels)
 
+site_data<-site_data%>%
+  mutate(disturbance_type=fct_relevel(disturbance_type,"Fire","Precipitation\nchange","Windthrow","Pests & pathogens"))
 
-ggplot(site_data,aes(y=design_label,x=no_studies,fill=disturbance_label,pattern=exp_obs))+
+
+ggplot(site_data,aes(y=design_label,x=no_studies,fill=disturbance_type,pattern=exp_obs))+
   geom_bar_pattern(stat="identity",
                    position = position_dodge(preserve = "single"),
                    color = "black", 
@@ -86,11 +89,12 @@ theme(axis.text=element_text(size=12),
       legend.position = "bottom",
       legend.box="vertical",
       legend.margin=margin())+
-  scale_fill_viridis_d("Disturbance")+
+  scale_fill_manual("Disturbance\ntype",values = c("#ff615d","#f1e137","#72aedf","#a07aff"))+
   scale_pattern_manual("Observation/experimental",values = c(experimental = "stripe", observational = "none"))+
   guides(fill = guide_legend(override.aes = list(pattern = "none")),
          pattern = guide_legend(override.aes = list(fill = "white")))+
-  scale_x_continuous(trans = "sqrt")
+  scale_x_continuous(trans = "sqrt")+
+  theme(legend.key.height= unit(0.5, 'cm'))
 ggsave(filename = "figures/for_paper/study_methods_counts_exp_obs_dist.png",height=25,width=25,dpi = 300,units = "cm")
 
 ###############################################################
@@ -100,6 +104,10 @@ ggsave(filename = "figures/for_paper/study_methods_counts_exp_obs_dist.png",heig
 #convert  time after disturbance from days to years
 sites$min_after_disturbance_years<-as.numeric(sites$Min_after_disturbance)/365
 sites$max_after_disturbance_years<-as.numeric(sites$Max_after_disturbance)/365
+
+#calculate length
+sites$study_length<-sites$max_after_disturbance_years-sites$min_after_disturbance_years
+
 
 ###############################################
 #histograms####################################
@@ -156,23 +164,52 @@ save_plot("figures/for_paper/min_max_histogram.png",min_max_plot,base_width=6.3,
 #take data for both minimum time after disturbance and maximum time after disturbance and put them into one column
 
 sites_years_longer<-sites%>%
-  pivot_longer(cols=min_after_disturbance_years:max_after_disturbance_years,names_to="time_type",values_to = "no_years")
+  select(disturbance_type,min_after_disturbance_years,max_after_disturbance_years,study_length)%>%
+  pivot_longer(cols=min_after_disturbance_years:study_length,names_to="time_type",values_to = "no_years")%>%
+  mutate(disturbance_type=fct_relevel(disturbance_type,"Fire","Precipitation\nchange","Windthrow","Pests & pathogens"),
+         time_type_labels=fct_recode(time_type,"Maximum time\nafter disturbance"="max_after_disturbance_years",
+                                     "Minimum time\nafter disturbance"="min_after_disturbance_years",
+                                     "Study length"="study_length"),
+         fct_relevel(time_type_labels,"Minimum time\nafter disturbance","Maximum time\nafter disturbance","Study length"))
 
 
-ggplot(sites_years_longer,aes(y=no_years,x=disturbance_label,fill=time_type))+
-  geom_quasirandom(aes(colour=time_type),dodge.width=0.9,alpha=0.2)+
-  geom_violin(draw_quantiles = c(0.5),alpha=0.5,dodge.width=0.9)+
-  scale_y_continuous(limits = c(-1,50),expand = c(0,0))+
+ggplot(sites_years_longer,aes(y=no_years,x=disturbance_type,fill=disturbance_type))+
+  geom_quasirandom(aes(colour=disturbance_type),alpha=0.2)+
+  geom_violin(draw_quantiles = c(0.5),alpha=0.5)+
+  scale_fill_manual("Disturbance\ntype",values = c("#ff615d","#f1e137","#72aedf","#a07aff"))+
+  scale_colour_manual("Disturbance\ntype",values = c("#ff615d","#f1e137","#72aedf","#a07aff"))+
+  ylab(label = "Time (years)")+
+  xlab(label = "Disturbance type")+
+  facet_wrap(~time_type_labels,scales = "free_y")+
+  scale_y_continuous(limits = c(-1,100),expand = c(0,0))+
   scale_x_discrete(expand = c(0, 0))+
-  scale_fill_manual("",values=c("#808af0","#ffdf4b"),labels=c('Maximum', 'Minimum'))+
-  scale_colour_manual("",values=c("#808af0","#ffdf4b"),labels=c('Maximum', 'Minimum'))+
-  ylab("Time after disturbance (years)")+
-  xlab("Disturbance type")+
-  theme_cowplot()+
+  theme_bw()+
   guides(fill = guide_legend(override.aes = list(shape = NA)))+
   theme(text=element_text(size=10),
-        axis.text = element_text(size=10))
-ggsave("figures/for_paper/min_max_violin.png",width = 18,height = 12,dpi = 300,units = "cm")
+        axis.text = element_text(size=8),
+        legend.position = "bottom")
+ggsave("figures/for_paper/min_max__total_violin.png",width = 30,height = 12,dpi = 300,units = "cm")
+
+#just include study length
+sites_years_longer%>%
+  filter(time_type_labels=="Study length")%>%
+  ggplot(aes(y=no_years,x=disturbance_type,fill=disturbance_type))+
+  geom_quasirandom(aes(colour=disturbance_type),alpha=0.2)+
+  geom_violin(draw_quantiles = c(0.5),alpha=0.5)+
+  scale_fill_manual("Disturbance\ntype",values = c("#ff615d","#f1e137","#72aedf","#a07aff"))+
+  scale_colour_manual("Disturbance\ntype",values = c("#ff615d","#f1e137","#72aedf","#a07aff"))+
+  ylab(label = "Time (years)")+
+  xlab(label = "Disturbance type")+
+  scale_y_continuous(limits = c(-1,50),expand = c(0,0),trans="sqrt")+
+  scale_x_discrete(expand = c(0, 0))+
+  theme_bw()+
+  guides(fill = guide_legend(override.aes = list(shape = NA)))+
+  theme(text=element_text(size=10),
+        axis.text = element_text(size=10),
+        legend.position = "none")
+ggsave("figures/for_paper/total_violin.png",width = 20,height = 12,dpi = 300,units = "cm")
+  
+
 
 sites$max_year<-(as.numeric(sites$Max_after_disturbance)/365)
 sites$max_year_log<-log(sites$max_year)

@@ -25,29 +25,33 @@ taxa<-read.csv("data/extracted/taxa_2024_01_18.csv")
 #to do:
 #1 - tidy up this code so that it's more compact and easier to follow
 #2 - fix problem of order in which disturbances plot - DONE
-#3 - heatmap with taxonomic order vs disturbance type
+#3 - heatmap with taxonomic order vs disturbance type - DONE
 #4 - similar heatmap with trophic information for a subset of studies
-#5 - add numbers of sites to outcome heatmap
-#6 - rework study design figure
-#7 - change labels for study length figure
+#5 - add numbers of sites to outcome heatmap - Done
+#6 - rework study design figure - DONE
+#7 - change labels for study length figure - DONE
 #8 - change colours for disturbance intensity plot
 #9 - combine all the code for figures in one script
 #10 - produce code to clean and reformat data
 
 
+#change names for disturbances for all later analyses
+
+fact_table<-fact_table%>%mutate(disturbance_type=fct_recode(
+  disturbance_type,
+  "Multiple\ndisturbances"="insect pests and fire",
+  "Multiple\ndisturbances"="insect pests and windthrow",
+  "Multiple\ndisturbances"="insect pests and drought",
+  "Precipitation\nchange"="drought",
+  "Precipitation\nchange"="precipication increases",
+  "Pests & pathogens"="insect pests",
+  "Pests & pathogens"="pathogens",
+  "Fire"="fire",
+  "Windthrow"="windthrow"))
+
+
 size_count<-fact_table%>%
   select(disturbance_type,Highest_taxonomic_resolution,Site_name)%>%
-  mutate(disturbance_type=fct_recode(
-    disturbance_type,
-    "Multiple\ndisturbances"="insect pests and fire",
-    "Multiple\ndisturbances"="insect pests and windthrow",
-    "Multiple\ndisturbances"="insect pests and drought",
-    "Precipitation\nchange"="drought",
-    "Precipitation\nchange"="precipication increases",
-    "Pests & pathogens"="insect pests",
-    "Pests & pathogens"="pathogens",
-    "Fire"="fire",
-    "Windthrow"="windthrow"))%>%
   dplyr::left_join(taxa,by = join_by(Highest_taxonomic_resolution==highest_taxonomic_resolution))%>%
   filter(Functional_group_size!="?"&
            !is.na(Functional_group_size))%>%
@@ -97,21 +101,12 @@ order_class<-classification(taxa$highest_taxonomic_resolution, db = "gbif")
 
 #count the number of sites where organisms were identified
 #for a particular order
+
+
 order_count<-taxa%>%
   right_join(fact_table, join_by(highest_taxonomic_resolution == Highest_taxonomic_resolution))%>%
-  select(Functional_group_size,taxon_to_use,Site_name,disturbance_type)%>%
-  mutate(disturbance_type=fct_recode(
-    disturbance_type,
-    "Multiple\ndisturbances"="insect pests and fire",
-    "Multiple\ndisturbances"="insect pests and windthrow",
-    "Multiple\ndisturbances"="insect pests and drought",
-    "Precipitation\nchange"="drought",
-    "Precipitation\nchange"="precipication increases",
-    "Pests & pathogens"="insect pests",
-    "Pests & pathogens"="pathogens",
-    "Fire"="fire",
-    "Windthrow"="windthrow"))%>%
-group_by(taxon_to_use, Functional_group_size, disturbance_type) %>%
+  select(highest_taxonomic_resolution,Functional_group_size,taxon_to_use,Site_name,disturbance_type)%>%
+group_by(highest_taxonomic_resolution,taxon_to_use, Functional_group_size, disturbance_type) %>%
   summarise(site_count = n_distinct(Site_name))%>%
   ungroup() %>%
   filter(!is.na(taxon_to_use) & taxon_to_use != "")%>%
@@ -125,14 +120,41 @@ group_by(taxon_to_use, Functional_group_size, disturbance_type) %>%
     order = fct_reorder(taxon_to_use, numeric_level,.desc = FALSE))
 
 
-ggplot(order_count,aes(y=disturbance_type,x=order,fill=site_count))+
+#create grid with all possibilities
+fact_expand<-expand.grid(Highest_taxonomic_resolution=unique(fact_table$Highest_taxonomic_resolution),
+                         disturbance_type=unique(fact_table$disturbance_type))
+fact_expand_join<-fact_expand%>%left_join(taxa,join_by(Highest_taxonomic_resolution == highest_taxonomic_resolution))%>%
+                                full_join(order_count,join_by(Highest_taxonomic_resolution == highest_taxonomic_resolution,disturbance_type == disturbance_type))%>%
+                                select(Highest_taxonomic_resolution,disturbance_type,Functional_group_size.x,taxon_to_use.x,site_count)
+
+fact_expand_join<-dplyr::rename(fact_expand_join,Functional_group_size = Functional_group_size.x)
+fact_expand_join<-dplyr::rename(fact_expand_join,taxon_to_use = taxon_to_use.x)
+
+fact_expand_join2<-fact_expand_join%>%mutate(site_count=if_else(is.na(site_count),0,site_count))%>%
+                  filter(!is.na(taxon_to_use) & taxon_to_use != "")%>%
+                  group_by(taxon_to_use, Functional_group_size, disturbance_type)%>%
+                  summarise(site_count = sum(site_count))%>%
+                  ungroup%>%
+                  mutate(
+                  disturbance_type = fct_relevel(disturbance_type, "Fire", "Precipitation\nchange", "Windthrow", "Pests & pathogens", "Multiple\ndisturbances"),
+                  Functional_group_size = fct_relevel(Functional_group_size, "macrofauna", "mesofauna", "microfauna", "?"),
+                  numeric_level = if_else(Functional_group_size == "macrofauna", 1,
+                            if_else(Functional_group_size == "mesofauna", 2,
+                                    if_else(Functional_group_size == "microfauna", 3, 4))),
+    order = fct_reorder(taxon_to_use, numeric_level,.desc = FALSE))
+
+
+ggplot(fact_expand_join2,aes(y=disturbance_type,x=order,fill=site_count))+
   geom_tile(colour = "black",linewidth=0.5)+
-  scale_fill_gradient(low = "#DCF0F8",high = "#0B2130",na.value ="#DCF0F8",trans = "sqrt")+
+  geom_text(aes(label=site_count),colour="black",size=2)+
+  scale_fill_gradient("No. of\nsites",low = "white",high = "#5E2A72",na.value ="white",trans = "sqrt")+
   theme_cowplot()+
   theme(axis.text.x = element_text(angle = 45,vjust = -0.1, hjust=-0.1,size=9),
         axis.text.y = element_text(size=9))+
   scale_x_discrete(position = "top",expand = c(0,0))+
-  scale_y_discrete(limits=rev,expand = c(0,0))
+  scale_y_discrete(limits=rev,expand = c(0,0))+
+  xlab("Taxonomic group")+
+  ylab("Disturbance")
 
 ggsave(filename = "figures/for_paper/taxa_disturbance_heatmap.png",height=8,width=20,dpi = 600,units = "cm")
 
@@ -153,38 +175,33 @@ order_count%>%
 #outcome vs disturbance heatmap
 
 table_check<-fact_table%>%
-  mutate(disturbance_type=fct_recode(disturbance_type,"Multiple\ndisturbances"="insect pests and fire",
-                                     "Multiple\ndisturbances"="insect pests and windthrow","Precipitation\ndecreases"="drought",
-                                     "Precipitation\nincreases"="precipication increases","Pests and\npathogens"="pathogens",
-                                     "Pests and\npathogens"="insect pests","Multiple\ndisturbances"="insect pests and drought",
-                                     "Fire"="fire","Windthrow"="windthrow"))%>%
   mutate(outcome_type=fct_recode(outcome,
                                  "Abundance"="abundance",
                                  "Alpha diversity"="alpha diversity",
                                  "Beta diversity"="beta diversity",
                                  "Community\ncomposition"="community composition",
                                  "Evenness"="evenness",
+                                 "Networks"="network",
                                  "Networks"="network ",
                                  "Survival"="survival "))%>%
-  mutate(disturbance_type=fct_relevel(disturbance_type,"Fire","Precipitation\ndecreases","Precipitation\nincreases",
-                                      "Windthrow","Pests and\npathogens","Multiple\ndisturbances"))%>%
   group_by(disturbance_type,outcome_type,.drop = FALSE)%>%
   summarise(heat_count=n_distinct(Site_name))%>%
   ungroup %>%
-  complete(outcome_type, disturbance_type, fill = list(heat_count = 0))
+  complete(outcome_type, disturbance_type, fill = list(heat_count = 0))%>%
+  mutate(disturbance_type = fct_relevel(disturbance_type, "Fire", "Precipitation\nchange", "Windthrow", "Pests & pathogens", "Multiple\ndisturbances"))
 
-ggplot(data=table_check,aes(y=disturbance_type,x=reorder(outcome_type,desc(outcome_type)),fill=heat_count))+
+ggplot(data=table_check,aes(y=disturbance_type,x=outcome_type,fill=heat_count))+
   geom_tile(colour = "black")+
   geom_text(aes(label=heat_count),colour="black",size=4)+
   theme_cowplot()+
-  scale_fill_continuous("No. of sites",low ="white",high="#00348c",na.value = "white",trans="sqrt")+
+  scale_fill_continuous("No. of sites",low ="white",high="#5E2A72",na.value = "white",trans="sqrt")+
   theme(text=element_text(size=8),axis.text = element_text(size = 8))+
-  ylab("Disturbance type")+
-  scale_x_discrete(expand = c(0,0),limits=rev)+
+  ylab("Disturbance")+
+  scale_x_discrete(position = "top",expand = c(0,0))+
   scale_y_discrete(expand = c(0,0),limits=rev)+
   xlab("Outcome")+
   theme(legend.key.height=unit(1,"cm"),
         axis.text=element_text(size=12),
         text=element_text(size=12))+
-  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
-ggsave(filename = "figures/for_paper/outcome_disturbance_heatmap.png",height=16,width=18,dpi = 300,units = "cm")
+  theme(axis.text.x = element_text(angle = 45, vjust = -5, hjust=0))
+ggsave(filename = "figures/for_paper/outcome_disturbance_heatmap.png",height=12,width=18,dpi = 300,units = "cm")

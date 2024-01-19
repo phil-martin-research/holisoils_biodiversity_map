@@ -62,7 +62,9 @@ site_map<-ggplot(world_map, aes(x = long, y = lat, group = group)) +
   scale_colour_manual("Disturbance\ntype",values = c("#ff615d","#f1e137","#72aedf","#a07aff"))+
   guides(colour = guide_legend(override.aes = list(size=4)))+
   geom_magnify(from=c(xmin=-10,xmax=25,ymin=35,ymax=70),
-               to=c(xmin=40,xmax=105,ymin=-80,ymax=-15))
+               to=c(xmin=40,xmax=105,ymin=-80,ymax=-15))+
+  geom_magnify(from=c(xmin=-125,xmax=-80,ymin=25,ymax=50),
+               to=c(xmin=-175,xmax=-85,ymin=-65,ymax=-15))
 
 site_map
 
