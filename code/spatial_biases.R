@@ -58,13 +58,11 @@ site_map<-ggplot(world_map, aes(x = long, y = lat, group = group)) +
         text = element_text(size = 10))+
   scale_y_continuous(expand = expansion(0,5))+
   scale_x_continuous(expand = expansion(0,0))+
-  scale_fill_manual("Disturbance\ntype",values = c("#ff615d","#f1e137","#72aedf","#a07aff"))+
-  scale_colour_manual("Disturbance\ntype",values = c("#ff615d","#f1e137","#72aedf","#a07aff"))+
+  scale_fill_manual("Disturbance\ntype",values = c("#ff615d","#f1e137","#3f76f2","#9a6cff"))+
+  scale_colour_manual("Disturbance\ntype",values = c("#ff615d","#f1e137","#3f76f2","#9a6cff"))+
   guides(colour = guide_legend(override.aes = list(size=4)))+
   geom_magnify(from=c(xmin=-10,xmax=25,ymin=35,ymax=70),
-               to=c(xmin=40,xmax=105,ymin=-80,ymax=-15))+
-  geom_magnify(from=c(xmin=-125,xmax=-80,ymin=25,ymax=50),
-               to=c(xmin=-175,xmax=-85,ymin=-65,ymax=-15))
+               to=c(xmin=40,xmax=105,ymin=-80,ymax=-15))
 
 site_map
 
@@ -113,15 +111,17 @@ biome_plot <- ggplot() +
                    y    = precp_cm*10,
                    fill = biome),
                # adjust polygon borders
-               colour = "gray98",
-               size   = 1)+
+               size   = 1,
+               colour="black",
+               linewidth=0.2)+
   # fill the polygons with predefined colors
   scale_fill_manual(name   = "Whittaker biomes",
                     breaks = names(Ricklefs_colors),
                     labels = names(Ricklefs_colors),
                     values = Ricklefs_colors)
   #add site data
-biome_plot_2<-biome_plot+geom_point(data = extractions_summary, 
+biome_plot_2<-biome_plot+geom_point(data = extractions_summary%>%
+                                      arrange(-no_sites), 
              aes(x = temperature_round, 
                  y = precip_round,
                  colour=dist_type,
@@ -135,7 +135,7 @@ biome_plot_2<-biome_plot+geom_point(data = extractions_summary,
         axis.text = element_text(size=10))+
   scale_y_continuous(expand = expansion(0,0))+
   scale_x_continuous(expand = expansion(0,0))+
-  scale_colour_manual(values = c("#ff615d","#f1e137","#72aedf","#a07aff"))+
+  scale_colour_manual(values = c("#ff615d","#f1e137","#3f76f2","#9a6cff"))+
   scale_size_continuous("Number\nof sites",labels = c(1,3,6,9,11),breaks = c(1,3,6,9,11),range = c(1,4))+
   guides(colour="none",size="none")
   
