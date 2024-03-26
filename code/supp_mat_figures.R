@@ -6,9 +6,9 @@ library(cowplot)
 
 
 #load in data on studies
-studies<-read.csv("data/extracted/studies_2023_05_03.csv")
-sites<-read.csv("data/extracted/sites_2023_05_10.csv")
-fact_table<-read.csv("data/extracted/fact_table_2023_05_03.csv")
+studies<-read.csv("data/extracted/studies_2024_01_16.csv")
+sites<-read.csv("data/extracted/sites_2024_01_16.csv")
+fact_table<-read.csv("data/extracted/fact_table_2024_01_16.csv")
 
 ###############################################################################
 #1 - figure to show year-on-year increase in the number of studies#############
@@ -129,28 +129,31 @@ save_plot("figures/for_paper/plot_sample_area.png",area_sample_plot,base_height 
 
 dist_intensity_presence<-fact_table%>%
   distinct(Site_name,sample_area,.keep_all=TRUE)%>%
-  group_by(disturbance_type)%>%
-  summarise(intensity_details=sum(!is.na(disturbance_intensity)),
-            no_intensity=sum(is.na(disturbance_intensity)))%>%
-  mutate(perc_present=(intensity_details/(no_intensity+intensity_details))*100)%>%
   mutate(disturbance_label=fct_recode(disturbance_type,
                                       "Fire"="fire",
-                                      "Precipitation\ndecreases"="drought",
-                                      "Precipitation\nincreases"="precipication increases",
+                                      "Precipitation\nchange"="drought",
+                                      "Precipitation\nchange"="precipication increases",
                                       "Windthrow"="windthrow",
                                       "Pests &\npathogens"="insect pests",
                                       "Pests &\npathogens"="pathogens",
                                       "Pests &\npathogens"="insect pests and drought"))%>%
-  mutate(disturbance_label = factor(disturbance_label,levels=c("Fire","Precipitation\ndecreases","Precipitation\nincreases",
-                                              "Windthrow","Pests &\npathogens")))
+  mutate(disturbance_label = factor(disturbance_label,levels=c("Fire","Precipitation\nchange",
+                                              "Windthrow","Pests &\npathogens")))%>%
+  mutate(disturbance_label=fct_relevel(disturbance_label,"Fire","Pests &\npathogens","Precipitation\nchange","Windthrow"))%>%
+  group_by(disturbance_label)%>%
+  summarise(intensity_details=sum(!is.na(disturbance_intensity)),
+            no_intensity=sum(is.na(disturbance_intensity)))%>%
+  mutate(perc_present=(intensity_details/(no_intensity+intensity_details))*100)
   
 
-ggplot(dist_intensity_presence,aes(x=disturbance_label,y=perc_present))+
-  geom_bar(stat = "identity")+
+ggplot(dist_intensity_presence,aes(x=disturbance_label,y=perc_present,fill=disturbance_label))+
+  geom_bar(stat = "identity",alpha=0.8)+
   theme_cowplot()+
   scale_y_continuous(expand = expansion(0,0))+
   scale_x_discrete(expand = expansion(0,0.5))+
   labs(x="Disturbance type",y="Percentage of sites in which disturbance intensity is given")+
   theme(text=element_text(size=10),
-        axis.text = element_text(size=10))
+        axis.text = element_text(size=10))+
+  scale_fill_manual("Disturbance\ntype",values = c("#ff615d","#f1e137","#3f76f2","#9a6cff"))+
+  theme(legend.position = "none")
 ggsave("figures/for_paper/disturbance_intensity.png",width = 14,height = 10,dpi = 300,units = "cm")
