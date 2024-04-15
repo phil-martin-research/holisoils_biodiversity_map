@@ -175,7 +175,7 @@ table_check<-fact_table%>%
   mutate(outcome_type=fct_recode(outcome,
                                  "Abundance"="abundance",
                                  "Alpha diversity"="alpha diversity",
-                                 "Beta diversity"="beta diversity",
+                                 "Community\ncomposition"="beta diversity",
                                  "Community\ncomposition"="community composition",
                                  "Evenness"="evenness",
                                  "Networks"="network",
@@ -185,7 +185,8 @@ table_check<-fact_table%>%
   summarise(heat_count=n_distinct(Site_name))%>%
   ungroup %>%
   complete(outcome_type, disturbance_type, fill = list(heat_count = 0))%>%
-  mutate(disturbance_type = fct_relevel(disturbance_type, "Fire", "Precipitation\nchange", "Windthrow", "Pests &\npathogens", "Multiple\ndisturbances"))
+  mutate(disturbance_type = fct_relevel(disturbance_type, "Fire", "Precipitation\nchange", "Windthrow", "Pests &\npathogens", "Multiple\ndisturbances"),
+         outcome_type = fct_relevel(outcome_type, "Abundance","Alpha diversity", "Evenness", "Community\ncomposition", "Networks","Survival"))
 
 ggplot(data=table_check,aes(y=disturbance_type,x=outcome_type,fill=heat_count))+
   geom_tile(colour = "black")+
@@ -203,3 +204,4 @@ ggplot(data=table_check,aes(y=disturbance_type,x=outcome_type,fill=heat_count))+
   theme(axis.text.x = element_text(angle = 45, vjust = -5, hjust=0),
         panel.border = element_rect(colour = "black", fill=NA, linewidth=1))
 ggsave(filename = "figures/for_paper/outcome_disturbance_heatmap.png",height=12,width=18,dpi = 300,units = "cm")
+

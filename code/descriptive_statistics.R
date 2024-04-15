@@ -2,9 +2,9 @@
 rm(list = ls())
 
 #load packages
-pacman::p_load(tidyverse,cowplot)
 
-devtools::install_github('guillembagaria/ggbiome', build_vignettes = TRUE)
+pacman::p_load(tidyverse,cowplot,ggbiome,raster,sf,sp,rgdal,plotbiomes,raster,sfheaders,mapview,plotrix)
+
 
 #load data
 studies<-read.csv("data/extracted/studies_2024_01_16.csv")
@@ -48,3 +48,108 @@ sites%>%
   summarise(no_sites=length(Study_ID))%>%
   arrange(desc(no_sites))
 
+
+####################################################
+#2 - statistics on biomes###########################
+####################################################
+
+#convert latitude and longitude to decimal degrees
+sites$lat_cal<-ifelse(is.na(sites$Lat_dec_deg),
+                      sites$Latitude_deg+(sites$Latitude_min/60)+(sites$Latitude_sec/3600),
+                      sites$Lat_dec_deg)
+sites$lon_cal<-ifelse(is.na(sites$Lon_dec_deg),
+                      sites$Longitude_deg+(sites$Longitude_min/60)+(sites$Longitude_sec/3600),
+                      sites$Lon_dec_deg)
+
+#assign disturbance type
+sites$dist_type<-ifelse(sites$fire==TRUE,"Fire",
+                        ifelse(sites$precip_inc==TRUE|sites$drought==TRUE,"Precipitation change",
+                               ifelse(sites$windthrow==TRUE,"Windthrow",
+                                      ifelse(sites$pathogen==TRUE|sites$insect_pest==TRUE,"Pest or pathogen","NA"))))
+
+
+#turn coordinates into spatial points dataframe
+xy <-dplyr::select(sites,lon_cal,lat_cal)%>%filter(!is.na(lon_cal)&!is.na(lat_cal))
+
+sites_filtered<-sites%>%
+  filter(!is.na(lon_cal)&!is.na(lat_cal))
+
+spdf <- SpatialPointsDataFrame(coords = xy, data = sites_filtered,
+                               proj4string = CRS("+proj=longlat +datum=WGS84 +ellps=WGS84 +towgs84=0,0,0"))
+
+
+# ===== Prepare raster stack
+# Read temperature and precipitation as raster stack.
+# Low resolution raster datasets come with 'plotbiomes' package.
+path <- system.file("extdata", "temp_pp.tif", package = "plotbiomes")
+temp_pp <- raster::stack(path)
+names(temp_pp) <- c("temperature", "precipitation")
+
+# ===== Extract from raster stack
+# Extract temperature and precipitation values from the raster datasets
+extractions <- raster::extract(temp_pp, spdf, df = TRUE)
+# Adjust temperature values to normal scale because WorldClim temperature data
+# has a scale factor of 10 (integer storage for saving space).
+extractions$temperature <- extractions$temperature/10
+extractions$precipitation <- extractions$precipitation/10
+
+#merge extractions with disturbance type
+extractions$dist_type<-sites_filtered$dist_type
+
+#extractions filtered
+extractions_filtered<-extractions%>%filter(!is.na(temperature)&!is.na(precipitation))
+
+#turn extracted data into spatialpointsdataframe
+temp_precip<-dplyr::select(extractions_filtered,temperature,precipitation)%>%
+  filter(!is.na(temperature)&!is.na(precipitation))
+
+spdf_temp_precip<-SpatialPointsDataFrame(coords = temp_precip, data = extractions_filtered)
+
+plot(spdf_temp_precip)
+
+#convert whittaker biome data to sf
+Whittaker_biomes_sf<-st_as_sf(Whittaker_biomes_poly)
+#convert sites to sf
+sites_sf<-st_as_sf(spdf_temp_precip)
+
+#extract data from polygons
+biome_point_intersect<-st_intersection(Whittaker_biomes_sf,sites_sf)
+
+n_sites<-length(biome_point_intersect$biome_id)
+
+biome_point_intersect%>%
+  group_by(biome)%>%
+  summarise(no_sites=length(ID))%>%
+  arrange(desc(no_sites))%>%
+  mutate(perc_sites=(no_sites/n_sites)*100)
+
+######################################################
+#3 - disturbance types################################
+######################################################
+
+sites%>%
+  group_by(dist_type)%>%
+  summarise(no_sites=length(dist_type),
+            perc_sites=(no_sites/n_sites)*100)%>%
+arrange(desc(no_sites))
+
+#########################################################
+#4 - elements of study design############################
+#########################################################
+
+fact_table%>%
+  filter(!duplicated(paste0(pmax(Site_name, outcome,sampling_method), pmin(Site_name, outcome,sampling_method))))%>%
+  summarise(mean_sample_area=median(sample_area,na.rm=TRUE),
+            sample_area_IQR=IQR(sample_area,na.rm=TRUE),
+            mean_depth=median(sampling_depth,na.rm=TRUE),
+            depth_IQR=IQR(sample_area,na.rm=TRUE),
+            number_measures=length(sample_area))
+
+fact_table%>%
+  filter(!duplicated(paste0(pmax(Site_name, outcome,sampling_method), pmin(Site_name, outcome,sampling_method))))%>%
+  group_by(disturbance_type)%>%
+  summarise(mean_sample_area=median(sample_area,na.rm=TRUE),
+            sample_area_IQR=IQR(sample_area,na.rm=TRUE),
+            mean_depth=median(sampling_depth,na.rm=TRUE),
+            depth_IQR=IQR(sample_area,na.rm=TRUE),
+            number_measures=length(sample_area))
