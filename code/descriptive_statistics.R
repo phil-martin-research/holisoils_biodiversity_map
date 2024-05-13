@@ -3,13 +3,30 @@ rm(list = ls())
 
 #load packages
 
-pacman::p_load(tidyverse,cowplot,ggbiome,raster,sf,sp,rgdal,plotbiomes,raster,sfheaders,mapview,plotrix)
+pacman::p_load(tidyverse,cowplot,ggbiome,raster,sf,sp,rgdal,plotbiomes,raster,sfheaders,mapview,plotrix,ggbeeswarm,scales)
 
 
 #load data
 studies<-read.csv("data/extracted/studies_2024_01_16.csv")
 sites<-read.csv("data/extracted/sites_2024_03_27.csv")
 fact_table<-read.csv("data/extracted/fact_table_2024_01_16.csv")
+
+#############################################################
+#0 - clean data##############################################
+#############################################################
+
+fact_table<-fact_table%>%mutate(disturbance_type=fct_recode(
+  disturbance_type,
+  "Multiple\ndisturbances"="insect pests and fire",
+  "Multiple\ndisturbances"="insect pests and windthrow",
+  "Multiple\ndisturbances"="insect pests and drought",
+  "Precipitation\nchange"="drought",
+  "Precipitation\nchange"="precipication increases",
+  "Pests &\npathogens"="insect pests",
+  "Pests &\npathogens"="pathogens",
+  "Fire"="fire",
+  "Windthrow"="windthrow"))
+
 
 ##############################################################
 #1 - statistics on countries##################################
@@ -139,7 +156,7 @@ arrange(desc(no_sites))
 
 fact_table%>%
   filter(!duplicated(paste0(pmax(Site_name, outcome,sampling_method), pmin(Site_name, outcome,sampling_method))))%>%
-  summarise(mean_sample_area=median(sample_area,na.rm=TRUE),
+  summarise(mean_sample_area=median(as.numeric(sample_area),na.rm=TRUE),
             sample_area_IQR=IQR(sample_area,na.rm=TRUE),
             mean_depth=median(sampling_depth,na.rm=TRUE),
             depth_IQR=IQR(sample_area,na.rm=TRUE),
@@ -148,8 +165,60 @@ fact_table%>%
 fact_table%>%
   filter(!duplicated(paste0(pmax(Site_name, outcome,sampling_method), pmin(Site_name, outcome,sampling_method))))%>%
   group_by(disturbance_type)%>%
-  summarise(mean_sample_area=median(sample_area,na.rm=TRUE),
+  summarise(mean_sample_area=median(as.numeric(sample_area),na.rm=TRUE),
             sample_area_IQR=IQR(sample_area,na.rm=TRUE),
             mean_depth=median(sampling_depth,na.rm=TRUE),
             depth_IQR=IQR(sample_area,na.rm=TRUE),
             number_measures=length(sample_area))
+
+
+#plot sampling depth
+
+fact_table%>%
+  filter(!duplicated(paste0(pmax(Site_name, outcome,sampling_method), pmin(Site_name, outcome,sampling_method))))%>%
+  filter(disturbance_type!="Multiple\ndisturbances")%>%
+  mutate(disturbance_type=fct_relevel(disturbance_type,"Fire","Precipitation\nchange",
+                                      "Windthrow","Pests &\npathogens"))%>%
+ggplot(aes(disturbance_type,sampling_depth,group=disturbance_type,colour=disturbance_type,fill=disturbance_type))+
+  geom_quasirandom(alpha=0.3,size=3)+
+  geom_violin(alpha=0.5,draw_quantiles = c(0.5),size = 0.5,colour="black")+
+  theme_cowplot()+
+  scale_colour_manual(values = c("#ff615d","#f1e137","#3f76f2","#9a6cff"))+
+  scale_fill_manual(values = c("#ff615d","#f1e137","#3f76f2","#9a6cff"))+
+  guides(colour="none",fill="none",size="none")+
+  xlab("Disturbance type")+
+  ylab("Sampling depth (cm)")+
+  scale_y_log10()
+ggsave("figures/sampling_depth_by_disturbance.png",width = 16,height=12,units = "cm",dpi = 400)
+
+
+#plot area
+
+sites%>%
+  summarise(m_plot=median(as.numeric(plot_area),na.rm=TRUE))
+
+sites%>%
+  group_by(dist_type)%>%
+  summarise(m_plot=median(as.numeric(plot_area),na.rm=TRUE))
+
+
+unique(sites$dist_type)
+
+sites%>%
+  mutate(disturbance_type=fct_recode(
+    dist_type,
+  "Precipitation\nchange"="Precipitation change",
+  "Pests &\npathogens"="Pest or pathogen"))%>%
+  mutate(disturbance_type=fct_relevel(disturbance_type,"Fire","Pests &\npathogens","Precipitation\nchange",
+                                      "Windthrow"))%>%
+  ggplot(aes(disturbance_type,as.numeric(plot_area),group=disturbance_type,colour=disturbance_type,fill=disturbance_type))+
+  geom_quasirandom(alpha=0.3,size=3)+
+  geom_violin(alpha=0.5,draw_quantiles = c(0.5),size = 0.5,colour="black")+
+  theme_cowplot()+
+  scale_colour_manual(values = c("#ff615d","#f1e137","#3f76f2","#9a6cff"))+
+  scale_fill_manual(values = c("#ff615d","#f1e137","#3f76f2","#9a6cff"))+
+  guides(colour="none",fill="none",size="none")+
+  xlab("Disturbance type")+
+  ylab(bquote("Plot area " (m^2)))+
+  scale_y_log10(labels = label_comma())
+ggsave("figures/for_paper/plot_area_by_disturbance.png",width = 16,height=12,units = "cm",dpi = 400)

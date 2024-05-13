@@ -1,8 +1,7 @@
 #figures for supplementary materials
 
 #load packages
-library(tidyverse)
-library(cowplot)
+pacman::p_load(tidyverse,cowplot,lemon)
 
 
 #load in data on studies
@@ -14,22 +13,59 @@ fact_table<-read.csv("data/extracted/fact_table_2024_01_16.csv")
 #1 - figure to show year-on-year increase in the number of studies#############
 ###############################################################################
 
-years_blank<-data.frame(Year=seq(1936,2021,1))
+years_blank<-expand.grid(Year=seq(1936,2021,1),disturbance=c("Precipitation\nchange","Fire","Pests &\npathogens","Windthrow"))
+
+studies$Study_name
 
 studies%>%
-  group_by(Year)%>%
-  summarise(no_studies=length(Study_name))%>%
-  right_join(years_blank)%>%
+  left_join(sites,by = "Study_ID")%>%
+  gather(key="disturbance",value="value",fire,drought,precip_inc,windthrow,insect_pest,pathogen)%>%
+  filter(value==TRUE)%>%
+  mutate(disturbance_type=fct_recode(
+    disturbance,
+    "Precipitation\nchange"="drought",
+    "Precipitation\nchange"="precip_inc",
+    "Pests &\npathogens"="insect_pest",
+    "Pests &\npathogens"="pathogen",
+    "Fire"="fire",
+    "Windthrow"="windthrow"))%>%
+  mutate(disturbance_type=fct_relevel(disturbance_type,"Fire","Pests &\npathogens","Precipitation\nchange",
+                                      "Windthrow"))%>%
+  group_by(Year,disturbance_type)%>%
+  summarise(no_studies=length(unique(Study_ID)))%>%
+  right_join(years_blank,by=c("Year"="Year","disturbance_type"="disturbance"))%>%
   mutate(no_studies=if_else(is.na(no_studies),0,no_studies))%>%#fix this
-  ggplot(aes(x=Year,y=no_studies))+
+  ggplot(aes(x=Year,y=no_studies,colour=disturbance_type))+
   geom_line()+
-  geom_point()+
+  geom_point(size=2,alpha=0.6)+
   theme_cowplot()+
   xlab("Year")+
   ylab("Number of studies")+
   scale_x_continuous(limits=c(1936,2022),expand = c(0, 0))+
-  scale_y_continuous(limits=c(-1,18),expand = c(0, 0))
-ggsave("figures/for_paper/no_studies_per_year.png",width = 12,height = 12,dpi = 300,units = "cm")
+  scale_y_continuous(limits=c(-1,18),expand = c(0, 0))+
+  facet_rep_wrap(~disturbance_type,repeat.tick.labels = TRUE)+
+  scale_colour_manual(values = c("#ff615d","#f1e137","#3f76f2","#9a6cff"))+
+  theme(legend.position = "none")
+ggsave("figures/for_paper/no_studies_per_year.png",width = 16,height = 12,dpi = 300,units = "cm")
+
+
+#number of studies in total
+studies%>%
+  left_join(sites,by = "Study_ID")%>%
+  gather(key="disturbance",value="value",fire,drought,precip_inc,windthrow,insect_pest,pathogen)%>%
+  filter(value==TRUE)%>%
+  mutate(disturbance_type=fct_recode(
+    disturbance,
+    "Precipitation\nchange"="drought",
+    "Precipitation\nchange"="precip_inc",
+    "Pests &\npathogens"="insect_pest",
+    "Pests &\npathogens"="pathogen",
+    "Fire"="fire",
+    "Windthrow"="windthrow"))%>%
+  mutate(disturbance_type=fct_relevel(disturbance_type,"Fire","Pests &\npathogens","Precipitation\nchange",
+                                      "Windthrow"))%>%
+  group_by(disturbance_type)%>%
+  summarise(no_studies=length(unique(Study_ID)))
 
 ################################################################################
 #2 - figure to show number of studies by country################################
@@ -146,14 +182,15 @@ dist_intensity_presence<-fact_table%>%
   mutate(perc_present=(intensity_details/(no_intensity+intensity_details))*100)
   
 
-ggplot(dist_intensity_presence,aes(x=disturbance_label,y=perc_present,fill=disturbance_label))+
+ggplot(dist_intensity_presence,aes(x=disturbance_label,y=perc_present,fill=disturbance_label,colour=disturbance_label))+
   geom_bar(stat = "identity",alpha=0.8)+
   theme_cowplot()+
   scale_y_continuous(expand = expansion(0,0))+
   scale_x_discrete(expand = expansion(0,0.5))+
-  labs(x="Disturbance type",y="Percentage of sites in which disturbance intensity is given")+
+  labs(x="Disturbance type",y="Percentage of sites for which\ndisturbance intensity is reported")+
   theme(text=element_text(size=10),
         axis.text = element_text(size=10))+
   scale_fill_manual("Disturbance\ntype",values = c("#ff615d","#f1e137","#3f76f2","#9a6cff"))+
+  scale_colour_manual("Disturbance\ntype",values = c("#c62b33","#bbaf00","#004bbe","#653fcb"))+
   theme(legend.position = "none")
 ggsave("figures/for_paper/disturbance_intensity.png",width = 14,height = 10,dpi = 300,units = "cm")

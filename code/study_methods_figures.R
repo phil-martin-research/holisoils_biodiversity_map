@@ -53,12 +53,42 @@ sites<-sites%>%gather(key="disturbance",value="value",fire,drought,precip_inc,wi
 # Define factor level order
 design_levels <- c("A", "BA", "CI", "blocked\nCI", "R-CI", "blocked\nR-CI", "BACI", "R-BACI", "blocked\nBACI", "blocked\nR-BACI")
 
+#get number of sites for each disturbance
+sites %>%
+  group_by(disturbance_type)%>%
+  summarise(no_studies = sum(!is.na(Site_ID)))
+
 # Extract relevant sites and summarize data by group
 site_data <- sites %>%
   complete(study_design, exp_obs,disturbance_type)%>%
   group_by(disturbance_type,study_design, exp_obs)%>% 
   summarise(no_studies = sum(!is.na(Site_ID)))%>%
-  mutate(no_studies=if_else(no_studies==0,0.0001,no_studies))
+  mutate(no_studies=if_else(no_studies==0,0.0001,no_studies),
+         perc_studies=if_else(disturbance_type=="Precipitation\nchange",(no_studies/55)*100,
+                              if_else(disturbance_type=="Fire",(no_studies/286)*100,
+                              if_else(disturbance_type=="Pests &\npathogens",(no_studies/22)*100,(no_studies/40)*100))))
+
+
+site_data%>%filter(study_design=="CI")
+
+#put in descending order
+site_data%>%
+  arrange(desc(perc_studies))%>%
+  print(n=90)
+
+#put in descending order
+site_data%>%
+  filter(grepl("BACI",study_design))%>%
+  group_by(disturbance_type)%>%
+  summarise(no_studies = sum(round(no_studies)),
+            perc_studies=sum(perc_studies))
+
+
+sites %>%
+  group_by(exp_obs)%>% 
+  summarise(no_studies = sum(!is.na(Site_ID)))%>%
+  mutate(perc_studies=(no_studies/(126+277))*100)
+
 
 # Add labels to the factors
 site_data <- site_data %>%
@@ -97,6 +127,45 @@ theme(axis.text=element_text(size=12),
   theme(legend.key.height= unit(0.5, 'cm'))
 ggsave(filename = "figures/for_paper/study_methods_counts_exp_obs_dist.png",height=20,width=20,dpi = 300,units = "cm")
 
+
+
+#percentage of sites for each design for each disturbance
+ggplot(site_data,aes(y=design_label,x=perc_studies,fill=disturbance_type,pattern=exp_obs))+
+  geom_bar_pattern(stat="identity",
+                   position = position_dodge(preserve = "single"),
+                   color = "black", 
+                   pattern_fill = "black",
+                   pattern_angle = 45,
+                   pattern_density = 0.1,
+                   pattern_spacing = 0.025,
+                   pattern_key_scale_factor = 0.6,
+                   alpha=0.8)+
+  theme_cowplot()+
+  ylab("Study design")+
+  xlab("Number of sites")+
+  theme(axis.text=element_text(size=12),
+        text=element_text(size=14),
+        legend.position = "bottom",
+        legend.box="vertical",
+        legend.margin=margin())+
+  scale_fill_manual("Disturbance\ntype",values = c("#ff615d","#f1e137","#3f76f2","#9a6cff"))+
+  scale_pattern_manual("Observation/experimental",values = c(experimental = "stripe", observational = "none"))+
+  guides(fill = guide_legend(override.aes = list(pattern = "none")),
+         pattern = guide_legend(override.aes = list(fill = "white")))+
+  theme(legend.key.height= unit(0.5, 'cm'))
+
+
+#chi square of this
+site_data_chi <- sites %>%
+  complete(study_design, exp_obs,disturbance_type)%>%
+  group_by(disturbance_type,study_design, exp_obs)%>%
+  summarise(no_studies = sum(!is.na(Site_ID)))%>%
+  ungroup()%>%
+  pivot_wider(names_from = disturbance_type,values_from = no_studies)%>%
+  select(-c(exp_obs,study_design))%>%
+  as.matrix()%>%
+  chisq.test()
+
 ###############################################################
 #2 - Study length##############################################
 ###############################################################
@@ -128,7 +197,7 @@ sites_years_longer%>%
   filter(time_type_labels=="Study length")%>%
   ggplot(aes(y=no_years,x=disturbance_type,fill=disturbance_type))+
   geom_quasirandom(aes(colour=disturbance_type),alpha=0.8)+
-  geom_violin(draw_quantiles = c(0.5),alpha=0.5)+
+  geom_violin(draw_quantiles = c(0.25,0.5,0.75),alpha=0.5)+
   scale_fill_manual("Disturbance\ntype",values = c("#ff615d","#f1e137","#3f76f2","#9a6cff"))+
   scale_colour_manual("Disturbance\ntype",values = c("#ff615d","#f1e137","#3f76f2","#9a6cff"))+
   ylab(label = "Time (years)")+
@@ -143,7 +212,20 @@ sites_years_longer%>%
         legend.position = "none")
   
 ggsave("figures/for_paper/total_violin.png",width = 20,height = 12,dpi = 300,units = "cm")
-  
+
+
+#calculate median length of studies
+sites_years_longer%>%
+  filter(time_type_labels=="Study length")%>%
+  summarise(median_length=median(no_years,na.rm=TRUE))
+
+#divide by disturbance type
+sites_years_longer%>%
+  filter(time_type_labels=="Study length")%>%
+  group_by(disturbance_type)%>%
+  summarise(median_length=median(no_years,na.rm=TRUE),
+            max_lengh=max(no_years,na.rm=TRUE))
+
 
 ######################################################################################
 #3 -sampling depth####################################################################
@@ -170,27 +252,3 @@ fact_table%>%distinct(Site_name,sampling_depth,disturbance_type)%>%#give unique 
 ggsave(filename = "figures/for_paper/depth_histogram.png",height=10,width=10,dpi = 300,units = "cm")
 
 
-######################################################################################
-#4 - sampling methods#################################################################
-######################################################################################
-fact_table$sampling_method<-ifelse(fact_table$sampling_method=="NA ","No details given",fact_table$sampling_method)
-fact_table$sampling_method<-ifelse(fact_table$sampling_method=="","No details given",fact_table$sampling_method)
-fact_table$sampling_method<-ifelse(fact_table$sampling_method=="tullgren funnel ","tullgren funnel",fact_table$sampling_method)
-fact_table$sampling_method<-ifelse(fact_table$sampling_method=="tullgren funnel","Berlese-Tullgren funnel",fact_table$sampling_method)
-fact_table$sampling_method<-ifelse(fact_table$sampling_method=="berlese funnel","Berlese-Tullgren funnel",fact_table$sampling_method)
-
-
-sampling_method_count<-fact_table%>%distinct(Site_name,sampling_method,disturbance_type)%>%#give unique values
-  group_by(sampling_method)%>%
-  summarise(method_count=length(Site_name))
-
-
-ggplot(sampling_method_count,aes(x=reorder(sampling_method,-method_count),y=method_count))+
-  geom_bar(stat="identity")+
-  theme_cowplot()+
-  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1),
-        axis.text=element_text(size=8),
-        text=element_text(size=10))+
-  xlab("Sampling/processing method")+
-  ylab("Number of sites")
-ggsave(filename = "figures/for_paper/sampling_processing_method.png",height=10,width=15,dpi = 300,units = "cm")
