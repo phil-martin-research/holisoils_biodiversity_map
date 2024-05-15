@@ -121,7 +121,8 @@ functional_type_counts<-sites%>%
   mutate(forest_plant_functional_type=if_else(is.na(forest_plant_functional_type),"no details",forest_plant_functional_type),
          forest_plant_functional_type=fct_relevel(forest_plant_functional_type,"broadleaf","needleleaf","mixed","no details"))%>%
   group_by(forest_plant_functional_type)%>%
-  summarise(no_sites=length(Study_ID))
+  summarise(no_sites=length(Study_ID),
+            perc_sites=(no_sites/nrow(sites))*100)
 
 forest_functional_plot<-ggplot(functional_type_counts,aes(forest_plant_functional_type,no_sites))+
   geom_bar(stat = "identity")+
@@ -136,18 +137,19 @@ natural_plantation_counts<-sites%>%
   mutate(plantation_label=if_else(is.na(plantation),"No details",if_else(plantation==TRUE,"Plantation","Natural")),
          plantation_label=fct_relevel(plantation_label,"Natural","Plantation","No details"))%>%
   group_by(plantation_label)%>%
-  summarise(no_sites=length(Study_ID))
+  summarise(no_sites=length(Study_ID),
+            perc_sites=(no_sites/nrow(sites))*100)
 
 plantation_plot<-ggplot(natural_plantation_counts,aes(plantation_label,no_sites))+
   geom_bar(stat = "identity")+
   theme_cowplot()+
-  scale_y_continuous(expand = c(0, 0))+
+  scale_y_continuous(limits = c(0,270),expand = expansion(mult=c(0, 0.1)))+
   labs(y="No. of sites",x="Forest type")
 
 #arrange these plots into a combined figure
 
-plot_grid(forest_functional_plot,plantation_plot,labels = c("(a)","(b)"))
-ggsave("figures/for_paper/forest_types.png",width = 20,height = 8,dpi = 300,units = "cm")
+plot_grid(forest_functional_plot,plantation_plot,labels = c("(a)","(b)"),rel_widths = c(1,1),ncol = 2)
+ggsave("figures/for_paper/forest_types.png",width = 22,height = 8,dpi = 300,units = "cm")
 
 ################################################################################
 #4 - plot and sample areas used#################################################
