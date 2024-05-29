@@ -218,7 +218,7 @@ dist_intensity_presence<-fact_table%>%
   
 
 ggplot(dist_intensity_presence,aes(x=disturbance_label,y=perc_present,fill=disturbance_label,colour=disturbance_label))+
-  geom_bar(stat = "identity",alpha=0.8)+
+  geom_bar(stat = "identity",alpha=0.8,colour="black")+
   theme_cowplot()+
   scale_y_continuous(expand = expansion(0,0))+
   scale_x_discrete(expand = expansion(0,0.5))+
@@ -226,6 +226,6 @@ ggplot(dist_intensity_presence,aes(x=disturbance_label,y=perc_present,fill=distu
   theme(text=element_text(size=10),
         axis.text = element_text(size=10))+
   scale_fill_manual("Disturbance\ntype",values = c("#ff615d","#f1e137","#3f76f2","#9a6cff"))+
-  scale_colour_manual("Disturbance\ntype",values = c("#c62b33","#bbaf00","#004bbe","#653fcb"))+
+  #scale_colour_manual("Disturbance\ntype",values = c("#c62b33","#bbaf00","#004bbe","#653fcb"))+
   theme(legend.position = "none")
 ggsave("figures/for_paper/disturbance_intensity.png",width = 14,height = 10,dpi = 300,units = "cm")

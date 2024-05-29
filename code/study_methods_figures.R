@@ -2,18 +2,7 @@
 
 #load packages
 
-pacman::p_load(tidyverse,cowplot,scales,ggtext,lemon,ggbeeswarm,ggpattern,nlme,lme4,emmeans)
-
-#these are the colours to use in figures for the paper
-#"#00348c", - navy blue
-#"#808af0" - light blue
-#"#e9ecff" - very light blue
-#"#fdad00" - orange
-#"#ffdf4b" - yellow
-#"#fffdae" - light yellow
-
-#blue palette - '#00348c', '#4854a3', '#7377ba', '#9a9dd1', '#c2c4e8', '#e9ecff'
-
+pacman::p_load(tidyverse,cowplot,scales,ggtext,lemon,ggbeeswarm,ggpattern,nlme,lme4,emmeans,grid,tibble)
 
 #load in data on study sites
 sites<-read.csv("data/extracted/sites_2024_01_16.csv")
@@ -25,20 +14,16 @@ sites<-read.csv("data/extracted/sites_2024_01_16.csv")
 #format data for analysis
 
 #classify different studies as BA, CI, BACI, R-CI, R-BACI, blocked CI, blocked BACI, blocked R-CI, blocked R-BACI
-
 sites$study_design<-NA
 sites$study_design<-ifelse(sites$before_after==TRUE,"BA","")
 sites$study_design<-ifelse(sites$controlled==TRUE,paste(sites$study_design,"CI",sep=""),sites$study_design)
 sites$study_design<-ifelse(sites$randomized==TRUE,paste("R-",sites$study_design,sep=""),sites$study_design)
-sites$study_design<-ifelse(sites$blocked==TRUE,paste("blocked",sites$study_design,sep=" "),sites$study_design)
-sites$study_design<-ifelse(sites$paired==TRUE,paste("blocked",sites$study_design,sep=" "),sites$study_design)
+sites$study_design<-ifelse(sites$blocked==TRUE,paste("Blocked",sites$study_design,sep=" "),sites$study_design)
+sites$study_design<-ifelse(sites$paired==TRUE,paste("Blocked",sites$study_design,sep=" "),sites$study_design)
 sites$study_design<-ifelse(sites$study_design=="","A",sites$study_design)
 sites$study_design<-ifelse(is.na(sites$study_design),"A",sites$study_design)
 
 #create column for different disturbances
-
-unique(sites$disturbance)
-
 sites<-sites%>%gather(key="disturbance",value="value",fire,drought,precip_inc,windthrow,insect_pest,pathogen)%>%
   dplyr::filter(value==TRUE)%>%
   mutate(disturbance_type=fct_recode(
@@ -51,14 +36,14 @@ sites<-sites%>%gather(key="disturbance",value="value",fire,drought,precip_inc,wi
     "Windthrow"="windthrow"))
 
 # Define factor level order
-design_levels <- c("A", "BA", "CI", "blocked\nCI", "R-CI", "blocked\nR-CI", "BACI", "R-BACI", "blocked\nBACI", "blocked\nR-BACI")
+design_levels <- c("A", "BA", "CI", "Blocked CI", "R-CI", "Blocked R-CI", "BACI", "R-BACI", "Blocked BACI", "Blocked R-BACI")
 
 #get number of sites for each disturbance
 sites %>%
   group_by(disturbance_type)%>%
   summarise(no_studies = sum(!is.na(Site_ID)))
 
-# Extract relevant sites and summarize data by group
+# Extract relevant sites and get the number and percentage of studies that use different study designs
 site_data <- sites %>%
   complete(study_design, exp_obs,disturbance_type)%>%
   group_by(disturbance_type,study_design, exp_obs)%>% 
@@ -68,40 +53,32 @@ site_data <- sites %>%
                               if_else(disturbance_type=="Fire",(no_studies/286)*100,
                               if_else(disturbance_type=="Pests &\npathogens",(no_studies/22)*100,(no_studies/40)*100))))
 
+#find out how many studies use experimental/observational methods
+sites %>%
+  group_by(exp_obs)%>% 
+  summarise(no_studies = sum(!is.na(Site_ID)))%>%
+  mutate(perc_studies=(no_studies/(126+277))*100)
 
+#find out how many studies use control-impact designs
 site_data%>%filter(study_design=="CI")
 
-#put in descending order
-site_data%>%
-  arrange(desc(perc_studies))%>%
-  print(n=90)
-
-#put in descending order
+#find out how many studies use a BACI design
 site_data%>%
   filter(grepl("BACI",study_design))%>%
   group_by(disturbance_type)%>%
   summarise(no_studies = sum(round(no_studies)),
             perc_studies=sum(perc_studies))
 
-
-sites %>%
-  group_by(exp_obs)%>% 
-  summarise(no_studies = sum(!is.na(Site_ID)))%>%
-  mutate(perc_studies=(no_studies/(126+277))*100)
-
-
-# Add labels to the factors
-site_data <- site_data %>%
-  mutate(design_label = factor(gsub("blocked ", "blocked\n", study_design), levels = design_levels))
+#find out which designs are most used for each disturbance
+site_data%>%
+  arrange(desc(perc_studies))%>%
+  print(n=90)
 
 # Reorder the factor levels
-site_data$design_label <- fct_relevel(site_data$design_label, design_levels)
+site_data$design_label <- fct_relevel(site_data$study_design, design_levels)
 
-site_data<-site_data%>%
-  mutate(disturbance_type=fct_relevel(disturbance_type,"Fire","Pests &\npathogens","Precipitation\nchange","Windthrow"))
-
-
-ggplot(site_data,aes(y=design_label,x=no_studies,fill=disturbance_type,pattern=exp_obs))+
+#plot the number of studies with each design for the different disturbances
+study_design_plot<-ggplot(site_data,aes(y=design_label,x=no_studies,fill=disturbance_type,pattern=exp_obs))+
   geom_bar_pattern(stat="identity",
                    position = position_dodge(preserve = "single"),
                    color = "black", 
@@ -119,13 +96,25 @@ theme(axis.text=element_text(size=12),
       legend.position = "bottom",
       legend.box="vertical",
       legend.margin=margin())+
-  scale_fill_manual("Disturbance\ntype",values = c("#ff615d","#f1e137","#3f76f2","#9a6cff"))+
+  scale_fill_manual("Disturbance\ntype",values = c("#ff615d","#f1e137","#3f76f2","#9a6cff"),guide="none")+
   scale_pattern_manual("Observation/experimental",values = c(experimental = "stripe", observational = "none"))+
-  guides(fill = guide_legend(override.aes = list(pattern = "none")),
-         pattern = guide_legend(override.aes = list(fill = "white")))+
-  scale_x_continuous(trans = "sqrt",breaks = c(0,25,50,100,150,200),limits = c(0,205))+
-  theme(legend.key.height= unit(0.5, 'cm'))
+  scale_x_continuous(expand = c(0,0))+
+  guides(pattern = guide_legend(override.aes = list(fill = "white")))+
+  theme(legend.key.height= unit(0.5, 'cm'),
+        legend.justification=c("bottom"),
+        axis.text = element_text(size=8),
+        axis.title = element_text(size=10),
+        axis.title.y = element_text(margin = margin(t = 0, r = 30, b = 0, l = 0)),
+        legend.text = element_text(size=10),
+        legend.title = element_text(size=12),
+        strip.text = element_text(size=10),
+        panel.spacing.x = unit(2, "lines"))+
+  facet_rep_wrap(~disturbance_type,repeat.tick.labels = TRUE,scales = "free_x")
+study_design_plot
+  
 ggsave(filename = "figures/for_paper/study_methods_counts_exp_obs_dist.png",height=20,width=20,dpi = 300,units = "cm")
+ggsave(filename = "figures/for_paper/study_methods_counts_exp_obs_dist.pdf",height=20,width=20,dpi = 300,units = "cm")
+
 
 
 
@@ -148,11 +137,19 @@ ggplot(site_data,aes(y=design_label,x=perc_studies,fill=disturbance_type,pattern
         legend.position = "bottom",
         legend.box="vertical",
         legend.margin=margin())+
-  scale_fill_manual("Disturbance\ntype",values = c("#ff615d","#f1e137","#3f76f2","#9a6cff"))+
-  scale_pattern_manual("Observation/experimental",values = c(experimental = "stripe", observational = "none"))+
-  guides(fill = guide_legend(override.aes = list(pattern = "none")),
-         pattern = guide_legend(override.aes = list(fill = "white")))+
-  theme(legend.key.height= unit(0.5, 'cm'))
+  scale_fill_manual("Disturbance\ntype",values = c("#ff615d","#f1e137","#3f76f2","#9a6cff"),guide="none")+
+  scale_x_continuous(expand = c(0,0))+
+  guides(pattern = guide_legend(override.aes = list(fill = "white")))+
+  theme(legend.key.height= unit(0.5, 'cm'),
+        legend.justification=c("bottom"),
+        axis.text = element_text(size=8),
+        axis.title = element_text(size=10),
+        axis.title.y = element_text(margin = margin(t = 0, r = 30, b = 0, l = 0)),
+        legend.text = element_text(size=10),
+        legend.title = element_text(size=12),
+        strip.text = element_text(size=10),
+        panel.spacing.x = unit(2, "lines"))+
+  facet_rep_wrap(~disturbance_type,repeat.tick.labels = TRUE,scales = "free_x")
 
 
 #chi square of this
@@ -197,7 +194,7 @@ sites_years_longer%>%
   filter(time_type_labels=="Study length")%>%
   ggplot(aes(y=no_years,x=disturbance_type,fill=disturbance_type))+
   geom_quasirandom(aes(colour=disturbance_type),alpha=0.8)+
-  geom_violin(draw_quantiles = c(0.25,0.5,0.75),alpha=0.5)+
+  geom_violin(draw_quantiles = c(0.5),alpha=0.5)+
   scale_fill_manual("Disturbance\ntype",values = c("#ff615d","#f1e137","#3f76f2","#9a6cff"))+
   scale_colour_manual("Disturbance\ntype",values = c("#ff615d","#f1e137","#3f76f2","#9a6cff"))+
   ylab(label = "Time (years)")+
@@ -224,7 +221,7 @@ sites_years_longer%>%
   filter(time_type_labels=="Study length")%>%
   group_by(disturbance_type)%>%
   summarise(median_length=median(no_years,na.rm=TRUE),
-            max_lengh=max(no_years,na.rm=TRUE))
+            max_length=max(no_years,na.rm=TRUE))
 
 
 ######################################################################################
