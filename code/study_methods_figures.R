@@ -190,10 +190,10 @@ sites_years_longer<-sites%>%
          fct_relevel(time_type_labels,"Minimum time\nafter disturbance","Maximum time\nafter disturbance","Study length"))
 
 #just include study length
-sites_years_longer%>%
+study_length_plot<-sites_years_longer%>%
   filter(time_type_labels=="Study length")%>%
   ggplot(aes(y=no_years,x=disturbance_type,fill=disturbance_type))+
-  geom_quasirandom(aes(colour=disturbance_type),alpha=0.8)+
+  geom_quasirandom(aes(colour=disturbance_type),alpha=0.5)+
   geom_violin(draw_quantiles = c(0.5),alpha=0.5)+
   scale_fill_manual("Disturbance\ntype",values = c("#ff615d","#f1e137","#3f76f2","#9a6cff"))+
   scale_colour_manual("Disturbance\ntype",values = c("#ff615d","#f1e137","#3f76f2","#9a6cff"))+
@@ -206,8 +206,9 @@ sites_years_longer%>%
   theme_cowplot()+
   theme(text=element_text(size=10),
         axis.text = element_text(size=10),
-        legend.position = "none")
-  
+        legend.position = "none")+
+  coord_cartesian(ylim = c(0,11))
+study_length_plot
 ggsave("figures/for_paper/total_violin.png",width = 20,height = 12,dpi = 300,units = "cm")
 
 
@@ -248,4 +249,48 @@ fact_table%>%distinct(Site_name,sampling_depth,disturbance_type)%>%#give unique 
         text=element_text(size=10))
 ggsave(filename = "figures/for_paper/depth_histogram.png",height=10,width=10,dpi = 300,units = "cm")
 
+###########################################################################
+#4 - frequency with which details of disturbance intensity are provided####
+###########################################################################
 
+
+dist_intensity_presence<-fact_table%>%
+  distinct(Site_name,sample_area,.keep_all=TRUE)%>%
+  mutate(disturbance_label=fct_recode(disturbance_type,
+                                      "Fire"="fire",
+                                      "Precipitation\nchange"="drought",
+                                      "Precipitation\nchange"="precipication increases",
+                                      "Windthrow"="windthrow",
+                                      "Pests &\npathogens"="insect pests",
+                                      "Pests &\npathogens"="pathogens",
+                                      "Pests &\npathogens"="insect pests and drought"))%>%
+  mutate(disturbance_label = factor(disturbance_label,levels=c("Fire","Precipitation\nchange",
+                                                               "Windthrow","Pests &\npathogens")))%>%
+  mutate(disturbance_label=fct_relevel(disturbance_label,"Fire","Pests &\npathogens","Precipitation\nchange","Windthrow"))%>%
+  group_by(disturbance_label)%>%
+  summarise(intensity_details=sum(!is.na(disturbance_intensity)),
+            no_intensity=sum(is.na(disturbance_intensity)))%>%
+  mutate(perc_present=(intensity_details/(no_intensity+intensity_details))*100)
+
+
+disturbance_reporting_plot<-ggplot(dist_intensity_presence,aes(x=disturbance_label,y=perc_present,fill=disturbance_label,colour=disturbance_label))+
+  geom_bar(stat = "identity",alpha=0.7,colour="black")+
+  theme_cowplot()+
+  scale_y_continuous(expand = expansion(0,0))+
+  scale_x_discrete(expand = expansion(0,0.5))+
+  labs(x="Disturbance type",y="Percentage of sites for which\ndisturbance intensity is reported")+
+  theme(text=element_text(size=10),
+        axis.text = element_text(size=10))+
+  scale_fill_manual("Disturbance\ntype",values = c("#ff615d","#f1e137","#3f76f2","#9a6cff"))+
+  #scale_colour_manual("Disturbance\ntype",values = c("#c62b33","#bbaf00","#004bbe","#653fcb"))+
+  theme(legend.position = "none")
+disturbance_reporting_plot
+ggsave("figures/for_paper/disturbance_intensity.png",width = 14,height = 10,dpi = 300,units = "cm")
+
+###########################################################################
+#5 - combine study length and disturbance figures##########################
+###########################################################################
+
+plot_grid(study_length_plot,disturbance_reporting_plot,labels = c("(a)","(b)"))
+ggsave("figures/for_paper/combined_length_disturbance.png",width = 20,height = 10,units = "cm",dpi = 300)
+ggsave("figures/for_paper/combined_length_disturbance.pdf",width = 20,height = 10,units = "cm",dpi = 300)

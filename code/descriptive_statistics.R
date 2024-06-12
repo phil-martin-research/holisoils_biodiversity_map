@@ -134,11 +134,43 @@ biome_point_intersect<-st_intersection(Whittaker_biomes_sf,sites_sf)
 
 n_sites<-length(biome_point_intersect$biome_id)
 
-biome_point_intersect%>%
+biome_count<-biome_point_intersect%>%
   group_by(biome)%>%
   summarise(no_sites=length(ID))%>%
   arrange(desc(no_sites))%>%
-  mutate(perc_sites=(no_sites/n_sites)*100)
+  mutate(perc_sites=(no_sites/n_sites)*100)%>%
+  st_drop_geometry()
+
+
+#calculate the number of studies per area of biome
+
+biomes<-stack("data/spatial_data/Biome_Inventory_RasterStack.tif")
+
+whittaker_biomes<-biomes@layers[[30]]
+
+area(whittaker_biomes)
+
+#turn this into a dataframe
+whittaker_df<-data.frame(rasterToPoints(whittaker_biomes))
+
+#count number of cells for each biome
+Whittaker_count<-whittaker_df%>%
+  filter(Biome_Inventory_layer_30=="1"|Biome_Inventory_layer_30=="2"|Biome_Inventory_layer_30=="4"|
+           Biome_Inventory_layer_30=="5"|Biome_Inventory_layer_30=="7"|Biome_Inventory_layer_30=="8"|
+           Biome_Inventory_layer_30=="10")%>%
+  mutate(biome=if_else(Biome_Inventory_layer_30=="1","Tropical rain forest",
+                            if_else(Biome_Inventory_layer_30=="2"|Biome_Inventory_layer_30=="4","Tropical seasonal forest/savanna",
+                                    if_else(Biome_Inventory_layer_30=="5"|Biome_Inventory_layer_30=="7","Woodland/shrubland",
+                                            if_else(Biome_Inventory_layer_30=="8","Temperate seasonal forest",
+                                                    if_else(Biome_Inventory_layer_30=="10","Boreal forest",NA))))))%>%
+  group_by(biome)%>%
+  summarise(cell_count=length(x),
+            area=cell_count*100)
+
+#join study data to biome data
+biome_count%>%left_join(Whittaker_count,by = "biome")%>%
+  mutate(studies_per_area=(no_sites/area)*1000000)
+
 
 ######################################################
 #3 - disturbance types################################

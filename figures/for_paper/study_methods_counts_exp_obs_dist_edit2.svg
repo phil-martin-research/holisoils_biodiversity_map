@@ -9,6 +9,9 @@
    viewBox="0 0 755.84003 755.84003"
    sodipodi:docname="study_methods_counts_exp_obs_dist_edit2.svg"
    inkscape:version="1.1.1 (3bf5ae0d25, 2021-09-20)"
+   inkscape:export-filename="H:\My Drive\work\Projects\In_progress\holisoils_biodiversity_map\figures\for_paper\study_methods_counts_exp_obs_dist_edit_version_3.png"
+   inkscape:export-xdpi="600.008"
+   inkscape:export-ydpi="600.008"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -85,11 +88,11 @@
      showguides="true"
      inkscape:guide-bbox="true"
      inkscape:zoom="0.98565831"
-     inkscape:cx="377.92001"
-     inkscape:cy="377.92001"
+     inkscape:cx="322.11974"
+     inkscape:cy="397.19647"
      inkscape:window-width="1920"
      inkscape:window-height="1017"
-     inkscape:window-x="1912"
+     inkscape:window-x="-8"
      inkscape:window-y="-8"
      inkscape:window-maximized="1"
      inkscape:current-layer="g8">
@@ -2762,37 +2765,5 @@ AAAAAElFTkSuQmCC
          id="tspan3998-3"
          x="-607.04944"
          y="42.75898">Increasing robustness</tspan></text>
-    <path
-       style="fill:none;stroke:#000000;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#TriangleOutL-4)"
-       d="M 412.47732,327.69977 V 60.873019"
-       id="path860-3"
-       sodipodi:nodetypes="cc" />
-    <text
-       xml:space="preserve"
-       style="font-size:10.6667px;line-height:1.25;font-family:sans-serif"
-       x="-248.71005"
-       y="405.96802"
-       id="text4000-7"
-       transform="rotate(-90)"><tspan
-         sodipodi:role="line"
-         id="tspan3998-6"
-         x="-248.71005"
-         y="405.96802">Increasing robustness</tspan></text>
-    <path
-       style="fill:none;stroke:#000000;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#TriangleOutL-5-9)"
-       d="M 412.47732,672.6469 V 407.84925"
-       id="path860-9-3"
-       sodipodi:nodetypes="cc" />
-    <text
-       xml:space="preserve"
-       style="font-size:10.6667px;line-height:1.25;font-family:sans-serif"
-       x="-607.04944"
-       y="405.96802"
-       id="text4000-3-1"
-       transform="rotate(-90)"><tspan
-         sodipodi:role="line"
-         id="tspan3998-3-5"
-         x="-607.04944"
-         y="405.96802">Increasing robustness</tspan></text>
   </g>
 </svg>

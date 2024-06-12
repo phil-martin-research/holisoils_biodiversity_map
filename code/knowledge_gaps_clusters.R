@@ -2,7 +2,8 @@
 
 rm(list = ls())
 
-pacman::p_load(cowplot,tidyverse,treemap,ggdendro,taxize,ggtree,grid)
+pacman::p_load(cowplot,tidyverse,treemap,ggdendro,taxize,ggtree,grid,lemon)
+
 
 #load in data
 fact_table<-read.csv("data/extracted/fact_table_2024_01_16.csv")  
@@ -145,25 +146,27 @@ fact_expand_join2<-fact_expand_join%>%mutate(site_count=if_else(is.na(site_count
 
 
 taxon_plot<-ggplot(fact_expand_join2,aes(y=disturbance_type,x=order,fill=site_count))+
-  geom_tile(colour = "black",linewidth=0.5)+
+  geom_tile(colour = "black",linewidth=0.25)+
   geom_text(aes(label=site_count),colour="black",size=2)+
   scale_fill_gradient("No. of\nsites",low = "white",high = "#984AB5",na.value ="white",trans = "sqrt")+
   theme_cowplot()+
-  theme(axis.text.x = element_text(angle = 45,vjust = -0.1, hjust=-0.1,size=9),
-        axis.text.y = element_text(size=9))+
+  theme(axis.text.x = element_text(angle = 45,vjust = -0.1, hjust=-0.1,size=6),
+        axis.text.y = element_text(size=8))+
   scale_x_discrete(position = "top",expand = c(0,0))+
   scale_y_discrete(limits=rev,expand = c(0,0))+
   xlab("Taxonomic group")+
   ylab("Disturbance")+
-  facet_grid(~Functional_group_size,scales = "free_x",space='free')+
-  theme(strip.background = element_blank(),
-        strip.text.x = element_blank(),
-        legend.text=element_text(size=8),
-        legend.title=element_text(size=9))
+  facet_grid(~Functional_group_size,scales = "free_x",space='free',switch="both")+
+  theme(legend.text=element_text(size=8),
+        legend.title=element_text(size=9),
+        strip.background = element_rect(linewidth = 0.25,fill="white",colour="black"),
+        panel.border = element_rect(color = "black", fill = NA, linewidth = 0.5),
+        axis.line = element_line(colour = 'black', linewidth = 0.25))
 
 taxon_plot
 
 ggsave(filename = "figures/for_paper/taxa_disturbance_heatmap.png",height=8,width=20,dpi = 600,units = "cm")
+ggsave(filename = "figures/for_paper/taxa_disturbance_heatmap.pdf",height=8,width=20,dpi = 600,units = "cm")
 
 ################################################
 #3 - outcomes###################################
