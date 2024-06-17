@@ -182,7 +182,7 @@ Battigelli_1994a_1,Nematoda,abundance,baerman funnel,TRUE,TRUE,FALSE,20.428,100,
 Battigelli_1994a_1,Rotifera,abundance,high-gradient canister,TRUE,TRUE,FALSE,20.428,100,windthrow,NA,NA,NA
 Battigelli_1994a_1,Mollusca,abundance,hand sorting,TRUE,TRUE,FALSE,900,7.5,windthrow,NA,NA,NA
 Battigelli_1994a_1,Enchytraeidae,abundance,baerman funnel,TRUE,TRUE,FALSE,20.428,100,windthrow,NA,NA,NA
-Battigelli_1994a_1,Tardigrada ,abundance,high-gradient canister,TRUE,TRUE,FALSE,20.428,100,windthrow,NA,NA,NA
+Battigelli_1994a_1,Tardigrada,abundance,high-gradient canister,TRUE,TRUE,FALSE,20.428,100,windthrow,NA,NA,NA
 Battigelli_1994a_1,Acari,abundance,high-gradient canister,TRUE,TRUE,FALSE,20.428,100,windthrow,NA,NA,NA
 Battigelli_1994a_1,Araneida,abundance,hand sorting,TRUE,TRUE,FALSE,900,7.5,windthrow,NA,NA,NA
 Battigelli_1994a_1,Isopoda,abundance,hand sorting,TRUE,TRUE,FALSE,900,7.5,windthrow,NA,NA,NA
@@ -563,7 +563,7 @@ Hán?l_2004a_1,Nematoda,abundance,baerman funnel,TRUE,TRUE,TRUE,10,10,insect pest
 Hán?l_2004a_1,Nematoda,alpha diversity,baerman funnel,TRUE,TRUE,FALSE,10,10,insect pests,NA,NA,NA
 Hán?l_2004a_1,Enchytraeidae,abundance,baerman funnel,TRUE,TRUE,FALSE,10,10,insect pests,NA,NA,NA
 Hán?l_2004a_1,Rotifera,abundance,baerman funnel,TRUE,TRUE,FALSE,10,10,insect pests,NA,NA,NA
-Hán?l_2004a_1,Tardigrada ,abundance,baerman funnel,TRUE,TRUE,FALSE,10,10,insect pests,NA,NA,NA
+Hán?l_2004a_1,Tardigrada,abundance,baerman funnel,TRUE,TRUE,FALSE,10,10,insect pests,NA,NA,NA
 Hanula_2002a_1,Coleoptera,abundance,pitfall traps,TRUE,TRUE,TRUE,NA,NA,fire,NA,27.167,percentage crown scorch
 Henig-Sever_2001a_1,Arthropods,abundance,berlese funnel,TRUE,TRUE,FALSE,19.6,15,fire,NA,NA,NA
 Henig-Sever_2001a_1,Collembola,abundance,berlese funnel,TRUE,TRUE,FALSE,19.6,15,fire,NA,NA,NA
@@ -1421,8 +1421,8 @@ Greenberg_2010a_1,Chilopoda,abundance,pitfall traps,TRUE,TRUE,TRUE,615.7521601,N
 Greenberg_2010a_1,Arthropods,abundance,pitfall traps,TRUE,TRUE,TRUE,615.7521601,NA,fire,NA,NA,NA
 Gaines_2011a_1,Gastropoda,abundance,NA ,TRUE,TRUE,TRUE,NA,NA,fire,NA,NA,NA
 Jonsson_2014a_1,Nematoda,abundance,baerman funnel,TRUE,TRUE,TRUE,NA,NA,fire,NA,NA,NA
-Jonsson_2014a_1,Tardigrada ,abundance,baerman funnel,FALSE,TRUE,FALSE,NA,NA,fire,NA,NA,NA
-Blanche_2001a_1,Carabidae,abundance,pitfall traps,TRUE,TRUE,TRUE,NA,NA,fire,NA,8.50,MW/m
+Jonsson_2014a_1,Tardigrada,abundance,baerman funnel,FALSE,TRUE,FALSE,NA,NA,fire,NA,NA,NA
+Blanche_2001a_1,Carabidae,abundance,pitfall traps,TRUE,TRUE,TRUE,NA,NA,fire,NA,8.5,MW/m
 Blanche_2001a_1,Carabidae,alpha diversity,pitfall traps,TRUE,TRUE,TRUE,NA,NA,fire,NA,8.5,MW/m
 Whitford_2014a_1,Nematoda,abundance,baerman funnel,TRUE,TRUE,TRUE,NA,10,fire,NA,"very intense (mature junipers killed, entire litter layer consumed, and 'A' horizon of soil scorched)",categorical
 Whitford_2014a_1,Nematoda,abundance,baerman funnel,TRUE,TRUE,TRUE,NA,10,fire,NA,lower intensity (all shrubs killed and litter layer removed),categorical
