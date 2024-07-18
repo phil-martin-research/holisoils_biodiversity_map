@@ -4,7 +4,7 @@
 # 3 - Calculated the proportion of each forest biome affected by different disturbances
 
 #load packages
-pacman::p_load(sf,ncdf4,raster,rgdal,tidyverse)
+pacman::p_load(sf,ncdf4,raster,rgdal,tidyverse,terra)
 
 
 ####################################
@@ -182,8 +182,12 @@ total_forest_wind_damage <- sum(num_cells_wind_damage[], na.rm = TRUE)
 (total_forest_wind_damage/total_forest)*100
 
 ###################################
-#precipitation change analyses#####
+#2 - Precipitation changes#########
 ###################################
+
+##################################
+#2.1 - Data processing############
+##################################
 
 #load SPEI data
 spei_6_data<-nc_open("data/spatial_data/spei/spei06.nc")
@@ -202,54 +206,201 @@ lat_spei<-ncvar_get(spei_6_data,"lat")
 #extract time
 t_spei<-ncvar_get(spei_6_data,"time")
 
-#extract one month of the spei data
-spei_slice<-spei_6[, , 1189]
-
-# Convert the extracted slice into a raster
-r_spei<-raster(t(spei_slice),xmn=min(lon_spei), xmx=max(lon_spei), ymn=min(lat_spei), ymx=max(lat_spei))
-
-# Flip the raster in the y direction
-r_spei_2<-terra::flip(r_spei,direction="y")
-plot(r_spei_2)
-
-# Reclassify SPEI values: set to 1 if they are < -1 or > 1, set to 0 otherwise, keeping NAs as NAs
+# Reclassify SPEI values: set to 1 if they are < -1.5 or > 1.5, set to 0 otherwise, keeping NAs as NAs
 spei_6_reclass <- ifelse(is.na(spei_6), NA, ifelse(spei_6 < (-1.5) | spei_6 > 1.5, 1, 0))
 
-#get one month of the spei data and plot it
+# Create a slice of the SPEI data for January 2000
 spei_slice_reclass<-spei_6_reclass[, , 1189]
 
 #turn this into a raster
 r_spei_reclass<-raster(t(spei_slice_reclass),xmn=min(lon_spei), xmx=max(lon_spei), ymn=min(lat_spei), ymx=max(lat_spei))
 
-r_spei_reclass_2<-terra::flip(r_spei_reclass,direction="y")
-
-plot(r_spei_reclass_2)
-
-#create a loop to identify areas that have had a SPEI value of <-1 or >1 in the last 20 years
+#create a loop to identify areas that have had a SPEI value of <-1.5 or >1.5 in the period 2000 - 2020
 
 for (i in 1190:length(t_spei)){
+  #create slide for corresponding month
   spei_slice_temp_<-spei_6_reclass[, , i]
+  #create a raster for this
   r_spei_temp<-raster(t(spei_slice_temp_),xmn=min(lon_spei), xmx=max(lon_spei), ymn=min(lat_spei), ymx=max(lat_spei))
+  #calculate maximum value for a given cell
   r_spei_reclass<-overlay(r_spei_reclass,r_spei_temp,fun="max")
-  iter<-i-1189
+  iter<-i
   total_iter<-length(t_spei)
   print(paste("Percent done = ",round((iter/total_iter)*100,2),"%",sep=""))
 }
 
-
+#flip coordinates
 r_spei_reclass_2<-terra::flip(r_spei_reclass,direction="y")
 
+#plot to check that it makes sense
 plot(r_spei_reclass_2)
 
-# Mask spei raster
+################################
+#2.2 - Analysis#################
+################################
+
+# Mask spei raster with forest biome data
 masked_spei_reclass <- mask(r_spei_reclass_2, forest_biome_mask)
+#plot to check that resulting raster makes sense
 plot(masked_spei_reclass)
 
+# Use calc to apply the function to each cell of the forest biome mask
+num_cells_equal_to_1 <- calc(forest_biome_mask, fun = count_ones)
 
-freq(forest_biome_mask==1)
-freq(masked_spei_reclass)
+# Sum the result to get the total number of cells that are found in a forest biome
+total_forest <- sum(num_cells_equal_to_1[], na.rm = TRUE)
 
-(34198/35540)*100
+# Use calc to apply the function to each cell of the masked wind damage data
+num_cells_precip_change <- calc(masked_spei_reclass, fun = count_ones)
+
+# Sum the result to get the total number of cells that are found in a forest biome
+total_forest_precip_change <- sum(num_cells_precip_change[], na.rm = TRUE)
+
+# Work out the percentage of area of forest biomes affected by moderate precipitation change
+(total_forest_precip_change/total_forest)*100
+
+############################################
+#3 - Fire#################################
+############################################
+
+############################################
+#3.1 - Data processing######################
+############################################
+
+
+#import fire data for 2002
+#load SPEI data
+fire_data_2002<-nc_open("data/spatial_data/fires/monthly_fires/monthly/GFED5_Beta_monthly_2002.nc")
+
+summary(fire_data_2002$var)
+
+#extract data on fire
+fire_data_2002_area<-ncvar_get(fire_data_2002,"burned_area")
+
+#extract longitude
+lon_fire<-ncvar_get(fire_data_2002,"lon")
+#extract latitude
+lat_fire<-ncvar_get(fire_data_2002,"lat")
+#extract time
+t_fire<-ncvar_get(fire_data_2002,"time")
+
+
+# Create a slice of the fire data for January 2002
+fire_slice_1<-fire_data_2002_area[, , 1]
+
+#turn this into a raster
+r_fire<-raster(t(fire_slice_1),xmn=min(lon_fire), xmx=max(lon_fire), ymn=min(lat_fire), ymx=max(lat_fire))
+
+#plot this
+plot(r_fire)
+
+crs(r_fire)<-"+proj=longlat +datum=WGS84"
+
+
+
+# Create a list of ncdf files for wind speed taken from Climate Research Unit
+fire_list<-grep(list.files("data/spatial_data/fires/monthly_fires/monthly/"),pattern = ".nc",value=TRUE)
+
+# Create a raster using the values from the first year's data
+r_fire_new<-r_fire
+iter<-0
+values(r_fire_new)<-0
+for (i in 2002:2020){
+  # Filter the list of fire files for the current year
+  fire_files_temp<-grep(fire_list,pattern=i,value=TRUE)
+  # Import fire data from the NetCDF file
+  fire_data_temp<-nc_open(paste("data/spatial_data/fires/monthly_fires/monthly/",fire_files_temp,sep=""))
+  #extract longitude
+  lon<-ncvar_get(fire_data_temp,"lon")
+  #extract latitude
+  lat<-ncvar_get(fire_data_temp,"lat")
+  #extract time
+  t<-ncvar_get(fire_data_temp,"time")
+  #extract fire area data
+  fire_data_area_temp<-ncvar_get(fire_data_temp,"burned_area")
+  
+  # Determine the number of time steps in the data
+  n_time<-length(unique(t))
+  
+  # Loop through each time step, starting from the first one
+  for (k in 1:n_time){
+    # Extract a slice of wind speed data for the current time step
+    fire_slice_temp<-fire_data_area_temp[, , k]
+    # Create a raster for the current time step
+    r_temp<-raster(t(fire_slice_temp),xmn=min(lon), xmx=max(lon), ymn=min(lat), ymx=max(lat))
+    # Update the main raster by keeping the maximum value at each cell
+    r_fire_new<-overlay(r_fire_new,r_temp,fun="max")
+    # Calculate and print the percentage of completion
+    iter<-iter+1
+    total_iter<-(n_time)*18
+    
+    print(paste("Percent complete = ",round(((iter/total_iter)*100),2)))
+  }
+}
+
+plot(r_fire_new)
+
+
+#reproject so that the raster has the same projection as other disturbances
+r_fire_new_WGS84 <- projectRaster(r_fire_new, crs = crs(wind_speed_max_damage), method = "ngb")
+
+crs(r_fire_new)<-"+proj=longlat +datum=WGS84"
+
+# Import biome data
+biomes <- stack("data/spatial_data/Biome_Inventory_RasterStack.tif")
+whittaker_biomes <- biomes@layers[[30]]
+plot(whittaker_biomes, main="Whittaker Biomes")
+
+
+# Reproject biome data
+whittaker_biomes_WGS84 <- projectRaster(whittaker_biomes, crs = crs(r_fire_new), method = "ngb")
+
+# Resample biome raster to match wind speed raster
+whittaker_biomes_resampled <- resample(whittaker_biomes_WGS84, r_fire_new, method = "ngb")
+
+# Reclassify biome raster
+rclmatrix_biomes <- matrix(c(
+  1, 2, 1,
+  2, 3, NA,
+  3, 5, 1,
+  5, 6, NA,
+  6, 8, 1,
+  8, 9, NA,
+  9, 10, 1,
+  10, 96, NA
+), ncol = 3, byrow = TRUE)
+
+forest_biome_mask <- reclassify(whittaker_biomes_resampled, rclmatrix_biomes)
+
+#plot raster to check that it makes sense
+plot(forest_biome_mask, main="Forest Biome Mask")
+
+# Ensure the extents are exactly the same
+extent(forest_biome_mask) <- extent(r_fire_new)
+
+# Mask fire raster
+masked_fire <- mask(r_fire_new, forest_biome_mask)
+#plot to check that it makes sense
+plot(masked_fire, main="Masked Fire")
+
+# Create a function to check if the cell value is 1
+count_ones <- function(x) {
+  return(sum(x == 1, na.rm = TRUE))
+}
+
+# Use calc to apply the function to each cell of the forest biome mask
+num_cells_equal_to_1 <- calc(forest_biome_mask, fun = count_ones)
+
+# Sum the result to get the total number of cells that are found in a forest biome
+total_forest <- sum(num_cells_equal_to_1[], na.rm = TRUE)
+
+# Use calc to apply the function to each cell of the masked wind damage data
+total_area_burnt<-cellStats(as(masked_fire, "Raster"), "sum", na.rm = TRUE)
+
+
+# Work out the percentage of area of forest biomes affected by wind damage
+(total_area_burnt/total_forest)*100
+
 
 ##################################
 #insect pests and pathogens#######
