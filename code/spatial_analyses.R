@@ -4,7 +4,7 @@
 # 3 - Calculated the proportion of each forest biome affected by different disturbances
 
 #load packages
-pacman::p_load(sf,ncdf4,raster,rgdal,tidyverse,terra,stars)
+pacman::p_load(sf,ncdf4,raster,rgdal,tidyverse,terra,stars,tools)
 
 
 ####################################
@@ -490,15 +490,6 @@ res(tree_cover_resample_reclass)
 #resample insect data so the resolution is the same as other datasets
 insect_damage_resample<-resample(insect_damage_reproject_reclass, tree_cover_resample_reclass, method = "bilinear")
 
-raster::plot(insect_damage_resample,xlab="x",ylab="y")
-
-??raster::plot
-
-extent(insect_damage_resample)<-extent(insect_damage_reproject)
-
-summary(insect_damage_resample)
-
-
 #set values below or equal to 0 to zero
 #reclassify data so that areas with any fire are classed as 1 and areas without are classed as 0
 # Get raster values
@@ -507,9 +498,75 @@ insect_values <- getValues(insect_damage_resample)
 # Set values of NA to 0
 insect_values[is.na(insect_values)] <-0
 insect_values[insect_values<=0] <-0
-insect_values[!is.na(insect_values>0)] <-1
+insect_values[insect_values>0] <-1
 
 # Create a new raster with the modified values
 insect_damage_resample_reclass <- setValues(insect_damage_resample, insect_values)
 
+summary(insect_damage_resample_reclass)
+
 plot(insect_damage_resample_reclass)
+
+#save European insect damage raster
+writeRaster(insect_damage_resample_reclass,filename = "data/spatial_data/insect_damage/insect_damage_europe.tif",format="GTiff",overwrite=TRUE)
+
+#do the same with data from the western USA
+# Create a list of raster files for bark beetle damage
+beetle_list<-grep("^(?!.*_sd).*beetle.*$", 
+                  list.files("data/spatial_data/insect_damage/Tree_Mortality_Western_US_1512/data/",full.names = TRUE),
+                  perl=TRUE, value=TRUE)
+
+#turn these files into a brick
+beetle_brick <- stack(beetle_list)
+
+#sum values of all the rasters
+beetle_sum <- calc(beetle_brick, sum)
+
+#plot this for verification
+plot(beetle_sum)
+
+#reclassify data so that areas with any beetle damage are classed as 1 and areas without are classed as 0
+# Get raster values
+beetle_values <- getValues(beetle_sum)
+
+# Set values of NA to 0
+beetle_values[is.na(beetle_values)] <-0
+beetle_values[beetle_values<=0] <-0
+beetle_values[beetle_values>0] <-1
+
+# Create a new raster with the modified values
+beetle_sum_reclass <- setValues(beetle_sum, beetle_values)
+
+
+plot(beetle_sum_reclass)
+
+#reproject this data so it is the same as all other data
+
+beetles_reproject <- projectRaster(beetle_sum_reclass, crs = crs(tree_cover_resample_reclass), method = "ngb",extent=extent(beetle_sum_reclass))
+
+
+#resample beetle data so the resolution is the same as other datasets
+beetles_resample<-resample(beetles_reproject, tree_cover_resample_reclass, method = "bilinear")
+
+#reclassify data so that areas with any beetle damage are classed as 1 and areas without are classed as 0
+# Get raster values
+beetle_values <- getValues(beetles_resample)
+
+# Set values of NA to 0
+beetle_values[is.na(beetle_values)] <-0
+beetle_values[beetle_values<=0] <-0
+beetle_values[beetle_values>0] <-1
+
+# Create a new raster with the modified values
+beetle_sum_reclass <- setValues(beetles_resample, beetle_values)
+
+combined_insects<-beetle_sum_reclass+insect_damage_resample_reclass
+
+plot(combined_insects)
+
+#mask with forest cover data
+masked_insects <- mask(combined_insects, tree_cover_resample_reclass)
+#plot to check that it makes sense
+plot(masked_insects, main="Masked Insects")
+
+writeRaster(masked_insects,filename = "data/spatial_data/insect_damage/insect_damage_forests.tif",format="GTiff",overwrite=TRUE)
