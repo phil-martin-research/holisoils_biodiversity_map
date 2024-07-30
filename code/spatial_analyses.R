@@ -4,7 +4,7 @@
 # 3 - Calculated the proportion of each forest biome affected by different disturbances
 
 #load packages
-pacman::p_load(sf,ncdf4,raster,rgdal,tidyverse,terra)
+pacman::p_load(sf,ncdf4,raster,rgdal,tidyverse,terra,stars)
 
 
 ####################################
@@ -271,6 +271,9 @@ r_spei_reclass_2<-terra::flip(r_spei_reclass,direction="y")
 #plot to check that it makes sense
 plot(r_spei_reclass_2)
 
+#save the raster output
+writeRaster(r_spei_reclass_2,"data/spatial_data/spei/precipitation_extremes_2000_2020.tif",format="GTiff")
+
 ################################
 #2.2 - Analysis#################
 ################################
@@ -281,10 +284,10 @@ masked_spei_reclass <- mask(r_spei_reclass_2, tree_cover_resample_reclass)
 plot(masked_spei_reclass)
 
 #save masked wind damage raster
-writeRaster(masked_spei_reclass,filename = "data/spatial_data/spei/precipitation_change_forest_biomes.tif",format="GTiff")
+writeRaster(masked_spei_reclass,filename = "data/spatial_data/spei/precipitation_change_forest.tif",format="GTiff")
 
 # Use calc to apply the function to each cell of the forest biome mask
-num_cells_equal_to_1 <- calc(forest_biome_mask, fun = count_ones)
+num_cells_equal_to_1 <- calc(tree_cover_resample_reclass, fun = count_ones)
 
 # Sum the result to get the total number of cells that are found in a forest biome
 total_forest <- sum(num_cells_equal_to_1[], na.rm = TRUE)
@@ -377,49 +380,39 @@ plot(r_fire_new)
 
 
 #reproject so that the raster has the same projection as other disturbances
-r_fire_new_WGS84 <- projectRaster(r_fire_new, crs = crs(wind_speed_max_damage), method = "ngb")
+r_fire_new_WGS84 <- projectRaster(r_fire_new, crs = crs(tree_cover_resample_reclass), method = "bilinear")
 
-crs(r_fire_new)<-"+proj=longlat +datum=WGS84"
-
-# Import biome data
-biomes <- stack("data/spatial_data/Biome_Inventory_RasterStack.tif")
-whittaker_biomes <- biomes@layers[[30]]
-plot(whittaker_biomes, main="Whittaker Biomes")
-
-
-# Reproject biome data
-whittaker_biomes_WGS84 <- projectRaster(whittaker_biomes, crs = crs(r_fire_new), method = "ngb")
-
-# Resample biome raster to match fire raster
-whittaker_biomes_resampled <- resample(whittaker_biomes_WGS84, r_fire_new, method = "ngb")
-
-# Reclassify biome raster
-rclmatrix_biomes <- matrix(c(
-  1, 2, 1,
-  2, 3, NA,
-  3, 5, 1,
-  5, 6, NA,
-  6, 8, 1,
-  8, 9, NA,
-  9, 10, 1,
-  10, 96, NA
-), ncol = 3, byrow = TRUE)
-
-forest_biome_mask <- reclassify(whittaker_biomes_resampled, rclmatrix_biomes)
-
-#plot raster to check that it makes sense
-plot(forest_biome_mask, main="Forest Biome Mask")
+#resample fire data so the resolution is the same as other datasets
+r_fire_new_WGS84<-terra::resample(r_fire_new_WGS84, tree_cover_resample_reclass, method = "bilinear",threads=TRUE)
 
 # Ensure the extents are exactly the same
-extent(forest_biome_mask) <- extent(r_fire_new)
+compareCRS(tree_cover_resample_reclass,r_fire_new_WGS84)
+extent(tree_cover_resample_reclass)==extent(r_fire_new_WGS84)
+
+#set the extent for fire raster as the same as forest raster
+extent(r_fire_new)<-extent(tree_cover_resample_reclass)
 
 # Mask fire raster
-masked_fire <- mask(r_fire_new, forest_biome_mask)
+masked_fire <- mask(r_fire_new_WGS84, tree_cover_resample_reclass)
 #plot to check that it makes sense
 plot(masked_fire, main="Masked Fire")
 
+#reclassify data so that areas with any fire are classed as 1 and areas without are classed as 0
+# Get raster values
+fire_values <- getValues(masked_fire)
+
+# Set values of 0.2 to NA
+fire_values[fire_values<=0.2] <- NA
+# Set values of >20 to 1
+fire_values[fire_values>0.2] <- 1
+
+# Create a new raster with the modified values
+fire_reclass <- setValues(masked_fire, fire_values)
+
+plot(fire_reclass)
+
 #save masked fire raster
-writeRaster(masked_fire,filename = "data/spatial_data/fires/fires_forest_biomes.tif",format="GTiff")
+writeRaster(fire_reclass,filename = "data/spatial_data/fires/fires_forests.tif",format="GTiff",overwrite=TRUE)
 
 # Create a function to check if the cell value is 1
 count_ones <- function(x) {
@@ -427,26 +420,96 @@ count_ones <- function(x) {
 }
 
 # Use calc to apply the function to each cell of the forest biome mask
-num_cells_equal_to_1 <- calc(forest_biome_mask, fun = count_ones)
+num_cells_equal_to_1 <- calc(tree_cover_resample_reclass, fun = count_ones)
 
 # Sum the result to get the total number of cells that are found in a forest biome
 total_forest <- sum(num_cells_equal_to_1[], na.rm = TRUE)
 
 # Use calc to apply the function to each cell of the masked wind damage data
-total_area_burnt<-cellStats(as(masked_fire, "Raster"), "sum", na.rm = TRUE)
+total_area_burnt<-cellStats(as(fire_reclass, "Raster"), "sum", na.rm = TRUE)
 
 
 # Work out the percentage of area of forest biomes affected by wind damage
 (total_area_burnt/total_forest)*100
 
 
-##################################
-#insect pests and pathogens#######
-##################################
+######################################
+#4. Insect pests and pathogens########
+######################################
 
 #import data
-insect_damage_europe<-st_read("data/spatial_data/Lecina-Diaz_et_al_2024_GCB.gpkg")
+insect_damage_europe_layers<-st_layers("data/spatial_data/insect_damage/defid2.gpkg")
 
-plot(insect_damage_europe["hazard_magnitude_bb"])
+#import point data
+insect_damage_points<-st_read("data/spatial_data/insect_damage/defid2.gpkg",layer = "substitute_point")
 
-plot(insect_damage_europe$hazard_magnitude_bb)
+#insect extra column for impact
+insect_damage_points$impact<-1
+
+# Rasterise this data
+insect_damage_raster<-st_rasterize(insect_damage_points %>% dplyr::select(impact, geometry))
+
+st_as_raster <- function(rstars){
+  rext <- st_bbox(rstars)
+  raster(t(rstars[[1]]), xmn = rext[1], xmx = rext[3],
+         ymn = rext[2], ymx=rext[4],
+         crs = st_crs(rstars)$proj4string)
+}
+
+insect_damage_raster2<-st_as_raster(insect_damage_raster)
+
+#set values equal to NA to zero
+#reclassify data so that areas with any fire are classed as 1 and areas without are classed as 0
+# Get raster values
+insect_values <- getValues(insect_damage_raster2)
+
+# Set values of NA to 0
+insect_values[is.na(insect_values)] <- 0
+
+# Create a new raster with the modified values
+insect_damage_raster_reclass <- setValues(insect_damage_raster2, insect_values)
+
+#reproject so that the raster has the same projection as other disturbances
+insect_damage_reproject <- projectRaster(insect_damage_raster_reclass, crs = crs(tree_cover_resample_reclass), method = "ngb",extent=extent(insect_damage_raster_reclass))
+
+#set values equal to NA to zero
+#reclassify data so that areas with any fire are classed as 1 and areas without are classed as 0
+# Get raster values
+insect_values <- getValues(insect_damage_reproject)
+
+# Set values of NA to 0
+insect_values[is.na(insect_values)] <- 0
+
+# Create a new raster with the modified values
+insect_damage_reproject_reclass <- setValues(insect_damage_reproject, insect_values)
+
+summary(insect_damage_reproject_reclass)
+
+res(tree_cover_resample_reclass)
+
+#resample insect data so the resolution is the same as other datasets
+insect_damage_resample<-resample(insect_damage_reproject_reclass, tree_cover_resample_reclass, method = "bilinear")
+
+raster::plot(insect_damage_resample,xlab="x",ylab="y")
+
+??raster::plot
+
+extent(insect_damage_resample)<-extent(insect_damage_reproject)
+
+summary(insect_damage_resample)
+
+
+#set values below or equal to 0 to zero
+#reclassify data so that areas with any fire are classed as 1 and areas without are classed as 0
+# Get raster values
+insect_values <- getValues(insect_damage_resample)
+
+# Set values of NA to 0
+insect_values[is.na(insect_values)] <-0
+insect_values[insect_values<=0] <-0
+insect_values[!is.na(insect_values>0)] <-1
+
+# Create a new raster with the modified values
+insect_damage_resample_reclass <- setValues(insect_damage_resample, insect_values)
+
+plot(insect_damage_resample_reclass)
