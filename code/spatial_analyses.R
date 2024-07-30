@@ -8,6 +8,61 @@ pacman::p_load(sf,ncdf4,raster,rgdal,tidyverse,terra)
 
 
 ####################################
+#1- create a mask of forest biomes##
+#where there is some tree cover#####
+####################################
+
+# Open raster on deciduous broadleaf
+decid_broadleaf <- raster("data/spatial_data/forest_cover/consensus_full_class_decid_broadleaf.tif")
+# Open raster on evergreen broadleaf
+evergreen_broadleaf <- raster("data/spatial_data/forest_cover/consensus_full_class_evergreen_broadleaf.tif")
+# Open raster on needleleaf
+needleleaf <- raster("data/spatial_data/forest_cover/consensus_full_class_needleleaf.tif")
+
+# Tree cover
+tree_cover<-decid_broadleaf+evergreen_broadleaf+needleleaf
+
+# Get raster values
+values <- getValues(tree_cover)
+
+# Set values of <20 to NA
+values[values< 30] <- 0
+# Set values of >20 to 1
+values[values>= 30] <- 1
+
+# Create a new raster with the modified values
+tree_cover_reclassified<- setValues(tree_cover, values)
+
+#plot this to verify raster
+plot(tree_cover_reclassified)
+
+# Open wind speed raster
+wind_speed_max <- raster("data/spatial_data/wind/max_wind_speed.tif")
+
+# Resample tree cover data so the resolution is 0.5 degrees, 
+# the same a other data to be used in analyses
+tree_cover_resampled<-terra::resample(tree_cover_reclassified, wind_speed_max, method = "bilinear",threads=TRUE)
+
+plot(tree_cover_resampled)
+
+# Get raster values
+values <- getValues(tree_cover_resampled)
+
+# Set values of <20 to NA
+values[values<=.1] <- NA
+# Set values of >20 to 1
+values[values>0.1] <- 1
+
+# Create a new raster with the modified values
+tree_cover_resample_reclass <- setValues(tree_cover_resampled, values)
+
+# Plot the result to verify
+plot(tree_cover_resample_reclass)
+
+#save this result
+writeRaster(tree_cover_resample_reclass,"data/spatial_data/forest_cover/forest_cover_half_deg.tif")
+
+####################################
 #1 - windthrow damage###############
 ####################################
 
@@ -116,50 +171,28 @@ writeRaster(r2,filename = "data/spatial_data/wind/max_wind_speed.tif",format="GT
 
 # Open wind speed raster
 wind_speed_max <- raster("data/spatial_data/wind/max_wind_speed.tif")
+# Open forest cover raster
+tree_cover_resample_reclass<-raster("data/spatial_data/forest_cover/forest_cover_half_deg.tif")
 
-# Reclassify the wind speed raster using 13 m/s as a threshold for when damage is caused to forests - (what is the ref for this?)
+# Reclassify the wind speed raster using 13 m/s 
+# as a threshold for when damage is caused to forests - (what is the ref for this?)
 rclmat <- matrix(c(0, 13, 0, 13, 50, 1), ncol = 3, byrow = TRUE)
 wind_speed_max_damage <- reclassify(wind_speed_max, rclmat)
 plot(wind_speed_max_damage, main="Wind Speed Max Damage")
+#resample raster to match that of tree cover
+wind_speed_resampled <- resample(wind_speed_max_damage, tree_cover_resample_reclass, method = "ngb")
 
-# Import biome data
-biomes <- stack("data/spatial_data/Biome_Inventory_RasterStack.tif")
-whittaker_biomes <- biomes@layers[[30]]
-plot(whittaker_biomes, main="Whittaker Biomes")
+crs(wind_speed_resampled)
+crs(tree_cover_resample_reclass)
 
-# Reproject biome data
-whittaker_biomes_WGS84 <- projectRaster(whittaker_biomes, crs = crs(wind_speed_max_damage), method = "ngb")
-
-# Resample biome raster to match wind speed raster
-whittaker_biomes_resampled <- resample(whittaker_biomes_WGS84, wind_speed_max_damage, method = "ngb")
-
-# Reclassify biome raster
-rclmatrix_biomes <- matrix(c(
-  1, 2, 1,
-  2, 3, NA,
-  3, 5, 1,
-  5, 6, NA,
-  6, 8, 1,
-  8, 9, NA,
-  9, 10, 1,
-  10, 96, NA
-), ncol = 3, byrow = TRUE)
-
-forest_biome_mask <- reclassify(whittaker_biomes_resampled, rclmatrix_biomes)
-
-#plot raster to check that it makes sense
-plot(forest_biome_mask, main="Forest Biome Mask")
-
-# Ensure the extents are exactly the same
-extent(forest_biome_mask) <- extent(wind_speed_max_damage)
+# Ensure the coordinates systems and extents are exactly the same
+compareCRS(wind_speed_resampled,tree_cover_resample_reclass)
+extent(wind_speed_resampled)==extent(tree_cover_resample_reclass)
 
 # Mask wind damage raster
-masked_wind_damage <- mask(wind_speed_max_damage, forest_biome_mask)
+masked_wind_damage <- mask(wind_speed_resampled, tree_cover_resample_reclass)
 #plot to check that it makes sense
 plot(masked_wind_damage, main="Masked Wind Damage")
-
-#check how many cells are part of a forest biome
-cellStats(forest_biome_mask,function(x) sum(x==1,na.rm=TRUE))
 
 # Create a function to check if the cell value is 1
 count_ones <- function(x) {
@@ -167,7 +200,7 @@ count_ones <- function(x) {
 }
 
 # Use calc to apply the function to each cell of the forest biome mask
-num_cells_equal_to_1 <- calc(forest_biome_mask, fun = count_ones)
+num_cells_equal_to_1 <- calc(tree_cover_resample_reclass, fun = count_ones)
 
 # Sum the result to get the total number of cells that are found in a forest biome
 total_forest <- sum(num_cells_equal_to_1[], na.rm = TRUE)
@@ -180,6 +213,9 @@ total_forest_wind_damage <- sum(num_cells_wind_damage[], na.rm = TRUE)
 
 # Work out the percentage of area of forest biomes affected by wind damage
 (total_forest_wind_damage/total_forest)*100
+
+#save masked wind damage raster
+writeRaster(masked_wind_damage,filename = "data/spatial_data/wind/wind_damage_forest_cover.tif",format="GTiff")
 
 ###################################
 #2 - Precipitation changes#########
@@ -206,8 +242,8 @@ lat_spei<-ncvar_get(spei_6_data,"lat")
 #extract time
 t_spei<-ncvar_get(spei_6_data,"time")
 
-# Reclassify SPEI values: set to 1 if they are < -1.5 or > 1.5, set to 0 otherwise, keeping NAs as NAs
-spei_6_reclass <- ifelse(is.na(spei_6), NA, ifelse(spei_6 < (-1.5) | spei_6 > 1.5, 1, 0))
+# Reclassify SPEI values: set to 1 if they are < -2 or > 2, set to 0 otherwise, keeping NAs as NAs
+spei_6_reclass <- ifelse(is.na(spei_6), NA, ifelse(spei_6 < (-2) | spei_6 > 2, 1, 0))
 
 # Create a slice of the SPEI data for January 2000
 spei_slice_reclass<-spei_6_reclass[, , 1189]
@@ -216,16 +252,16 @@ spei_slice_reclass<-spei_6_reclass[, , 1189]
 r_spei_reclass<-raster(t(spei_slice_reclass),xmn=min(lon_spei), xmx=max(lon_spei), ymn=min(lat_spei), ymx=max(lat_spei))
 
 #create a loop to identify areas that have had a SPEI value of <-1.5 or >1.5 in the period 2000 - 2020
-
 for (i in 1190:length(t_spei)){
   #create slide for corresponding month
   spei_slice_temp_<-spei_6_reclass[, , i]
   #create a raster for this
-  r_spei_temp<-raster(t(spei_slice_temp_),xmn=min(lon_spei), xmx=max(lon_spei), ymn=min(lat_spei), ymx=max(lat_spei))
+  r_spei_temp<-raster(t(spei_slice_temp_),xmn=min(lon_spei), 
+                      xmx=max(lon_spei), ymn=min(lat_spei), ymx=max(lat_spei))
   #calculate maximum value for a given cell
   r_spei_reclass<-overlay(r_spei_reclass,r_spei_temp,fun="max")
-  iter<-i
-  total_iter<-length(t_spei)
+  iter<-i-1189
+  total_iter<-length(t_spei)-1189
   print(paste("Percent done = ",round((iter/total_iter)*100,2),"%",sep=""))
 }
 
@@ -240,9 +276,12 @@ plot(r_spei_reclass_2)
 ################################
 
 # Mask spei raster with forest biome data
-masked_spei_reclass <- mask(r_spei_reclass_2, forest_biome_mask)
+masked_spei_reclass <- mask(r_spei_reclass_2, tree_cover_resample_reclass)
 #plot to check that resulting raster makes sense
 plot(masked_spei_reclass)
+
+#save masked wind damage raster
+writeRaster(masked_spei_reclass,filename = "data/spatial_data/spei/precipitation_change_forest_biomes.tif",format="GTiff")
 
 # Use calc to apply the function to each cell of the forest biome mask
 num_cells_equal_to_1 <- calc(forest_biome_mask, fun = count_ones)
@@ -272,8 +311,6 @@ total_forest_precip_change <- sum(num_cells_precip_change[], na.rm = TRUE)
 #load SPEI data
 fire_data_2002<-nc_open("data/spatial_data/fires/monthly_fires/monthly/GFED5_Beta_monthly_2002.nc")
 
-summary(fire_data_2002$var)
-
 #extract data on fire
 fire_data_2002_area<-ncvar_get(fire_data_2002,"burned_area")
 
@@ -295,8 +332,6 @@ r_fire<-raster(t(fire_slice_1),xmn=min(lon_fire), xmx=max(lon_fire), ymn=min(lat
 plot(r_fire)
 
 crs(r_fire)<-"+proj=longlat +datum=WGS84"
-
-
 
 # Create a list of ncdf files for wind speed taken from Climate Research Unit
 fire_list<-grep(list.files("data/spatial_data/fires/monthly_fires/monthly/"),pattern = ".nc",value=TRUE)
@@ -355,7 +390,7 @@ plot(whittaker_biomes, main="Whittaker Biomes")
 # Reproject biome data
 whittaker_biomes_WGS84 <- projectRaster(whittaker_biomes, crs = crs(r_fire_new), method = "ngb")
 
-# Resample biome raster to match wind speed raster
+# Resample biome raster to match fire raster
 whittaker_biomes_resampled <- resample(whittaker_biomes_WGS84, r_fire_new, method = "ngb")
 
 # Reclassify biome raster
@@ -383,6 +418,9 @@ masked_fire <- mask(r_fire_new, forest_biome_mask)
 #plot to check that it makes sense
 plot(masked_fire, main="Masked Fire")
 
+#save masked fire raster
+writeRaster(masked_fire,filename = "data/spatial_data/fires/fires_forest_biomes.tif",format="GTiff")
+
 # Create a function to check if the cell value is 1
 count_ones <- function(x) {
   return(sum(x == 1, na.rm = TRUE))
@@ -405,3 +443,10 @@ total_area_burnt<-cellStats(as(masked_fire, "Raster"), "sum", na.rm = TRUE)
 ##################################
 #insect pests and pathogens#######
 ##################################
+
+#import data
+insect_damage_europe<-st_read("data/spatial_data/Lecina-Diaz_et_al_2024_GCB.gpkg")
+
+plot(insect_damage_europe["hazard_magnitude_bb"])
+
+plot(insect_damage_europe$hazard_magnitude_bb)
