@@ -1,0 +1,60 @@
+---
+title: "`grateful` citation report"
+bibliography: grateful-refs.bib
+#csl: null.csl
+---
+
+## R packages used
+
+|Package       |Version    |Citation                                           |
+|:-------------|:----------|:--------------------------------------------------|
+|base          |4.2.2      |@base                                              |
+|cowplot       |1.1.3      |@cowplot                                           |
+|dismo         |1.3.14     |@dismo                                             |
+|emmeans       |1.10.1     |@emmeans                                           |
+|ggbeeswarm    |0.7.2      |@ggbeeswarm                                        |
+|ggbiome       |0.0.1      |@ggbiome                                           |
+|ggdendro      |0.2.0      |@ggdendro                                          |
+|ggmagnify     |0.2.0.9000 |@ggmagnify                                         |
+|ggpattern     |1.0.1      |@ggpattern                                         |
+|ggraph        |2.2.1      |@ggraph                                            |
+|ggtext        |0.1.2      |@ggtext                                            |
+|ggtree        |3.6.2      |@ggtree2017; @ggtree2018; @ggtree2020; @ggtree2022 |
+|grid          |4.2.2      |@grid                                              |
+|GSscraper     |0.0.1      |@GSscraper                                         |
+|igraph        |2.0.3      |@igraph2006; @igraph2024                           |
+|irr           |0.84.1     |@irr                                               |
+|lemon         |0.4.9      |@lemon                                             |
+|litsearchr    |1.0.0      |@litsearchr2019; @litsearchr2020                   |
+|lme4          |1.1.35.2   |@lme4                                              |
+|maptools      |1.1.7      |@maptools                                          |
+|mapview       |2.11.2     |@mapview                                           |
+|metagear      |0.7        |@metagear                                          |
+|ncdf4         |1.22       |@ncdf4                                             |
+|nlme          |3.1.160    |@nlme2000; @nlme2022                               |
+|pacman        |0.5.1      |@pacman                                            |
+|plotbiomes    |0.0.0.9001 |@plotbiomes                                        |
+|plotrix       |3.8.4      |@plotrix                                           |
+|raster        |3.6.26     |@raster                                            |
+|remotes       |2.5.0      |@remotes                                           |
+|revtools      |0.4.1      |@revtools2019a; @revtools2019b                     |
+|rgdal         |1.6.6      |@rgdal                                             |
+|rnaturalearth |1.0.1      |@rnaturalearth                                     |
+|scales        |1.3.0      |@scales                                            |
+|sf            |1.0.16     |@sf2018; @sf2023                                   |
+|sfheaders     |0.4.4      |@sfheaders                                         |
+|sp            |2.1.3      |@sp2005; @sp2013                                   |
+|stars         |0.6.5      |@stars                                             |
+|statip        |0.2.3      |@statip                                            |
+|synthesisr    |0.3.0      |@synthesisr                                        |
+|taxize        |0.9.100    |@taxize2013; @taxize2020                           |
+|terra         |1.7.71     |@terra                                             |
+|tidyverse     |2.0.0      |@tidyverse                                         |
+|treemap       |2.4.4      |@treemap                                           |
+
+**You can paste this paragraph directly in your report:**
+
+We used R version 4.2.2 [@base] and the following R packages: cowplot v. 1.1.3 [@cowplot], dismo v. 1.3.14 [@dismo], emmeans v. 1.10.1 [@emmeans], ggbeeswarm v. 0.7.2 [@ggbeeswarm], ggbiome v. 0.0.1 [@ggbiome], ggdendro v. 0.2.0 [@ggdendro], ggmagnify v. 0.2.0.9000 [@ggmagnify], ggpattern v. 1.0.1 [@ggpattern], ggraph v. 2.2.1 [@ggraph], ggtext v. 0.1.2 [@ggtext], ggtree v. 3.6.2 [@ggtree2017; @ggtree2018; @ggtree2020; @ggtree2022], grid v. 4.2.2 [@grid], GSscraper v. 0.0.1 [@GSscraper], igraph v. 2.0.3 [@igraph2006; @igraph2024], irr v. 0.84.1 [@irr], lemon v. 0.4.9 [@lemon], litsearchr v. 1.0.0 [@litsearchr2019; @litsearchr2020], lme4 v. 1.1.35.2 [@lme4], maptools v. 1.1.7 [@maptools], mapview v. 2.11.2 [@mapview], metagear v. 0.7 [@metagear], ncdf4 v. 1.22 [@ncdf4], nlme v. 3.1.160 [@nlme2000; @nlme2022], pacman v. 0.5.1 [@pacman], plotbiomes v. 0.0.0.9001 [@plotbiomes], plotrix v. 3.8.4 [@plotrix], raster v. 3.6.26 [@raster], remotes v. 2.5.0 [@remotes], revtools v. 0.4.1 [@revtools2019a; @revtools2019b], rgdal v. 1.6.6 [@rgdal], rnaturalearth v. 1.0.1 [@rnaturalearth], scales v. 1.3.0 [@scales], sf v. 1.0.16 [@sf2018; @sf2023], sfheaders v. 0.4.4 [@sfheaders], sp v. 2.1.3 [@sp2005; @sp2013], stars v. 0.6.5 [@stars], statip v. 0.2.3 [@statip], synthesisr v. 0.3.0 [@synthesisr], taxize v. 0.9.100 [@taxize2013; @taxize2020], terra v. 1.7.71 [@terra], tidyverse v. 2.0.0 [@tidyverse], treemap v. 2.4.4 [@treemap].
+
+## Package citations
+

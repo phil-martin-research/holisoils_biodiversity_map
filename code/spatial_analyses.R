@@ -4,8 +4,14 @@
 # 3 - Calculated the proportion of each forest biome affected by different disturbances
 
 #load packages
-pacman::p_load(sf,ncdf4,raster,rgdal,tidyverse,terra,stars,tools)
+pacman::p_load(sf, terra, stars, tools, lwgeom, doParallel, foreach,lubridate,plotly,gpkg,pbapply,doSNOW,exactextractr)
 
+# Detect the number of cores
+num_cores <- detectCores() - 1
+
+# Register parallel backend
+cl <- makeCluster(num_cores)
+registerDoParallel(cl)
 
 ####################################
 #1- create a mask of forest biomes##
@@ -19,48 +25,38 @@ evergreen_broadleaf <- raster("data/spatial_data/forest_cover/consensus_full_cla
 # Open raster on needleleaf
 needleleaf <- raster("data/spatial_data/forest_cover/consensus_full_class_needleleaf.tif")
 
-# Tree cover
+# Load raster data using `terra`
+decid_broadleaf <- rast("data/spatial_data/forest_cover/consensus_full_class_decid_broadleaf.tif")
+evergreen_broadleaf <- rast("data/spatial_data/forest_cover/consensus_full_class_evergreen_broadleaf.tif")
+needleleaf <- rast("data/spatial_data/forest_cover/consensus_full_class_needleleaf.tif")
+
+# Combine tree cover rasters
 tree_cover<-decid_broadleaf+evergreen_broadleaf+needleleaf
 
-# Get raster values
-values <- getValues(tree_cover)
+# Reclassify the tree cover raster so that values of <30 equal 0 and those >30 equal 1
+tree_cover_reclassified <- classify(tree_cover, matrix(c(0,30,0,30,Inf,1),ncol = 3,byrow=TRUE), include.lowest=TRUE)
 
-# Set values of <20 to NA
-values[values< 30] <- 0
-# Set values of >20 to 1
-values[values>= 30] <- 1
-
-# Create a new raster with the modified values
-tree_cover_reclassified<- setValues(tree_cover, values)
-
-#plot this to verify raster
 plot(tree_cover_reclassified)
 
+summary(tree_cover_reclassified)
+
 # Open wind speed raster
-wind_speed_max <- raster("data/spatial_data/wind/max_wind_speed.tif")
+wind_speed_max <- rast("data/spatial_data/wind/max_wind_speed.tif")
 
 # Resample tree cover data so the resolution is 0.5 degrees, 
 # the same a other data to be used in analyses
-tree_cover_resampled<-terra::resample(tree_cover_reclassified, wind_speed_max, method = "bilinear",threads=TRUE)
+tree_cover_resampled<-terra::resample(tree_cover_reclassified, wind_speed_max, method = "bilinear",threads = TRUE)
 
 plot(tree_cover_resampled)
 
-# Get raster values
-values <- getValues(tree_cover_resampled)
-
-# Set values of <20 to NA
-values[values<=.1] <- NA
-# Set values of >20 to 1
-values[values>0.1] <- 1
-
-# Create a new raster with the modified values
-tree_cover_resample_reclass <- setValues(tree_cover_resampled, values)
+# Reclassify the tree cover raster so that values of <0.1 equal 0 and those >0.1 equal 1
+tree_cover_final <- classify(tree_cover_resampled, matrix(c(0,0.1,0,0.1,1,1),ncol = 3,byrow=TRUE),include.lowest=TRUE)
 
 # Plot the result to verify
-plot(tree_cover_resample_reclass)
+plot(tree_cover_final)
 
 #save this result
-writeRaster(tree_cover_resample_reclass,"data/spatial_data/forest_cover/forest_cover_half_deg.tif")
+writeRaster(tree_cover_final,"data/spatial_data/forest_cover/forest_cover_half_deg.tif",overwrite=TRUE)
 
 ####################################
 #1 - windthrow damage###############
@@ -437,78 +433,241 @@ total_area_burnt<-cellStats(as(fire_reclass, "Raster"), "sum", na.rm = TRUE)
 #4. Insect pests and pathogens########
 ######################################
 
-#import data
-insect_damage_europe_layers<-st_layers("data/spatial_data/insect_damage/defid2.gpkg")
+# Import polygon data
+insect_damage_polygons <- st_read("data/spatial_data/insect_damage/defid2.gpkg", layer = "exact_polygons")
 
-#import point data
-insect_damage_points<-st_read("data/spatial_data/insect_damage/defid2.gpkg",layer = "substitute_point")
+# Open forest cover raster
+tree_cover_resample_reclass<-rast("data/spatial_data/forest_cover/forest_cover_half_deg.tif")
 
-#insect extra column for impact
-insect_damage_points$impact<-1
+# Add the impact column
+insect_damage_polygons$impact <- 1
 
-# Rasterise this data
-insect_damage_raster<-st_rasterize(insect_damage_points %>% dplyr::select(impact, geometry))
+# Filter data so that we only use one day where there isn't much data as a test
+insect_damage_test <- insect_damage_polygons %>%
+  filter(survey_date>"2000-01-01")
 
-st_as_raster <- function(rstars){
-  rext <- st_bbox(rstars)
-  raster(t(rstars[[1]]), xmn = rext[1], xmx = rext[3],
-         ymn = rext[2], ymx=rext[4],
-         crs = st_crs(rstars)$proj4string)
+# Fix invalid geometries and filter out any remaining invalid ones
+insect_damage_test <- st_make_valid(insect_damage_test)
+insect_damage_test <- insect_damage_test[st_is_valid(insect_damage_test), ]
+
+# Split data into chunks for parallel processing
+split_polygons <- split(insect_damage_test, cut(seq(1, nrow(insect_damage_test)), num_cores, labels = FALSE))
+
+# Further split each chunk into smaller sub-chunks
+split_polygons_fine <- lapply(split_polygons, function(chunk) {
+  # Split each chunk into smaller sub-chunks
+  split(chunk, cut(seq(1, nrow(chunk)), ceiling(nrow(chunk) / (num_cores * 10)), labels = FALSE))
+})
+
+# Flatten the list of lists into a single list of sub-chunks
+flat_split_polygons <- do.call(c, split_polygons_fine)
+
+# Define a function to process each chunk
+process_chunk <- function(chunk, index) {
+  # Error handling block
+  tryCatch({
+    # Dissolve geometries
+    dissolved <- st_union(chunk)
+    
+    # Create a data frame with the dissolved geometry and the impact value
+    dissolved_df <- st_sf(impact = 1, geometry = dissolved)
+    
+    # Convert to SpatVector for terra
+    dissolved_vect <- vect(dissolved_df)
+    
+    # Create a raster template with appropriate resolution and extent
+    template_raster <- rast(
+      nrows = 1000, ncols = 1000, 
+      xmin = st_bbox(dissolved)[1], xmax = st_bbox(dissolved)[3], 
+      ymin = st_bbox(dissolved)[2], ymax = st_bbox(dissolved)[4], 
+      crs = st_crs(dissolved)$wkt
+    )
+    
+    # Rasterize the dissolved geometries
+    rasterized <- rasterize(dissolved_vect, template_raster, field = "impact", fun = 'sum')
+    
+    # Save the raster to a temporary file
+    temp_file <- paste0("temp_raster_", index, ".tif")
+    writeRaster(rasterized, filename = temp_file, overwrite = TRUE)
+    
+    return(temp_file)
+  }, error = function(e) {
+    message("Error in processing chunk ", index, ": ", e)
+    return(NA) # Return NA if an error occurs
+  })
 }
 
-insect_damage_raster2<-st_as_raster(insect_damage_raster)
+# Parallel processing using foreach
 
-#set values equal to NA to zero
-#reclassify data so that areas with any fire are classed as 1 and areas without are classed as 0
-# Get raster values
-insect_values <- getValues(insect_damage_raster2)
+registerDoSNOW(cl)
+iterations<-length(split_polygons)
+pb <- txtProgressBar(max = iterations, style = 3)
+progress <- function(n) setTxtProgressBar(pb, n)
+opts <- list(progress = progress)
 
-# Set values of NA to 0
-insect_values[is.na(insect_values)] <- 0
+raster_files <- foreach(i = 1:length(split_polygons), .packages = c('sf', 'terra')) %dopar% {
+  process_chunk(split_polygons[[i]], i)
+}
 
-# Create a new raster with the modified values
-insect_damage_raster_reclass <- setValues(insect_damage_raster2, insect_values)
+close(pb)
 
-#reproject so that the raster has the same projection as other disturbances
-insect_damage_reproject <- projectRaster(insect_damage_raster_reclass, crs = crs(tree_cover_resample_reclass), method = "ngb",extent=extent(insect_damage_raster_reclass))
 
-#set values equal to NA to zero
-#reclassify data so that areas with any fire are classed as 1 and areas without are classed as 0
-# Get raster values
-insect_values <- getValues(insect_damage_reproject)
+#chatGPT code here
 
-# Set values of NA to 0
-insect_values[is.na(insect_values)] <- 0
+# Define a function to process each chunk
+process_chunk <- function(chunk, index) {
+  tryCatch({
+    # Dissolve geometries
+    dissolved <- st_union(chunk)
+    
+    # Create a data frame with the dissolved geometry and the impact value
+    dissolved_df <- st_sf(impact = 1, geometry = dissolved)
+    
+    # Convert to SpatVector for terra
+    dissolved_vect <- vect(dissolved_df)
+    
+    # Create a raster template with appropriate resolution and extent
+    template_raster <- rast(
+      nrows = 1000, ncols = 1000, 
+      xmin = st_bbox(dissolved)[1], xmax = st_bbox(dissolved)[3], 
+      ymin = st_bbox(dissolved)[2], ymax = st_bbox(dissolved)[4], 
+      crs = st_crs(dissolved)$wkt
+    )
+    
+    # Rasterize the dissolved geometries
+    rasterized <- rasterize(dissolved_vect, template_raster, field = "impact", fun = 'sum')
+    
+    # Save the raster to a temporary file
+    temp_file <- paste0("temp_raster_", index, ".tif")
+    writeRaster(rasterized, filename = temp_file, overwrite = TRUE)
+    
+    return(temp_file)
+  }, error = function(e) {
+    message("Error in processing chunk ", index, ": ", e)
+    return(NA) # Return NA if an error occurs
+  })
+}
 
-# Create a new raster with the modified values
-insect_damage_reproject_reclass <- setValues(insect_damage_reproject, insect_values)
+# Register the parallel backend
+cl <- makeCluster(num_cores)
+registerDoSNOW(cl)
 
-summary(insect_damage_reproject_reclass)
+# Set up the progress bar
+iterations <- length(flat_split_polygons)
+pb <- txtProgressBar(max = iterations, style = 3)
+progress <- function(n) setTxtProgressBar(pb, n)
+opts <- list(progress = progress)
 
-res(tree_cover_resample_reclass)
+# Parallel processing using foreach with progress bar
+raster_files <- foreach(i = 1:iterations, .packages = c('sf', 'terra'), .options.snow = opts) %dopar% {
+  process_chunk(flat_split_polygons[[i]], i)
+}
+
+# Stop the cluster and close the progress bar
+close(pb)
+stopCluster(cl)
+
+
+# Filter out NA values from raster files
+raster_files <- raster_files[!is.na(raster_files)]
+
+# Ensure all raster files are valid and load them
+raster_list <- pblapply(raster_files, function(file) {
+  if (file.exists(file)) {
+    return(rast(file))
+  } else {
+    message("File not found: ", file)
+    return(NULL)
+  }
+})
+
+
+# Step 1: Define a target resolution and CRS based on your template raster
+target_resolution <- c(0.5, 0.5) # adjust as needed
+target_crs <- crs(tree_cover_resample_reclass) # use the CRS of your reference raster
+
+# Step 2: Create a template raster using the extent of one of your rasters
+template_raster <- rast(
+  ext(-7,30,41,70), 
+  resolution = target_resolution,
+  crs = target_crs
+)
+
+test_resample<-terra::resample(raster_list[[1]], template_raster, method = "max")
+
+plot(test_resample)
+
+
+exact_test<-exact_resample(raster_list[[1]], tree_cover_resample_reclass, fun = "max")
+
+# Step 3: Resample all rasters in the list to match the template raster
+raster_list_resampled <- pblapply(raster_list, function(raster) {
+  # Project the raster to the target CRS if necessary
+  if (!identical(crs(raster), target_crs)) {
+    raster <- project(raster, target_crs)
+  }
+  
+  # Resample the raster to match the template raster
+  resampled_raster <- exact_resample(raster, tree_cover_resample_reclass, fun = "max")
+  
+  return(resampled_raster)
+})
+
+# Step 4: Incremental merging with progress bar and intermediate saving
+if (length(raster_list_resampled) > 0 && all(sapply(raster_list_resampled, inherits, "SpatRaster"))) {
+  combined_raster <- raster_list_resampled[[1]]
+  
+  # Initialize progress bar
+  pb <- txtProgressBar(min = 1, max = length(raster_list_resampled) - 1, style = 3)
+  
+  for (i in 2:length(raster_list_resampled)) {
+    combined_raster <- tryCatch({
+      temp_raster <- terra::merge(combined_raster, raster_list_resampled[[i]])
+      
+      # Write the intermediate combined raster to disk to free up memory
+      temp_file <- paste0("temp_combined_raster_", i, ".tif")
+      writeRaster(temp_raster, temp_file, overwrite = TRUE)
+      
+      # Read back the saved raster to continue merging
+      rast(temp_file)
+    }, error = function(e) {
+      message("Error merging raster ", i, ": ", e)
+      return(combined_raster)
+    })
+    
+    # Update progress bar
+    setTxtProgressBar(pb, i - 1)
+  }
+  
+  # Close progress bar
+  close(pb)
+  
+  # Save the final combined raster to disk
+  final_file <- "final_combined_insect_damage_raster.tif"
+  writeRaster(combined_raster, final_file, overwrite = TRUE)
+  
+  # Step 5: Plot the combined raster to check
+  plot(combined_raster, main = "Combined Insect Damage Raster")
+} else {
+  message("No valid rasters to combine or some list elements are not SpatRasters.")
+}
+
+
+summary(raster_list_resampled)
+
+summary(combined_raster)
+
+#crop forest data so that the extent is the same as the data for insect damage
+tree_cover_EU_crop<-terra::crop(tree_cover_resample_reclass,combined_raster)
 
 #resample insect data so the resolution is the same as other datasets
-insect_damage_resample<-resample(insect_damage_reproject_reclass, tree_cover_resample_reclass, method = "bilinear")
+insect_damage_resample<-terra::resample(combined_raster, tree_cover_resample_reclass, method = "max",threads=TRUE)
 
-#set values below or equal to 0 to zero
-#reclassify data so that areas with any fire are classed as 1 and areas without are classed as 0
-# Get raster values
-insect_values <- getValues(insect_damage_resample)
-
-# Set values of NA to 0
-insect_values[is.na(insect_values)] <-0
-insect_values[insect_values<=0] <-0
-insect_values[insect_values>0] <-1
-
-# Create a new raster with the modified values
-insect_damage_resample_reclass <- setValues(insect_damage_resample, insect_values)
-
-summary(insect_damage_resample_reclass)
-
-plot(insect_damage_resample_reclass)
+#crop insect data so that it only includes forest areas
+insect_damage_resample_forest<-terra::mask(insect_damage_resample,tree_cover_resample_reclass)
 
 #save European insect damage raster
-writeRaster(insect_damage_resample_reclass,filename = "data/spatial_data/insect_damage/insect_damage_europe.tif",format="GTiff",overwrite=TRUE)
+writeRaster(insect_damage_resample_forest,filename = "data/spatial_data/insect_damage/insect_damage_europe_forests.tif",overwrite=TRUE)
 
 #do the same with data from the western USA
 # Create a list of raster files for bark beetle damage
@@ -517,17 +676,17 @@ beetle_list<-grep("^(?!.*_sd).*beetle.*$",
                   perl=TRUE, value=TRUE)
 
 #turn these files into a brick
-beetle_brick <- stack(beetle_list)
+beetle_brick <- raster::stack(beetle_list)
 
 #sum values of all the rasters
-beetle_sum <- calc(beetle_brick, sum)
+beetle_sum <- raster::calc(beetle_brick, sum)
 
 #plot this for verification
 plot(beetle_sum)
 
 #reclassify data so that areas with any beetle damage are classed as 1 and areas without are classed as 0
 # Get raster values
-beetle_values <- getValues(beetle_sum)
+beetle_values <- raster::getValues(beetle_sum)
 
 # Set values of NA to 0
 beetle_values[is.na(beetle_values)] <-0
@@ -535,22 +694,23 @@ beetle_values[beetle_values<=0] <-0
 beetle_values[beetle_values>0] <-1
 
 # Create a new raster with the modified values
-beetle_sum_reclass <- setValues(beetle_sum, beetle_values)
+beetle_sum_reclass <- raster::setValues(beetle_sum, beetle_values)
 
 
 plot(beetle_sum_reclass)
 
 #reproject this data so it is the same as all other data
+beetles_reproject <- raster::projectRaster(beetle_sum_reclass, crs = crs(tree_cover_resample_reclass), method = "ngb",extent=extent(tree_cover_resample_reclass))
 
-beetles_reproject <- projectRaster(beetle_sum_reclass, crs = crs(tree_cover_resample_reclass), method = "ngb",extent=extent(beetle_sum_reclass))
-
+#convert to a SpatialRaster layer
+beetles_reproject_rast<-terra::rast(beetles_reproject)
 
 #resample beetle data so the resolution is the same as other datasets
-beetles_resample<-resample(beetles_reproject, tree_cover_resample_reclass, method = "bilinear")
+beetles_reproject_resample<-terra::resample(beetles_reproject_rast, tree_cover_resample_reclass, method = "max")
 
 #reclassify data so that areas with any beetle damage are classed as 1 and areas without are classed as 0
 # Get raster values
-beetle_values <- getValues(beetles_resample)
+beetle_values <- terra::values(beetles_reproject_resample)
 
 # Set values of NA to 0
 beetle_values[is.na(beetle_values)] <-0
@@ -558,15 +718,19 @@ beetle_values[beetle_values<=0] <-0
 beetle_values[beetle_values>0] <-1
 
 # Create a new raster with the modified values
-beetle_sum_reclass <- setValues(beetles_resample, beetle_values)
+beetle_sum_reclass <- terra::setValues(beetles_reproject_resample, beetle_values)
 
-combined_insects<-beetle_sum_reclass+insect_damage_resample_reclass
+summary(beetle_sum_reclass)
+
+
+#combine the US and European rasters
+combined_insects<-terra::mosaic(beetle_sum_reclass,insect_damage_resample_forest,fun="sum")
 
 plot(combined_insects)
 
 #mask with forest cover data
-masked_insects <- mask(combined_insects, tree_cover_resample_reclass)
+masked_insects <- terra::mask(combined_insects, tree_cover_resample_reclass)
 #plot to check that it makes sense
 plot(masked_insects, main="Masked Insects")
 
-writeRaster(masked_insects,filename = "data/spatial_data/insect_damage/insect_damage_forests.tif",format="GTiff",overwrite=TRUE)
+writeRaster(masked_insects,filename = "data/spatial_data/insect_damage/insect_damage_forests.tif",overwrite=TRUE)
