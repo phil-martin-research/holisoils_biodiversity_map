@@ -2,7 +2,7 @@
 
 rm(list = ls())
 
-pacman::p_load(cowplot,tidyverse,treemap,ggdendro,taxize,ggtree,grid,lemon)
+pacman::p_load(cowplot,tidyverse,treemap,ggdendro,taxize,ggtree,grid,lemon,nflplotR)
 
 
 #load in data
@@ -102,18 +102,22 @@ unique(fact_table$outcome)
 
 #number of taxonomic groups studied
 
-fact_table%>%
+taxonomic_diversity_plot<-fact_table%>%
   filter(outcome=="abundance"&disturbance_type!="Multiple\ndisturbances")%>%
   group_by(Site_name)%>%
   summarise(taxa_count=length(unique(Highest_taxonomic_resolution)))%>%
   ggplot(aes(taxa_count))+
-  geom_histogram(binwidth = 1)
+  geom_histogram(binwidth = 1,fill= "#984AB5")+
+  theme_cowplot()+
+  scale_x_continuous(expand=c(0,0),limits = c(0,20))+
+  scale_y_continuous(expand=c(0,0))+
+  labs(x="Number of taxonomic groups",y="Number of study sites")+
+  theme(text=element_text(size=10),
+        axis.text = element_text(size=10))
 
 #number of size classes studied
 
-unique(taxa$Functional_group_size)
-
-fact_table%>%
+body_size_diversity_plot<-fact_table%>%
   filter(outcome=="abundance"&disturbance_type!="Multiple\ndisturbances")%>%
   complete(Highest_taxonomic_resolution,disturbance_type)%>%
   left_join(taxa,join_by(Highest_taxonomic_resolution == highest_taxonomic_resolution))%>%
@@ -121,24 +125,21 @@ fact_table%>%
   group_by(Site_name)%>%
   summarise(functional_count=length(unique(Functional_group_size)))%>%
   ggplot(aes(functional_count))+
-  geom_histogram(binwidth = 1)
+  geom_histogram(binwidth = 1,fill= "#984AB5")+
+  theme_cowplot()+
+  scale_x_continuous(expand=c(0,0),limits = c(0.4,3.6))+
+  scale_y_continuous(expand=c(0,0))+
+  labs(x="Number of body size classes",y="Number of study sites")+
+  theme(text=element_text(size=10),
+        axis.text = element_text(size=10))
 
-names(taxa)
 
-fact_table%>%
-  filter(outcome=="abundance"&disturbance_type!="Multiple\ndisturbances")%>%
-  complete(Highest_taxonomic_resolution,disturbance_type)%>%
-  left_join(taxa,join_by(Highest_taxonomic_resolution == highest_taxonomic_resolution))%>%
-  filter(!is.na(Functional_group_size))%>%
-  group_by(Site_name)%>%
-  summarise(taxa_count=length(unique(taxon_to_use)),
-            functional_count=length(unique(Functional_group_size)))%>%
-  mutate(taxa_class=if_else(taxa_count<5,"<5",if_else(taxa_count<10&taxa_count>=5,"5-10",">10")))%>%
-  group_by(taxa_class,functional_count)%>%
-  summarise(bin_count=length(unique(Site_name)))%>%
-  ggplot(aes(taxa_class,functional_count,fill=bin_count))+
-  geom_tile()
+#combine the two plots
 
+combined_tax_size<-plot_grid(taxonomic_diversity_plot,body_size_diversity_plot,align = "vh",labels = c("(a)","(b)"),label_size = 10,hjust = -0.7)
+
+
+ggsave(combined_tax_size,filename = "figures/for_paper/taxa_size_bar.png",height=8,width=15,dpi = 300,units = "cm")
 
 ################################################
 #3 - outcomes###################################
