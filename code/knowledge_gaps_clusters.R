@@ -94,6 +94,52 @@ taxon_plot
 ggsave(filename = "figures/for_paper/taxa_disturbance_heatmap.png",height=8,width=20,dpi = 600,units = "cm")
 ggsave(filename = "figures/for_paper/taxa_disturbance_heatmap.pdf",height=8,width=20,dpi = 600,units = "cm")
 
+#####################################################################
+#2 - The number of taxonomic groups and size classes for each study##
+#####################################################################
+
+unique(fact_table$outcome)
+
+#number of taxonomic groups studied
+
+fact_table%>%
+  filter(outcome=="abundance"&disturbance_type!="Multiple\ndisturbances")%>%
+  group_by(Site_name)%>%
+  summarise(taxa_count=length(unique(Highest_taxonomic_resolution)))%>%
+  ggplot(aes(taxa_count))+
+  geom_histogram(binwidth = 1)
+
+#number of size classes studied
+
+unique(taxa$Functional_group_size)
+
+fact_table%>%
+  filter(outcome=="abundance"&disturbance_type!="Multiple\ndisturbances")%>%
+  complete(Highest_taxonomic_resolution,disturbance_type)%>%
+  left_join(taxa,join_by(Highest_taxonomic_resolution == highest_taxonomic_resolution))%>%
+  filter(!is.na(Functional_group_size))%>%
+  group_by(Site_name)%>%
+  summarise(functional_count=length(unique(Functional_group_size)))%>%
+  ggplot(aes(functional_count))+
+  geom_histogram(binwidth = 1)
+
+names(taxa)
+
+fact_table%>%
+  filter(outcome=="abundance"&disturbance_type!="Multiple\ndisturbances")%>%
+  complete(Highest_taxonomic_resolution,disturbance_type)%>%
+  left_join(taxa,join_by(Highest_taxonomic_resolution == highest_taxonomic_resolution))%>%
+  filter(!is.na(Functional_group_size))%>%
+  group_by(Site_name)%>%
+  summarise(taxa_count=length(unique(taxon_to_use)),
+            functional_count=length(unique(Functional_group_size)))%>%
+  mutate(taxa_class=if_else(taxa_count<5,"<5",if_else(taxa_count<10&taxa_count>=5,"5-10",">10")))%>%
+  group_by(taxa_class,functional_count)%>%
+  summarise(bin_count=length(unique(Site_name)))%>%
+  ggplot(aes(taxa_class,functional_count,fill=bin_count))+
+  geom_tile()
+
+
 ################################################
 #3 - outcomes###################################
 ################################################
