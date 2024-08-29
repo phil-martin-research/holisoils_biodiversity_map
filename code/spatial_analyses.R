@@ -4,7 +4,7 @@
 # 3 - Calculated the proportion of each forest biome affected by different disturbances
 
 #load packages
-pacman::p_load(sf, terra, stars, tools, lwgeom, doParallel, foreach,lubridate,plotly,gpkg,pbapply,doSNOW,exactextractr)
+pacman::p_load(sf,terra,stars,tools,lwgeom,doParallel,foreach,lubridate,plotly,gpkg,pbapply,doSNOW,exactextractr,ncdf4,beepr)
 
 # Detect the number of cores
 num_cores <- detectCores() - 1
@@ -66,9 +66,9 @@ writeRaster(tree_cover_final,"data/spatial_data/forest_cover/forest_cover_half_d
 #1.1 - data processing##############
 ####################################
 
-#import CRU wind speed data for the year 2000
-CRU_data<-nc_open("data/spatial_data/wind/crujra.v2.4.5d.ugrd.2000.365d.noc.nc")
-CRU_data2<-nc_open("data/spatial_data/wind/crujra.v2.4.5d.vgrd.2000.365d.noc.nc")
+#import CRU wind speed data for the year 2001
+CRU_data<-nc_open("data/spatial_data/wind/crujra.v2.4.5d.ugrd.2001.365d.noc.nc")
+CRU_data2<-nc_open("data/spatial_data/wind/crujra.v2.4.5d.vgrd.2001.365d.noc.nc")
 
 # Extract data on east-west winds
 east_west_wind<-ncvar_get(CRU_data,"ugrd")
@@ -81,7 +81,7 @@ east_west_wind[east_west_wind==fill_value_ew$value]<-NA
 fill_value_ns<-ncatt_get(CRU_data2, "vgrd", "_FillValue")
 north_south_wind[north_south_wind==fill_value_ns$value]<-NA
 
-# Work out overall wind speed
+# Calculate overall wind speed
 wind_speed<-sqrt(east_west_wind^2+north_south_wind^2)
 
 # Extract wind speed for first 6 hour period
@@ -91,20 +91,42 @@ wind_speed_slice<-wind_speed[, , 1]
 lon<-ncvar_get(CRU_data,"lon")
 
 # Extract latitude
-lat<-ncvar_get(CRU_data,"lat")*
+lat<-ncvar_get(CRU_data,"lat")
 
 # Extract time
 t<-ncvar_get(CRU_data,"time")
 
 # Turn this into a raster
-r<-raster(t(wind_speed_slice),xmn=min(lon), xmx=max(lon), ymn=min(lat), ymx=max(lat))
+r<-rast(t(wind_speed_slice))
+
+# Set the extent of the raster
+ext(r) <- ext(min(lon),min(lat),max(lon),max(lat),xy=TRUE)
 
 # Create a list of ncdf files for wind speed taken from Climate Research Unit
 wind_list<-grep(list.files("data/spatial_data/wind/"),pattern = ".gz",invert=TRUE,value=TRUE)
 
-# Create a raster using the values from the first year's data
-r_new<-raster(t(wind_speed_slice_1),xmn=min(lon), xmx=max(lon), ymn=min(lat), ymx=max(lat))
-for (i in 2000:2020){
+# Create and empty raster template to accumulate results
+r_new<-rast()
+
+# Define years and initialize progress bar
+years <- 2001:2020
+total_time_steps <- 0  # This will track the total number of time steps processed
+
+# Estimate the total number of iterations for the progress bar
+for (i in years) {
+  wind_files_temp <- grep(wind_list, pattern = i, value = TRUE)
+  wind_files_ew_temp <- grep(wind_files_temp, pattern = "ugrd", value = TRUE)
+  ew_data <- nc_open(paste("data/spatial_data/wind/", wind_files_ew_temp, sep = ""))
+  t <- ncvar_get(ew_data, "time")
+  total_time_steps <- total_time_steps + (length(t) - 1)
+  nc_close(ew_data)
+}
+
+# Initialize the progress bar
+pb <- pbapply::startpb(min = 0, max = total_time_steps)
+
+# Loop through all the data from years 2001 to 2020
+for (i in 2001:2020){
   # Filter the list of wind files for the current year
   wind_files_temp<-grep(wind_list,pattern=i,value=TRUE)
   # Further filter for east-west wind files
@@ -134,23 +156,37 @@ for (i in 2000:2020){
   # Calculate overall wind speed by combining east-west and north-south components
   wind_speed<-sqrt(east_west_wind^2+north_south_wind^2)
   
-  # Determine the number of time steps in the data
-  n_time<-length(unique(t))
-  
   # Loop through each time step, starting from the second one
   for (k in 2:n_time){
     # Extract a slice of wind speed data for the current time step
     wind_speed_slice_temp<-wind_speed[, , k]
     # Create a raster for the current time step
-    r_temp<-raster(t(wind_speed_slice_temp),xmn=min(lon), xmx=max(lon), ymn=min(lat), ymx=max(lat))
-    # Update the main raster by keeping the maximum value at each cell
-    r_new<-overlay(r_new,r_temp,fun="max")
-    # Calculate and print the percentage of completion
-    iter<-i-1999+k
-    total_iter<-(n_time-1)*20
-    print(paste("Percent complete = ",round(((iter/total_iter)*100),2)))
+    r_temp<-rast(t(wind_speed_slice_temp))
+    # Set the extent and CRS of the raster
+    ext(r_temp) <- ext(min(lon),min(lat),max(lon),max(lat),xy=TRUE)
+    crs(r_temp) <- "EPSG:4326"
+    # Initialize r_new on the first iteration
+    if (is.null(r_new)) {
+      r_new <- r_temp
+    } else {
+      # Update the main raster by keeping the maximum value for each cell
+      r_new <- overlay(r_new, r_temp, fun = max)
+    }
+    
+    # Update the progress bar
+    pbapply::setpb(pb, pbapply::getpb(pb) + 1)
   }
+  
+  # Close the NetCDF files to free resources
+  nc_close(ew_data)
+  nc_close(ns_data)
 }
+
+# Finish the progress bar
+pbapply::closepb(pb)
+
+# Play a sound to alert when processing is finished
+beepr::beep(3)
 
 # Flip the coordinates of the raster dataset
 r2<-terra::flip(r_new,direction="y")
@@ -159,7 +195,7 @@ r2<-terra::flip(r_new,direction="y")
 plot(r2)
 
 #save the processed raster file
-writeRaster(r2,filename = "data/spatial_data/wind/max_wind_speed.tif",format="GTiff")
+writeRaster(r2,filename = "data/spatial_data/wind/max_wind_speed_2001-2020.tif",format="GTiff")
 
 ###################################
 #1.2 - Analysis####################
