@@ -106,7 +106,7 @@ ext(r) <- ext(min(lon),min(lat),max(lon),max(lat),xy=TRUE)
 wind_list<-grep(list.files("data/spatial_data/wind/"),pattern = ".gz",invert=TRUE,value=TRUE)
 
 # Create and empty raster template to accumulate results
-r_new<-rast()
+r_new<-ifel(!is.na(r),0,NA)
 
 # Define years and initialize progress bar
 years <- 2001:2020
@@ -155,9 +155,11 @@ for (i in 2001:2020){
   north_south_wind[north_south_wind==fill_value_ns$value]<-NA
   # Calculate overall wind speed by combining east-west and north-south components
   wind_speed<-sqrt(east_west_wind^2+north_south_wind^2)
+  # Determine the number of time steps in the data
+  n_time<-length(unique(t))
   
   # Loop through each time step, starting from the second one
-  for (k in 2:n_time){
+  for (k in 1:n_time){
     # Extract a slice of wind speed data for the current time step
     wind_speed_slice_temp<-wind_speed[, , k]
     # Create a raster for the current time step
@@ -170,7 +172,8 @@ for (i in 2001:2020){
       r_new <- r_temp
     } else {
       # Update the main raster by keeping the maximum value for each cell
-      r_new <- overlay(r_new, r_temp, fun = max)
+      sds_temp<-sds(r_new,r_temp)
+      r_new<- app(sds_temp, fun = max)
     }
     
     # Update the progress bar
@@ -189,65 +192,39 @@ pbapply::closepb(pb)
 beepr::beep(3)
 
 # Flip the coordinates of the raster dataset
-r2<-terra::flip(r_new,direction="y")
+r2<-terra::flip(r_new,direction="vertical")
 
 # Plot results to check that they make sense
 plot(r2)
 
 #save the processed raster file
-writeRaster(r2,filename = "data/spatial_data/wind/max_wind_speed_2001-2020.tif",format="GTiff")
+writeRaster(r2,filename = "data/spatial_data/wind/max_wind_speed_2001-2020.tif",overwrite=TRUE)
 
 ###################################
-#1.2 - Analysis####################
+#1.2 - forest mask#################
 ###################################
 
 # Open wind speed raster
-wind_speed_max <- raster("data/spatial_data/wind/max_wind_speed.tif")
+wind_speed_max <- rast("data/spatial_data/wind/max_wind_speed_2001-2020.tif")
 # Open forest cover raster
-tree_cover_resample_reclass<-raster("data/spatial_data/forest_cover/forest_cover_half_deg.tif")
+tree_cover_resample_reclass<-rast("data/spatial_data/forest_cover/forest_cover_half_deg.tif")
 
 # Reclassify the wind speed raster using 13 m/s 
 # as a threshold for when damage is caused to forests - (what is the ref for this?)
 rclmat <- matrix(c(0, 13, 0, 13, 50, 1), ncol = 3, byrow = TRUE)
-wind_speed_max_damage <- reclassify(wind_speed_max, rclmat)
+wind_speed_max_damage <- classify(wind_speed_max, rclmat)
 plot(wind_speed_max_damage, main="Wind Speed Max Damage")
-#resample raster to match that of tree cover
-wind_speed_resampled <- resample(wind_speed_max_damage, tree_cover_resample_reclass, method = "ngb")
 
-crs(wind_speed_resampled)
-crs(tree_cover_resample_reclass)
+# Resample the wind damage raster to match the resolution and extent of the tree cover raster
+wind_speed_resampled <- resample(wind_speed_max_damage, tree_cover_resample_reclass, method = "near")
 
-# Ensure the coordinates systems and extents are exactly the same
-compareCRS(wind_speed_resampled,tree_cover_resample_reclass)
-extent(wind_speed_resampled)==extent(tree_cover_resample_reclass)
-
-# Mask wind damage raster
+# Mask the wind damage raster with the tree cover raster to keep only areas with tree cover
 masked_wind_damage <- mask(wind_speed_resampled, tree_cover_resample_reclass)
-#plot to check that it makes sense
-plot(masked_wind_damage, main="Masked Wind Damage")
 
-# Create a function to check if the cell value is 1
-count_ones <- function(x) {
-  return(sum(x == 1, na.rm = TRUE))
-}
+plot(masked_wind_damage)
 
-# Use calc to apply the function to each cell of the forest biome mask
-num_cells_equal_to_1 <- calc(tree_cover_resample_reclass, fun = count_ones)
-
-# Sum the result to get the total number of cells that are found in a forest biome
-total_forest <- sum(num_cells_equal_to_1[], na.rm = TRUE)
-
-# Use calc to apply the function to each cell of the masked wind damage data
-num_cells_wind_damage <- calc(masked_wind_damage, fun = count_ones)
-
-# Sum the result to get the total number of cells that are found in a forest biome
-total_forest_wind_damage <- sum(num_cells_wind_damage[], na.rm = TRUE)
-
-# Work out the percentage of area of forest biomes affected by wind damage
-(total_forest_wind_damage/total_forest)*100
-
-#save masked wind damage raster
-writeRaster(masked_wind_damage,filename = "data/spatial_data/wind/wind_damage_forest_cover.tif",format="GTiff")
+# Save the masked wind damage raster to a GeoTIFF file
+writeRaster(masked_wind_damage, filename = "data/spatial_data/wind/wind_damage_2001-2020_forest.tif", overwrite = TRUE)
 
 ###################################
 #2 - Precipitation changes#########
@@ -277,37 +254,55 @@ t_spei<-ncvar_get(spei_6_data,"time")
 # Reclassify SPEI values: set to 1 if they are < -2 or > 2, set to 0 otherwise, keeping NAs as NAs
 spei_6_reclass <- ifelse(is.na(spei_6), NA, ifelse(spei_6 < (-2) | spei_6 > 2, 1, 0))
 
-# Create a slice of the SPEI data for January 2000
-spei_slice_reclass<-spei_6_reclass[, , 1189]
+# Create a slice of the SPEI data for January 2001
+spei_slice_reclass<-spei_6_reclass[, , 1201]
 
 #turn this into a raster
-r_spei_reclass<-raster(t(spei_slice_reclass),xmn=min(lon_spei), xmx=max(lon_spei), ymn=min(lat_spei), ymx=max(lat_spei))
+r_spei_reclass<-rast(t(spei_slice_reclass))
 
-#create a loop to identify areas that have had a SPEI value of <-1.5 or >1.5 in the period 2000 - 2020
-for (i in 1190:length(t_spei)){
+# Set the extent and CRS of the raster
+ext(r_spei_reclass) <- ext(min(lon_spei),max(lon_spei), min(lat_spei), max(lat_spei))
+crs(r_spei_reclass) <- "EPSG:4326"
+
+# Create a progress bar
+total_iter <- length(t_spei) - 1189
+pb <- txtProgressBar(min = 0, max = total_iter, style = 3)
+
+#create a loop to identify areas that have had a SPEI value of <-2 or >2 in the period 2001 - 2020
+for (i in 1202:length(t_spei)){
   #create slide for corresponding month
-  spei_slice_temp_<-spei_6_reclass[, , i]
+  spei_slice_temp<-spei_6_reclass[, , i]
   #create a raster for this
-  r_spei_temp<-raster(t(spei_slice_temp_),xmn=min(lon_spei), 
-                      xmx=max(lon_spei), ymn=min(lat_spei), ymx=max(lat_spei))
+  r_spei_temp<-rast(t(spei_slice_temp))
+  # Set the extent and CRS of the raster
+  ext(r_spei_temp) <- ext(min(lon_spei),max(lon_spei), min(lat_spei), max(lat_spei))
+  crs(r_spei_temp) <- "EPSG:4326"
   #calculate maximum value for a given cell
-  r_spei_reclass<-overlay(r_spei_reclass,r_spei_temp,fun="max")
-  iter<-i-1189
-  total_iter<-length(t_spei)-1189
-  print(paste("Percent done = ",round((iter/total_iter)*100,2),"%",sep=""))
+  # Update the main raster by keeping the maximum value for each cell
+  sds_temp<-sds(r_spei_reclass,r_spei_temp)
+  r_spei_reclass<- app(sds_temp, fun = max)
+  #update progress bar
+  iter <- i - 238
+  setTxtProgressBar(pb, iter)
 }
 
+# Close the progress bar
+close(pb)
+
+# Play a sound when the loop finishes
+beepr::beep(sound = 3)
+
 #flip coordinates
-r_spei_reclass_2<-terra::flip(r_spei_reclass,direction="y")
+r_spei_reclass_2<-terra::flip(r_spei_reclass,direction="vertical")
 
 #plot to check that it makes sense
 plot(r_spei_reclass_2)
 
 #save the raster output
-writeRaster(r_spei_reclass_2,"data/spatial_data/spei/precipitation_extremes_2000_2020.tif",format="GTiff")
+writeRaster(r_spei_reclass_2,"data/spatial_data/spei/precipitation_extremes_2001_2020.tif",format="GTiff")
 
 ################################
-#2.2 - Analysis#################
+#2.2 - forest mask##############
 ################################
 
 # Mask spei raster with forest biome data
@@ -316,22 +311,7 @@ masked_spei_reclass <- mask(r_spei_reclass_2, tree_cover_resample_reclass)
 plot(masked_spei_reclass)
 
 #save masked wind damage raster
-writeRaster(masked_spei_reclass,filename = "data/spatial_data/spei/precipitation_change_forest.tif",format="GTiff")
-
-# Use calc to apply the function to each cell of the forest biome mask
-num_cells_equal_to_1 <- calc(tree_cover_resample_reclass, fun = count_ones)
-
-# Sum the result to get the total number of cells that are found in a forest biome
-total_forest <- sum(num_cells_equal_to_1[], na.rm = TRUE)
-
-# Use calc to apply the function to each cell of the masked wind damage data
-num_cells_precip_change <- calc(masked_spei_reclass, fun = count_ones)
-
-# Sum the result to get the total number of cells that are found in a forest biome
-total_forest_precip_change <- sum(num_cells_precip_change[], na.rm = TRUE)
-
-# Work out the percentage of area of forest biomes affected by moderate precipitation change
-(total_forest_precip_change/total_forest)*100
+writeRaster(masked_spei_reclass,filename = "data/spatial_data/spei/precipitation_extremes_2001_2020_forest.tif")
 
 ############################################
 #3 - Fire#################################
@@ -340,6 +320,45 @@ total_forest_precip_change <- sum(num_cells_precip_change[], na.rm = TRUE)
 ############################################
 #3.1 - Data processing######################
 ############################################
+
+# Open forest cover raster
+tree_cover_resample_reclass<-rast("data/spatial_data/forest_cover/forest_cover_half_deg.tif")
+
+#import GFW fire data from Africa
+afr_fire<-rast("data/spatial_data/fires/GFW_fires/AFR_fire_forest_loss_2001-23_annual.tif")
+
+#create a small subset of the raster to test functions on
+e<-ext(10,30,-40,-30)
+
+afr_fire_crop<-crop(afr_fire,e)
+
+plot(afr_fire_crop)
+
+#reclassify raster so that data after 2020 is removed
+
+#create a reclassification matrix
+# all values >2020 become 0, those between 2001 and 2020 become 1
+m <- c(1, 20, 1,
+       20.1, 23, 0)
+rclmat <- matrix(m, ncol=3, byrow=TRUE)
+
+afr_fire_reclass<-classify(afr_fire_crop,rclmat,include.lowest=TRUE)
+
+plot(afr_fire_reclass)
+
+#resample fire data to match that of the forest cover raster
+afr_fire_resample<-resample(afr_fire_reclass,tree_cover_resample_reclass,method="max",threads=TRUE)
+
+
+plot(afr_fire_resample)
+
+#import GFW fire data from Europe
+eur_fire<-rast("data/spatial_data/fires/GFW_fires/EUR_fire_forest_loss_2001-23_annual.tif")
+
+afr_eur<-mosaic(afr_fire,eur_fire,fun="min")
+
+
+
 
 #import fire data for 2002
 #load SPEI data
