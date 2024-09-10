@@ -1,0 +1,9 @@
+Taxa,Taxonomic level,biomass_estimate,biomass_unit,Source,Source_doi,taken_from
+Isoptera,,100,megatonnes,Rosenberg_et_al_2023,10.1126/sciadv.abq4049,Figure 4a
+Acari,superorder,26.83982684,megatonnes,Rosenberg_et_al_2023,10.1126/sciadv.abq4049,Figure 4a
+Collembola,subclass,17.31601732,megatonnes,Rosenberg_et_al_2023,10.1126/sciadv.abq4049,Figure 4a
+Spiders and Scorpions,subpylum,20,megatonnes,Rosenberg_et_al_2023,10.1126/sciadv.abq4049,text page 4
+Myriapoda,subpylum,20,megatonnes,Rosenberg_et_al_2023,10.1126/sciadv.abq4049,text page 4
+Nematoda,phylum,302.3,megatonnes,van den Hoogen et al 2019,10.1038/s41586-019-1418-6,Table 1
+Collembola,subclass,27.5,megatonnes,Potapov et al 2023,10.1038/s41467-023-36216-6,text page 5
+Annelids,phylum,200,megatonnes,Bar-On et al 2018,10.1073/pnas.1711842115,Figure 1

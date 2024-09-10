@@ -2,12 +2,15 @@
 
 rm(list = ls())
 
-pacman::p_load(cowplot,tidyverse,treemap,ggdendro,taxize,ggtree,grid,lemon,nflplotR)
+pacman::p_load(cowplot,tidyverse,treemap,ggdendro,taxize,ggtree,grid,lemon,nflplotR,RColorBrewer)
 
+
+??RColorBrewer
 
 #load in data
 fact_table<-read.csv("data/extracted/fact_table_2024_01_16.csv")  
 taxa<-read.csv("data/extracted/taxa_2024_01_18.csv")
+biomass_bias<-read.csv("data/taxonomy_bias.csv")
 
 #these are the colours to use in figures for the paper
 #"#00348c", - navy blue
@@ -92,13 +95,86 @@ taxon_plot<-ggplot(order_count,aes(y=disturbance_type,x=taxon,fill=site_count))+
 taxon_plot
 
 ggsave(filename = "figures/for_paper/taxa_disturbance_heatmap.png",height=8,width=20,dpi = 600,units = "cm")
-ggsave(filename = "figures/for_paper/taxa_disturbance_heatmap.pdf",height=8,width=20,dpi = 600,units = "cm")
+
+#####################################################################
+#2 - biases in the number of sites per taxonomic group###############
+#####################################################################
+
+#calculate the proportion of total biomass in different taxonomic groups according to the literature
+
+biomass_bias_summary<-biomass_bias%>%
+  group_by(Taxa)%>%
+  summarise(mean_biomass=mean(biomass_estimate))%>%
+  ungroup()%>%
+  mutate(perc_biomass=(mean_biomass/sum(mean_biomass))*100)
+
+#change taxa names to match those from the literature
+site_count_bias<-order_count%>%
+  filter(taxon=="Centipedes"|
+         taxon=="Earthworms"|
+         taxon=="Millipedes"|
+         taxon=="Mites"|
+         taxon=="Nematodes"|
+         taxon=="Potworms"|
+           taxon=="Scorpions"|
+           taxon=="Spiders"|
+           taxon=="Springtails"|
+           taxon=="Termites")%>%
+  filter(disturbance_type!="Multiple\ndisturbances")%>%
+  mutate(taxon_match=fct_recode(taxon,
+                                "Myriapoda"="Centipedes",
+                                "Annelids"="Earthworms",
+                                "Myriapoda"="Millipedes",
+                                "Acari"="Mites",
+                                "Nematoda"="Nematodes",
+                                "Annelids"="Potworms",
+                                "Spiders and Scorpions"="Scorpions",
+                                "Spiders and Scorpions"="Spiders",
+                                "Collembola"="Springtails",
+                                "Isoptera"="Termites"))%>%
+  group_by(taxon_match,disturbance_type)%>%
+  summarise(n_sites=sum(site_count))%>%
+  ungroup()%>%
+  group_by(disturbance_type)%>%
+  mutate(perc_sites=(n_sites/sum(n_sites))*100)
+
+
+#join the two tables together
+biomass_site_join<-site_count_bias%>%
+left_join(biomass_bias_summary,by = join_by(taxon_match==Taxa))%>%
+mutate(perc_diff=perc_sites-perc_biomass,
+       taxon_label=fct_recode(taxon_match,
+                              "Spiders &\nscorpions"="Spiders and Scorpions",
+                              "Mites"="Acari",
+                              "Earthworms &\npotworms"="Annelids",
+                              "Springtails"="Collembola",
+                              "Centipedes &\nmillipedes"="Myriapoda",
+                              "Nematodes"="Nematoda"))
+
+
+taxon_bias_plot<-ggplot(biomass_site_join,aes(taxon_label,disturbance_type,fill=perc_diff))+
+  geom_tile(colour = "black",linewidth=0.25)+
+  geom_text(aes(label=paste(round(perc_diff,0),"%",sep="")),colour="black",size=3)+
+  scale_fill_distiller("Difference in\nrepresentation (%)",palette = "RdBu",direction = "horizontal")+
+  scale_x_discrete(position = "top",expand = c(0,0))+
+  scale_y_discrete(limits=rev,expand = c(0,0))+
+  theme_cowplot()+
+  xlab("Taxonomic group")+
+  ylab("Disturbance")+
+  theme(legend.text=element_text(size=9),
+        legend.title=element_text(size=9),
+        axis.line = element_line(colour = 'black', linewidth = 0.25),
+        axis.text.x = element_text(angle = 45,vjust = -0.1, hjust=-0.1,size=8),
+        axis.text.y = element_text(size=8),
+        panel.border = element_rect(colour = "black", fill=NA, linewidth=1))
+
+ggpreview(taxon_bias_plot,width = 16,height = 10,dpi = 300,units = "cm")
+
+ggsave("figures/for_paper/taxon_bias.png",taxon_bias_plot,width = 16,height = 10,dpi = 300,units = "cm")
 
 #####################################################################
 #2 - The number of taxonomic groups and size classes for each study##
 #####################################################################
-
-unique(fact_table$outcome)
 
 #number of taxonomic groups studied
 

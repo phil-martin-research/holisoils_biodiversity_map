@@ -2,10 +2,11 @@
 
 #load packages
 
-pacman::p_load(tidyverse,cowplot,scales,ggtext,lemon,ggbeeswarm,ggpattern,nlme,lme4,emmeans,grid,tibble)
+pacman::p_load(tidyverse,cowplot,scales,ggtext,lemon,ggbeeswarm,ggpattern,nlme,lme4,emmeans,grid,tibble,ggExtra,nflplotR)
 
 #load in data on study sites
 sites<-read.csv("data/extracted/sites_2024_01_16.csv")
+fact_table<-read.csv("data/extracted/fact_table_2024_01_16.csv")
 
 ########################################
 #1 - Study design (BA, CI, BACI etc)###
@@ -114,8 +115,6 @@ study_design_plot
   
 ggsave(filename = "figures/for_paper/study_methods_counts_exp_obs_dist.png",height=20,width=20,dpi = 300,units = "cm")
 ggsave(filename = "figures/for_paper/study_methods_counts_exp_obs_dist.pdf",height=20,width=20,dpi = 300,units = "cm")
-
-
 
 
 #percentage of sites for each design for each disturbance
@@ -249,6 +248,28 @@ fact_table%>%distinct(Site_name,sampling_depth,disturbance_type)%>%#give unique 
         text=element_text(size=10))
 ggsave(filename = "figures/for_paper/depth_histogram.png",height=10,width=10,dpi = 300,units = "cm")
 
+
+############################################################################
+#4 - combine study area and study length into one figure####################
+############################################################################
+area_length_plot<-sites%>%
+mutate(disturbance_type=fct_relevel(disturbance_type,"Fire","Pests &\npathogens","Precipitation\nchange","Windthrow"))%>%
+ggplot(aes(study_length,as.numeric(plot_area),colour=disturbance_type))+
+  geom_jitter(alpha=0.7,shape=16,width = 0.1,height = 0.1)+
+  scale_x_continuous(limits = c(-0.1,25),transform = "sqrt")+
+  scale_y_continuous(limits = c(-0.1,10000),transform = "sqrt")+
+  scale_colour_manual("Disturbance\ntype",values = c("#ff615d","#f1e137","#3f76f2","#9a6cff"))+
+  theme_cowplot()+
+  theme(legend.position = "none",
+        panel.border = element_rect(colour = "black", fill=NA, linewidth=0.5))+
+  geom_vline(xintercept = 0.66,lty=2)+
+  geom_hline(yintercept = 400,lty=2)+
+  labs(x="Study length (years)",y=bquote("Plot area"(m^2)))
+
+
+area_length_plot_marginal<-ggMarginal(area_length_plot,groupColour = TRUE, groupFill = TRUE,size = 3,type = "density")
+
+
 ###########################################################################
 #4 - frequency with which details of disturbance intensity are provided####
 ###########################################################################
@@ -294,3 +315,12 @@ ggsave("figures/for_paper/disturbance_intensity.png",width = 14,height = 10,dpi 
 plot_grid(study_length_plot,disturbance_reporting_plot,labels = c("(a)","(b)"))
 ggsave("figures/for_paper/combined_length_disturbance.png",width = 20,height = 10,units = "cm",dpi = 300)
 ggsave("figures/for_paper/combined_length_disturbance.pdf",width = 20,height = 10,units = "cm",dpi = 300)
+
+
+#alternative version with scatterplot of study length and area
+
+scatter_dist_rep_plot<-plot_grid(area_length_plot_marginal,disturbance_reporting_plot,labels = c("(a)","(b)"),align = "vh",axis = "b")
+
+ggpreview(scatter_dist_rep_plot,width = 20,height = 10,units = "cm",dpi = 300)
+
+ggsave("figures/for_paper/combined_length_area_disturbance.png",scatter_dist_rep_plot,width = 20,height = 10,units = "cm",dpi = 300)
