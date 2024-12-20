@@ -4,11 +4,8 @@ rm(list = ls())
 
 pacman::p_load(cowplot,tidyverse,treemap,ggdendro,taxize,ggtree,grid,lemon,nflplotR,RColorBrewer)
 
-
-??RColorBrewer
-
 #load in data
-fact_table<-read.csv("data/extracted/fact_table_2024_01_16.csv")  
+fact_table<-read.csv("data/extracted/fact_table_2024_01_16.csv")
 taxa<-read.csv("data/extracted/taxa_2024_01_18.csv")
 biomass_bias<-read.csv("data/taxonomy_bias.csv")
 
