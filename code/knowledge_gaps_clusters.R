@@ -214,6 +214,36 @@ combined_tax_size<-plot_grid(taxonomic_diversity_plot,body_size_diversity_plot,a
 
 ggsave(combined_tax_size,filename = "figures/for_paper/taxa_size_bar.png",height=8,width=15,dpi = 300,units = "cm")
 
+
+#get descriptive statistics for the number of taxonomic groups studied
+fact_table%>%
+  filter(outcome=="abundance"&disturbance_type!="Multiple\ndisturbances")%>%
+  group_by(Site_name)%>%
+  summarise(taxa_count=length(unique(Highest_taxonomic_resolution)))%>%
+  ungroup()%>%
+  summarise(mean_taxa_count=mean(taxa_count),
+            median_taxa_count=median(taxa_count),
+            sd_taxa_count=sd(taxa_count),
+            min_taxa_count=min(taxa_count),
+            max_taxa_count=max(taxa_count),
+            n_sites=n(),
+            perc_over_5=length(taxa_count[taxa_count>5])/n_sites*100)
+
+#get descriptive statistics for the number of size classes studied
+fact_table%>%
+  filter(outcome=="abundance"&disturbance_type!="Multiple\ndisturbances")%>%
+  complete(Highest_taxonomic_resolution,disturbance_type)%>%
+  left_join(taxa,join_by(Highest_taxonomic_resolution == highest_taxonomic_resolution))%>%
+  filter(!is.na(Functional_group_size))%>%
+  group_by(Site_name)%>%
+  summarise(functional_count=length(unique(Functional_group_size)))%>%
+  ungroup()%>%
+  summarise(mean_functional_count=mean(functional_count),
+            median_functional_count=median(functional_count),
+            n_sites=n(),
+            perc_over_1=length(functional_count[functional_count>1])/n_sites*100,
+            perc_over_2=length(functional_count[functional_count>2])/n_sites*100)
+
 ################################################
 #3 - outcomes###################################
 ################################################

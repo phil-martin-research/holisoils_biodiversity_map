@@ -323,56 +323,7 @@ writeRaster(masked_spei_reclass,filename = "data/spatial_data/spei/precipitation
 
 
 # Define files to process
-file_list <- list.files("data/spatial_data/fires/Phil_tests/Phil_tests/test_data/tiles_test",full.names = TRUE)
-
-# Define forest cover raster to use for resampling
-tree_cover_resample_reclass<-rast("data/spatial_data/forest_cover/forest_cover_half_deg.tif")
-
-#load the first 5 raster file paths
-file_list_5<-file_list[1:5]
-
-# Define a reclassification matrix
-# all values >2020 become 0, those between 2001 and 2020 become 1
-rclmat <- matrix(c(1, 20, 1,
-                   20.1, 23, 0),ncol=3, byrow=TRUE)
-
-# Function to reclassify and resample a raster
-process_raster <- function(file_path, target_raster, reclass_matrix) {
-  # Load the raster
-  raster_data <- rast(file_path)
-  
-  # Reclassify raster values
-  reclassified_raster <- classify(raster_data, reclass_matrix, include.lowest = TRUE)
-  
-  # Resample raster to match the target raster
-  resampled_raster <- resample(reclassified_raster, target_raster, method = "max", threads = TRUE)
-  
-  return(resampled_raster)
-}
-
-# Set up a progress bar
-pb <- progress_bar$new(
-  format = "Processing [:bar] :percent in :elapsedfull",
-  total = length(file_list), clear = FALSE, width = 60
-)
-
-# Initialize a list to store processed rasters
-processed_rasters <- list()
-
-# Loop through files and process them
-for (i in 1:length(file_list)) {
-  # Process each raster and store it in the list
-  processed_rasters[[i]] <- process_raster(file_list[i], tree_cover_resample_reclass, rclmat)
-  
-  # Update progress bar
-  pb$tick()
-}
-
-
-
-
-# Define files to process
-file_list <- list.files("data/spatial_data/fires/Phil_tests/Phil_tests/test_data/tiles_test", full.names = TRUE)
+file_list <- list.files("data/spatial_data/fires/Phil_tests/Phil_tests/tiles_all", full.names = TRUE)
 
 # Define forest cover raster to use for resampling
 tree_cover_resample_reclass <- rast("data/spatial_data/forest_cover/forest_cover_half_deg.tif")
@@ -380,7 +331,7 @@ tree_cover_resample_reclass <- rast("data/spatial_data/forest_cover/forest_cover
 # Define a reclassification matrix
 # All values >2020 become 0, those between 2001 and 2020 become 1
 rclmat <- matrix(c(1, 20, 1,   # Values 1-20 become 1
-                   20.1, 23, 0), # Values 20.1-23 become 0
+                   20.1, 23, NA), # Values 20.1-23 become 0
                  ncol = 3, byrow = TRUE)
 
 # Function to reclassify, resample, and save a raster
@@ -390,19 +341,31 @@ process_and_save_raster <- function(file_path, target_raster, reclass_matrix, ou
     raster_data <- rast(file_path)
     
     # Reclassify raster values
-    reclassified_raster <- classify(raster_data, reclass_matrix, include.lowest = TRUE)
+    reclassified_raster <- terra::classify(raster_data, reclass_matrix, include.lowest = TRUE)
     
     # Resample raster to match the target raster
-    resampled_raster <- resample(reclassified_raster, target_raster, method = "max", threads = TRUE)
+    resampled_raster <- terra::resample(reclassified_raster, target_raster, method = "max", threads = TRUE)
+    
+    #trim the fire data to remove NA data
+    trimmed_fires<-terra::trim(resampled_raster)
+    
+    #crop tree cover data so that it is the same extent as the fire data
+    cropped_tree_cover<-crop(tree_cover_resample_reclass,trimmed_fires)
+    
+    #set nan values to NA
+    cropped_tree_cover[is.nan(cropped_tree_cover)]<-NA
+    
+    #mask fire data with tree cover data
+    fire_tree_cover_mask<-terra::mask(trimmed_fires, cropped_tree_cover, threads = TRUE)
     
     # Define output file path
     output_file <- file.path(output_folder, paste0(tools::file_path_sans_ext(basename(file_path)), "_processed.tif"))
     
     # Save the processed raster to the output folder
-    writeRaster(resampled_raster, output_file, overwrite = TRUE)
+    writeRaster(fire_tree_cover_mask, output_file, overwrite = TRUE)
     
     message(paste("Saved:", output_file))  # Inform user of saved file
-    return(resampled_raster)  # Return the processed raster
+    return(fire_tree_cover_mask)  # Return the processed raster
   }, error = function(e) {
     message(paste("Error processing:", file_path, ":", e$message))
     return(NULL)  # Return NULL if there's an error
@@ -415,36 +378,58 @@ if (!dir.exists(output_folder)) {
   dir.create(output_folder, recursive = TRUE)
 }
 
-# Process only the first 20 raster files for testing
-file_list_20 <- file_list[1:20]
-
 # Set up a progress bar
 pb <- progress_bar$new(
   format = "Processing [:bar] :percent in :elapsedfull",
-  total = length(file_list_20), clear = FALSE, width = 60
+  total = length(file_list), clear = FALSE, width = 60
 )
 
-# Pre-allocate a list to store processed rasters (optional if you want to keep them in memory)
-processed_rasters <- vector("list", length(file_list_20))
+processed_rasters<-list()
 
 # Loop through files, process, save them, and update the progress bar
-for (i in seq_along(file_list_20)) {
-  # Process and save raster
-  process_and_save_raster(file_list_20, tree_cover_resample_reclass, rclmat, output_folder)
-  
-  # Update progress bar
-  pb$tick()
+for (i in seq_along(file_list)) {
+  processed_rasters[[i]] <- process_and_save_raster(file_list[i], tree_cover_resample_reclass, rclmat, output_folder)
+  pb$tick()  # Update progress bar
+  gc() #garbage collection
 }
 
 
-# Combine the resulting rasters using mosaic
-mosaic_raster <- do.call(mosaic, c(processed_rasters, list(fun = "max")))
+# Define files to process
+processed_list <- list.files("data/spatial_data/processed_rasters/", full.names = TRUE)
 
-# Plot the final mosaic raster to check
-plot(mosaic_raster, main = "Mosaic of Processed Fire Data")
+# Preprocess rasters
+processed_rasters <- lapply(processed_list, function(file) {
+  raster_data <- rast(file)
+  reclassified_raster <- classify(raster_data, rclmat, include.lowest = TRUE)
+  aligned_raster <- resample(reclassified_raster, tree_cover_resample_reclass, method = "near", threads = TRUE)
+  return(aligned_raster)
+})
+
+# Create a mosaic while ignoring NA values
+mosaic_raster <- do.call(terra::mosaic, c(processed_rasters, list(fun = "max")))
+
+# Identify NA cells
+na_mask <- is.na(mosaic_raster)
+
+# Apply focal function to fill gaps (only to NA cells)
+focal_result <- focal(mosaic_raster, w = matrix(1, 3, 3), fun = max, na.policy = "only", na.rm = TRUE)
+
+
+# Combine the results: Replace NA cells in the original raster with focal results
+mosaic_raster_filled <- cover(mosaic_raster, terra::mask(focal_result, na_mask))
+
+# Plot to verify
+plot(mosaic_raster_filled, main = "Mosaic Raster with NA Gaps Filled")
+
+#this result is not right - the resolution seems to be off
 
 # Save the mosaic raster to disk
-writeRaster(mosaic_raster, "data/spatial_data/fires/combined_mosaic_fire_data.tif", format = "GTiff", overwrite = TRUE)
+writeRaster(mosaic_raster_filled, "data/spatial_data/fires/combined_mosaic_fire_data.tif", overwrite = TRUE)
+
+fire_mosaic<-rast("data/spatial_data/fires/combined_mosaic_fire_data.tif")
+
+plot(mosaic_raster_filled)
+
 
 ######################################
 #4. Insect pests and pathogens########
