@@ -50,6 +50,13 @@ fact_table<-fact_table%>%mutate(disturbance_type=fct_recode(
   "Fire"="fire",
   "Windthrow"="windthrow"))
 
+
+#count the number of sites for each disturbance
+n_sites_disturbance<-fact_table%>%
+  group_by(disturbance_type)%>%
+  summarise(site_count = n_distinct(Site_name,na.rm = TRUE))%>%
+  ungroup()
+
 #count the number of sites where organisms were identified
 
 order_count<-fact_table%>%
@@ -60,14 +67,19 @@ order_count<-fact_table%>%
   ungroup() %>%
   filter(!is.na(Common_name) & Common_name != "")%>%
   mutate(
-    sqrt_count = sqrt(site_count),
     disturbance_type = fct_relevel(disturbance_type, "Fire", "Precipitation\nchange", "Windthrow", "Pests &\npathogens", "Multiple\ndisturbances"),
     Functional_group_size = fct_relevel(Functional_group_size, "macrofauna", "mesofauna", "microfauna"),
     numeric_level = if_else(Functional_group_size == "macrofauna", 1,
                             if_else(Functional_group_size == "mesofauna", 2,
                                     if_else(Functional_group_size == "microfauna", 3, 4))),
     taxon = fct_reorder(Common_name, numeric_level,.desc = FALSE),
-    taxon = fct_relevel(taxon,"No taxon given", after = Inf))
+    taxon = fct_relevel(taxon,"No taxon given", after = Inf),
+    perc_site = if_else(disturbance_type=="Fire",(site_count/282)*100,
+                        if_else(disturbance_type=="Precipitation\nchange",(site_count/43)*100,
+                                if_else(disturbance_type=="Windthrow",(site_count/33)*100,
+                                        if_else(disturbance_type=="Pests &\npathogens",(site_count/16)*100,
+                                                if_else(disturbance_type=="Multiple\ndisturbances",(site_count/6)*100,NA))))))
+
 
 #plot this
 taxon_plot<-ggplot(order_count,aes(y=disturbance_type,x=taxon,fill=site_count))+
@@ -92,6 +104,32 @@ taxon_plot<-ggplot(order_count,aes(y=disturbance_type,x=taxon,fill=site_count))+
 taxon_plot
 
 ggsave(filename = "figures/for_paper/taxa_disturbance_heatmap.png",height=8,width=20,dpi = 600,units = "cm")
+
+
+#do the same but with percentages
+taxon_plot_perc<-ggplot(order_count,aes(y=disturbance_type,x=taxon,fill=perc_site))+
+  geom_tile(colour = "black",linewidth=0.25)+
+  geom_text(aes(label=round(perc_site,0)),colour="black",size=2)+
+  scale_fill_gradient("No. of\nsites",low = "white",high = "#984AB5",na.value ="white",trans = "sqrt")+
+  theme_cowplot()+
+  theme(axis.text.x = element_text(angle = 45,vjust = -0.1, hjust=-0.1,size=6),
+        axis.text.y = element_text(size=8))+
+  scale_x_discrete(position = "top",expand = c(0,0))+
+  scale_y_discrete(limits=rev,expand = c(0,0))+
+  xlab("Taxonomic group")+
+  ylab("Disturbance")+
+  facet_grid(~Functional_group_size,scales = "free_x",space='free',switch="both")+
+  theme(legend.text=element_text(size=8),
+        legend.title=element_text(size=9),
+        strip.background = element_rect(linewidth = 0.25,fill="white",colour="black"),
+        panel.border = element_rect(color = "black", fill = NA, linewidth = 0.5),
+        axis.line = element_line(colour = 'black', linewidth = 0.25),
+        strip.text.x = element_text(size=9))
+
+taxon_plot_perc
+
+ggsave(filename = "figures/for_paper/taxa_disturbance_heatmap_percentage.png",height=8,width=20,dpi = 600,units = "cm")
+
 
 #####################################################################
 #2 - biases in the number of sites per taxonomic group###############
@@ -227,7 +265,9 @@ fact_table%>%
             min_taxa_count=min(taxa_count),
             max_taxa_count=max(taxa_count),
             n_sites=n(),
-            perc_over_5=length(taxa_count[taxa_count>5])/n_sites*100)
+            perc_over_5=length(taxa_count[taxa_count>5])/n_sites*100,
+            perc_over_10=length(taxa_count[taxa_count>10])/n_sites*100)%>%
+  glimpse()
 
 #get descriptive statistics for the number of size classes studied
 fact_table%>%
