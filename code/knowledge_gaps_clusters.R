@@ -2,7 +2,7 @@
 
 rm(list = ls())
 
-pacman::p_load(cowplot,tidyverse,treemap,ggdendro,taxize,ggtree,grid,lemon,nflplotR,RColorBrewer)
+pacman::p_load(cowplot,tidyverse,lemon,nflplotR,RColorBrewer)
 
 #load in data
 fact_table<-read.csv("data/extracted/fact_table_2024_01_16.csv")

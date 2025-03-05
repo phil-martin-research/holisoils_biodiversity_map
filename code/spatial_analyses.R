@@ -6,6 +6,7 @@
 #load packages
 pacman::p_load(sf,terra,stars,tools,lwgeom,doParallel,foreach,lubridate,plotly,gpkg,pbapply,doSNOW,exactextractr,ncdf4,beepr,progress)
 
+
 # Detect the number of cores
 num_cores <- detectCores() - 1
 
@@ -18,14 +19,8 @@ registerDoParallel(cl)
 #where there is some tree cover#####
 ####################################
 
-# Open raster on deciduous broadleaf
-decid_broadleaf <- raster("data/spatial_data/forest_cover/consensus_full_class_decid_broadleaf.tif")
-# Open raster on evergreen broadleaf
-evergreen_broadleaf <- raster("data/spatial_data/forest_cover/consensus_full_class_evergreen_broadleaf.tif")
-# Open raster on needleleaf
-needleleaf <- raster("data/spatial_data/forest_cover/consensus_full_class_needleleaf.tif")
 
-# Load raster data using `terra`
+# Load raster data on tree cover using `terra`
 decid_broadleaf <- rast("data/spatial_data/forest_cover/consensus_full_class_decid_broadleaf.tif")
 evergreen_broadleaf <- rast("data/spatial_data/forest_cover/consensus_full_class_evergreen_broadleaf.tif")
 needleleaf <- rast("data/spatial_data/forest_cover/consensus_full_class_needleleaf.tif")
@@ -323,7 +318,7 @@ writeRaster(masked_spei_reclass,filename = "data/spatial_data/spei/precipitation
 
 
 # Define files to process
-file_list <- list.files("data/spatial_data/fires/Phil_tests/Phil_tests/tiles_all", full.names = TRUE)
+file_list <- list.files("data/spatial_data/fires/Phil_tests/Phil_tests/test_data/tiles_test", full.names = TRUE)
 
 # Define forest cover raster to use for resampling
 tree_cover_resample_reclass <- rast("data/spatial_data/forest_cover/forest_cover_half_deg.tif")
@@ -410,6 +405,122 @@ mosaic_raster <- do.call(terra::mosaic, c(processed_rasters, list(fun = "max")))
 
 # Identify NA cells
 na_mask <- is.na(mosaic_raster)
+
+# Apply focal function to fill gaps (only to NA cells)
+focal_result <- focal(mosaic_raster, w = matrix(1, 3, 3), fun = max, na.policy = "only", na.rm = TRUE)
+
+
+# Combine the results: Replace NA cells in the original raster with focal results
+mosaic_raster_filled <- cover(mosaic_raster, terra::mask(focal_result, na_mask))
+
+# Plot to verify
+plot(mosaic_raster_filled, main = "Mosaic Raster with NA Gaps Filled")
+
+#this result is not right - the resolution seems to be off
+
+# Save the mosaic raster to disk
+writeRaster(mosaic_raster_filled, "data/spatial_data/fires/combined_mosaic_fire_data.tif", overwrite = TRUE)
+
+fire_mosaic<-rast("data/spatial_data/fires/combined_mosaic_fire_data.tif")
+
+plot(mosaic_raster_filled)
+
+
+
+###########################################
+#test for inti#############################
+###########################################
+
+# Define files to process
+file_list <- list.files("data/spatial_data/fires/Phil_tests/Phil_tests/test_data/tiles_test", full.names = TRUE)
+
+# Define forest cover raster to use for resampling
+tree_cover_resample_reclass <- rast("data/spatial_data/forest_cover/forest_cover_half_deg.tif")
+
+# Define a reclassification matrix
+# All values >2020 become 0, those between 2001 and 2020 become 1
+rclmat <- matrix(c(1, 20, 1,   # Values 1-20 become 1
+                   20.1, 23, NA), # Values 20.1-23 become 0
+                 ncol = 3, byrow = TRUE)
+
+# Function to reclassify, resample, and save a raster
+process_and_save_raster <- function(file_path, target_raster, reclass_matrix, output_folder) {
+  tryCatch({
+    # Load the raster
+    raster_data <- rast(file_path)
+    
+    # Reclassify raster values
+    reclassified_raster <- terra::classify(raster_data, reclass_matrix, include.lowest = TRUE)
+    
+    # Resample raster to match the target raster
+    resampled_raster <- terra::resample(reclassified_raster, target_raster, method = "max", threads = TRUE)
+    
+    #trim the fire data to remove NA data
+    trimmed_fires<-terra::trim(resampled_raster)
+    
+    #crop tree cover data so that it is the same extent as the fire data
+    cropped_tree_cover<-crop(tree_cover_resample_reclass,trimmed_fires)
+    
+    #set nan values to NA
+    cropped_tree_cover[is.nan(cropped_tree_cover)]<-NA
+    
+    #mask fire data with tree cover data
+    fire_tree_cover_mask<-terra::mask(trimmed_fires, cropped_tree_cover, threads = TRUE)
+    
+    # Define output file path
+    output_file <- file.path(output_folder, paste0(tools::file_path_sans_ext(basename(file_path)), "_processed.tif"))
+    
+    # Save the processed raster to the output folder
+    writeRaster(fire_tree_cover_mask, output_file, overwrite = TRUE)
+    
+    message(paste("Saved:", output_file))  # Inform user of saved file
+    return(fire_tree_cover_mask)  # Return the processed raster
+  }, error = function(e) {
+    message(paste("Error processing:", file_path, ":", e$message))
+    return(NULL)  # Return NULL if there's an error
+  })
+}
+
+# Create an output folder if it doesn't already exist
+output_folder <- "data/spatial_data/fires/Phil_tests/Phil_tests/processed_rasters"
+if (!dir.exists(output_folder)) {
+  dir.create(output_folder, recursive = TRUE)
+}
+
+# Set up a progress bar
+pb <- progress_bar$new(
+  format = "Processing [:bar] :percent in :elapsedfull",
+  total = length(file_list), clear = FALSE, width = 60
+)
+
+processed_rasters<-list()
+
+# Loop through files, process, save them, and update the progress bar
+for (i in seq_along(file_list)) {
+  processed_rasters[[i]] <- process_and_save_raster(file_list[i], tree_cover_resample_reclass, rclmat, output_folder)
+  pb$tick()  # Update progress bar
+  gc() #garbage collection
+}
+
+
+# Define files to process
+processed_list <- list.files("data/spatial_data/fires/Phil_tests/Phil_tests/processed_rasters", full.names = TRUE)
+
+# Preprocess rasters
+processed_rasters <- lapply(processed_list, function(file) {
+  raster_data <- rast(file)
+  reclassified_raster <- classify(raster_data, rclmat, include.lowest = TRUE)
+  aligned_raster <- resample(reclassified_raster, tree_cover_resample_reclass, method = "near", threads = TRUE)
+  return(aligned_raster)
+})
+
+# Create a mosaic while ignoring NA values
+mosaic_raster <- do.call(terra::mosaic, c(processed_rasters, list(fun = "max")))
+
+# Identify NA cells
+na_mask <- is.na(mosaic_raster)
+
+plot(mosaic_raster)
 
 # Apply focal function to fill gaps (only to NA cells)
 focal_result <- focal(mosaic_raster, w = matrix(1, 3, 3), fun = max, na.policy = "only", na.rm = TRUE)
