@@ -342,16 +342,16 @@ process_and_save_raster <- function(file_path, target_raster, reclass_matrix, ou
     resampled_raster <- terra::resample(reclassified_raster, target_raster, method = "max", threads = TRUE)
     
     #trim the fire data to remove NA data
-    trimmed_fires<-terra::trim(resampled_raster)
+    #trimmed_fires<-terra::trim(resampled_raster)
     
     #crop tree cover data so that it is the same extent as the fire data
-    cropped_tree_cover<-crop(tree_cover_resample_reclass,trimmed_fires)
+    cropped_tree_cover<-crop(tree_cover_resample_reclass,resampled_raster)
     
     #set nan values to NA
     cropped_tree_cover[is.nan(cropped_tree_cover)]<-NA
     
     #mask fire data with tree cover data
-    fire_tree_cover_mask<-terra::mask(trimmed_fires, cropped_tree_cover, threads = TRUE)
+    fire_tree_cover_mask<-terra::mask(resampled_raster, cropped_tree_cover, threads = TRUE)
     
     # Define output file path
     output_file <- file.path(output_folder, paste0(tools::file_path_sans_ext(basename(file_path)), "_processed.tif"))
@@ -360,7 +360,7 @@ process_and_save_raster <- function(file_path, target_raster, reclass_matrix, ou
     writeRaster(fire_tree_cover_mask, output_file, overwrite = TRUE)
     
     message(paste("Saved:", output_file))  # Inform user of saved file
-    return(fire_tree_cover_mask)  # Return the processed raster
+    return(resampled_raster)  # Return the processed raster
   }, error = function(e) {
     message(paste("Error processing:", file_path, ":", e$message))
     return(NULL)  # Return NULL if there's an error
@@ -432,7 +432,10 @@ plot(mosaic_raster_filled)
 ###########################################
 
 # Define files to process
-file_list <- list.files("data/spatial_data/fires/Phil_tests/Phil_tests/test_data/tiles_test", full.names = TRUE)
+file_list <- list.files("data/spatial_data/fires/from_inti_2/tiles_all_25000_overlap_2200/test/", full.names = TRUE)
+
+#select the first 21 files for testing
+file_list_test<-file_list[1:21]
 
 # Define forest cover raster to use for resampling
 tree_cover_resample_reclass <- rast("data/spatial_data/forest_cover/forest_cover_half_deg.tif")
@@ -455,26 +458,23 @@ process_and_save_raster <- function(file_path, target_raster, reclass_matrix, ou
     # Resample raster to match the target raster
     resampled_raster <- terra::resample(reclassified_raster, target_raster, method = "max", threads = TRUE)
     
-    #trim the fire data to remove NA data
-    trimmed_fires<-terra::trim(resampled_raster)
-    
     #crop tree cover data so that it is the same extent as the fire data
-    cropped_tree_cover<-crop(tree_cover_resample_reclass,trimmed_fires)
+    cropped_tree_cover<-crop(tree_cover_resample_reclass,resampled_raster)
     
     #set nan values to NA
     cropped_tree_cover[is.nan(cropped_tree_cover)]<-NA
     
     #mask fire data with tree cover data
-    fire_tree_cover_mask<-terra::mask(trimmed_fires, cropped_tree_cover, threads = TRUE)
+    fire_tree_cover_mask<-terra::mask(resampled_raster, cropped_tree_cover, threads = TRUE)
     
     # Define output file path
     output_file <- file.path(output_folder, paste0(tools::file_path_sans_ext(basename(file_path)), "_processed.tif"))
     
     # Save the processed raster to the output folder
-    writeRaster(fire_tree_cover_mask, output_file, overwrite = TRUE)
+    writeRaster(resampled_raster, output_file, overwrite = TRUE)
     
     message(paste("Saved:", output_file))  # Inform user of saved file
-    return(fire_tree_cover_mask)  # Return the processed raster
+    return(resampled_raster)  # Return the processed raster
   }, error = function(e) {
     message(paste("Error processing:", file_path, ":", e$message))
     return(NULL)  # Return NULL if there's an error
@@ -482,7 +482,7 @@ process_and_save_raster <- function(file_path, target_raster, reclass_matrix, ou
 }
 
 # Create an output folder if it doesn't already exist
-output_folder <- "data/spatial_data/fires/Phil_tests/Phil_tests/processed_rasters"
+output_folder <- "data/spatial_data/fires/processed_rasters"
 if (!dir.exists(output_folder)) {
   dir.create(output_folder, recursive = TRUE)
 }
@@ -496,23 +496,45 @@ pb <- progress_bar$new(
 processed_rasters<-list()
 
 # Loop through files, process, save them, and update the progress bar
-for (i in seq_along(file_list)) {
-  processed_rasters[[i]] <- process_and_save_raster(file_list[i], tree_cover_resample_reclass, rclmat, output_folder)
+for (i in seq_along(file_list_test)) {
+  processed_rasters[[i]] <- process_and_save_raster(file_list_test[i], tree_cover_resample_reclass, rclmat, output_folder)
   pb$tick()  # Update progress bar
   gc() #garbage collection
 }
 
 
 # Define files to process
-processed_list <- list.files("data/spatial_data/fires/Phil_tests/Phil_tests/processed_rasters", full.names = TRUE)
+processed_list <- list.files("data/spatial_data/fires/processed_rasters", full.names = TRUE)
 
 # Preprocess rasters
 processed_rasters <- lapply(processed_list, function(file) {
   raster_data <- rast(file)
+  
+  cropped_tree_cover<-crop(tree_cover_resample_reclass,raster_data)
+  #set nan values to NA
+  cropped_tree_cover[is.nan(cropped_tree_cover)]<-NA
+  
+  #mask fire data with tree cover data
+  fire_tree_cover_mask<-terra::mask(raster_data, cropped_tree_cover, threads = TRUE)
+  
   reclassified_raster <- classify(raster_data, rclmat, include.lowest = TRUE)
   aligned_raster <- resample(reclassified_raster, tree_cover_resample_reclass, method = "near", threads = TRUE)
   return(aligned_raster)
 })
+
+
+raster_data <- rast("data/spatial_data/fires/processed_rasters/SEA-AUS_fire_forest_loss_2001-23_annual_01_02_processed.tif")
+
+#crop tree cover data so that it is the same extent as the fire data
+cropped_tree_cover<-crop(tree_cover_resample_reclass,raster_data)
+#set nan values to NA
+cropped_tree_cover[is.nan(cropped_tree_cover)]<-NA
+
+#mask fire data with tree cover data
+fire_tree_cover_mask<-terra::mask(raster_data, cropped_tree_cover, threads = TRUE)
+
+reclassified_raster <- classify(raster_data, rclmat, include.lowest = TRUE)
+aligned_raster <- resample(reclassified_raster, tree_cover_resample_reclass, method = "near", threads = TRUE)
 
 # Create a mosaic while ignoring NA values
 mosaic_raster <- do.call(terra::mosaic, c(processed_rasters, list(fun = "max")))
