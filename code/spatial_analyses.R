@@ -317,7 +317,7 @@ writeRaster(masked_spei_reclass,filename = "data/spatial_data/spei/precipitation
 ############################################
 
 # Define files to process
-file_list <- list.files("data/spatial_data/fires/from_inti_2/tiles_all_25000_overlap_2200/test/", full.names = TRUE)
+file_list <- list.files("data/spatial_data/fires/from_inti_2/tiles_all_25000_overlap_2200/tiles_all_25000_overlap_2200/", full.names = TRUE)
 
 # Define forest cover raster to use for resampling
 tree_cover_resample_reclass <- rast("data/spatial_data/forest_cover/forest_cover_half_deg.tif")

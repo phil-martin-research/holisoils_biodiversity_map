@@ -135,7 +135,7 @@ biome_point_intersect<-st_intersection(Whittaker_biomes_sf,sites_sf)
 n_sites<-length(biome_point_intersect$biome_id)
 
 biome_count<-biome_point_intersect%>%
-  group_by(biome)%>%
+  group_by(biome,dist_type)%>%
   summarise(no_sites=length(ID))%>%
   arrange(desc(no_sites))%>%
   mutate(perc_sites=(no_sites/n_sites)*100)%>%
@@ -152,6 +152,8 @@ area(whittaker_biomes)
 
 #turn this into a dataframe
 whittaker_df<-data.frame(rasterToPoints(whittaker_biomes))
+
+head(whittaker_df)
 
 #count number of cells for each biome
 Whittaker_count<-whittaker_df%>%
@@ -170,6 +172,18 @@ Whittaker_count<-whittaker_df%>%
 #join study data to biome data
 biome_count%>%left_join(Whittaker_count,by = "biome")%>%
   mutate(studies_per_area=(no_sites/area)*1000000)
+
+#import raster data on different forest disturbances
+#import data on fire distributions
+fire_distribution<-raster("data/spatial_data/fires/combined_mosaic_fire_data.tif")
+#import data on wind damage
+wind_distribution<-raster("data/spatial_data/wind/wind_damage_forest_cover.tif")
+#import data on precipitation change
+precip_distribution<-raster("data/spatial_data/spei/precipitation_change_forest.tif")
+#import data on insect damage
+insect_distribution<-raster("data/spatial_data/insect_damage/insect_damage_forests_global.tif")
+#calculate the area of each biome affected by these different disturbances
+fire_area<-raster::extract(fire_distribution,Whittaker_biomes)
 
 
 ######################################################

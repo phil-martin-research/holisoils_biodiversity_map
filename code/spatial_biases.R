@@ -185,17 +185,17 @@ unique_no_pest<-unique_sites%>%filter(!dist_type=="Pest or pathogen")
 
 
 #import data on fire distributions
-fire_distribution<-raster("data/spatial_data/fires/fires_forests.tif")
+fire_distribution<-raster("data/spatial_data/fires/combined_mosaic_fire_data.tif")
 
 #convert this to a dataframe
 fire_spdf<-as(fire_distribution,"SpatialPixelsDataFrame")
 fire_df<-as.data.frame(fire_spdf)
-fire_df$dist_present<-ifelse(fire_df$fires_forests>0.05,1,NA)
+fire_df$dist_present<-ifelse(fire_df$AFR_fire_forest_loss_2001.23_annual_01_01==1,1,NA)
 #filter data so that there's only data where fires occurred
 fire_df_filter<-fire_df%>%filter(dist_present==1)
 fire_df_filter$dist_type<-"Fire"
 #remove first column
-fire_df_filter2<-subset(fire_df_filter,select=-fires_forests)
+fire_df_filter2<-subset(fire_df_filter,select=-AFR_fire_forest_loss_2001.23_annual_01_01)
 
 #import data on wind damage
 wind_distribution<-raster("data/spatial_data/wind/wind_damage_forest_cover.tif")
@@ -239,7 +239,9 @@ dist_combined<-rbind(fire_df_filter2,wind_df_filter2,precip_df_filter2,insect_df
 
 coast <- ne_coastline(scale = "small", returnclass = "sf")
 
-world_map <- map_data("world",fill=FALSE,plot=TRUE,interior=FALSE)
+?map_data
+
+world_map <- map_data("world")
 
 sites_dist_plot<-ggplot(dist_combined,aes(x=x,y=y,fill=dist_present))+
   geom_raster(fill="grey40")+
@@ -464,7 +466,6 @@ site_biome_plots_new<-plot_grid(sites_dist_plot,biome_plot_2,
                             rel_widths =c(2,1),
                             labels = c("(a)","(b)"),
                             nrow = 1)
-
 
 
 
