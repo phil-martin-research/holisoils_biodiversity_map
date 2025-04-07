@@ -1,7 +1,10 @@
 #script to assess the geographic biases of studies
 rm(list = ls())
 
-pacman::p_load(raster,sf,sp,rgdal,tidyverse,dismo,statip,cowplot,plotrix,plotbiomes,ggmagnify,rnaturalearth,nflplotR,ggnewscale,patchwork)
+pacman::p_load(raster,sf,sp,rgdal,tidyverse,dismo,statip,cowplot,plotrix,
+               plotbiomes,ggmagnify,rnaturalearth,nflplotR,ggnewscale,
+               patchwork,stars,geobgu,terra)
+
 
 #stop problems with spherical geometry
 sf::sf_use_s2(FALSE)
@@ -10,151 +13,9 @@ sf::sf_use_s2(FALSE)
 #"#ff615d","#72aedf",#f1e137",#a07aff"
 
 
-#####################################
-#1 - map and biome plot##############
-#####################################
-
-#load in location data
-sites<-read.csv("data/extracted/sites_2024_01_16.csv")
-
-#convert latitude and longitude to decimal degrees
-sites$lat_cal<-ifelse(is.na(sites$Lat_dec_deg),
-                      sites$Latitude_deg+(sites$Latitude_min/60)+(sites$Latitude_sec/3600),
-                      sites$Lat_dec_deg)
-sites$lon_cal<-ifelse(is.na(sites$Lon_dec_deg),
-                      sites$Longitude_deg+(sites$Longitude_min/60)+(sites$Longitude_sec/3600),
-                      sites$Lon_dec_deg)
-
-#assign disturbance type
-sites$dist_type<-ifelse(sites$fire==TRUE,"Fire",
-                        ifelse(sites$precip_inc==TRUE|sites$drought==TRUE,"Precipitation change",
-                               ifelse(sites$windthrow==TRUE,"Windthrow",
-                                      ifelse(sites$pathogen==TRUE|sites$insect_pest==TRUE,"Pest or pathogen","NA"))))
-
-#filter data to remove duplicate coordinates
-unique_sites<-sites%>%distinct(lat_cal,lon_cal,dist_type,.keep_all = TRUE)%>%
-  filter(!is.na(lat_cal))%>%
-  mutate(lat_1_deg=round(lat_cal/4)*4,lon_1_deg=round(lon_cal/4)*4)%>%
-  group_by(lat_1_deg,lon_1_deg,dist_type)%>%
-  summarise(no_sites=length(lat_1_deg),mean_lat=mean(lat_cal),mean_lon=mean(lon_cal))
-
-
-#make global map
-world_map <- map_data("world")
-site_map<-ggplot(world_map, aes(x = long, y = lat, group = group)) +
-  geom_polygon(fill="grey92",colour="grey60")+
-  theme_bw()+
-  geom_point(data=unique_sites,aes(size=no_sites,x=mean_lon,y=mean_lat,fill=dist_type,colour=dist_type),
-             group=NA,shape=21,alpha=0.6,stroke = 0.5)+
-  coord_equal(ylim = c(-80,80))+
-  scale_size_continuous("Number\nof sites",labels = c(1,3,6,9,11),breaks = c(1,3,6,9,11),range = c(1,4))+
-  theme(axis.title = element_text(colour="white"),
-        axis.text = element_text(colour="white"),
-        axis.ticks=element_blank(),
-        panel.grid.major = element_blank(), 
-        panel.grid.minor = element_blank(),
-        legend.position = "bottom",
-        legend.margin=margin(t=-30),
-        text = element_text(size = 10))+
-  scale_y_continuous(expand = expansion(0,5))+
-  scale_x_continuous(expand = expansion(0,0))+
-  scale_fill_manual("Disturbance\ntype",values = c("#ff615d","#f1e137","#3f76f2","#9a6cff"))+
-  scale_colour_manual("Disturbance\ntype",values = c("#ff615d","#f1e137","#3f76f2","#9a6cff"))+
-  guides(colour = guide_legend(override.aes = list(size=4)))+
-  geom_magnify(from=c(xmin=-10,xmax=25,ymin=35,ymax=70),
-               to=c(xmin=40,xmax=105,ymin=-80,ymax=-15))
-
-site_map
-
-#biome plot
-
-#turn coordinates into spatial points dataframe
-xy <-dplyr::select(sites,lon_cal,lat_cal)%>%filter(!is.na(lon_cal)&!is.na(lat_cal))
-
-sites_filtered<-sites%>%
-  filter(!is.na(lon_cal)&!is.na(lat_cal))
-
-spdf <- SpatialPointsDataFrame(coords = xy, data = sites_filtered,
-                               proj4string = CRS("+proj=longlat +datum=WGS84 +ellps=WGS84 +towgs84=0,0,0"))
-
-# ===== Prepare raster stack
-# Read temperature and precipitation as raster stack.
-# Low resolution raster datasets come with 'plotbiomes' package.
-path <- system.file("extdata", "temp_pp.tif", package = "plotbiomes")
-temp_pp <- raster::stack(path)
-names(temp_pp) <- c("temperature", "precipitation")
-
-# ===== Extract from raster stack
-# Extract temperature and precipitation values from the raster datasets
-extractions <- raster::extract(temp_pp, spdf, df = TRUE)
-# Adjust temperature values to normal scale because WorldClim temperature data
-# has a scale factor of 10 (integer storage for saving space).
-extractions$temperature <- extractions$temperature/10
-
-#merge extractions with disturbance type
-extractions$dist_type<-sites_filtered$dist_type
-
-#create binned data on precipitation and temperature so that we can count the
-#number of studies in a particular range
-#1 degree and 10 mm at the moment
-extractions_summary<-extractions%>%
-  mutate(temperature_round=round(temperature,0),precip_round=round(precipitation,-1))%>%
-  group_by(temperature_round,precip_round,dist_type)%>%
-  summarise(no_sites=length(temperature_round))
-
-
-#plot biome plot
-biome_plot <- ggplot() +
-  # add biome polygons
-  geom_polygon(data = Whittaker_biomes,
-               aes(x    = temp_c,
-                   y    = precp_cm*10,
-                   fill = biome),
-               # adjust polygon borders
-               size   = 1,
-               colour="black",
-               linewidth=0.2)+
-  # fill the polygons with predefined colors
-  scale_fill_manual(name   = "Whittaker biomes",
-                    breaks = names(Ricklefs_colors),
-                    labels = names(Ricklefs_colors),
-                    values = Ricklefs_colors)
-  #add site data
-biome_plot_2<-biome_plot+geom_point(data = extractions_summary%>%
-                                      arrange(-no_sites), 
-             aes(x = temperature_round, 
-                 y = precip_round,
-                 colour=dist_type,
-                 size=no_sites), 
-             shape  = 16,
-             alpha  = 0.8)+
-  ylab("Mean annual precipitation (mm)")+
-  xlab("Mean annual temperature (°C)")+
-  theme_bw()+
-  theme(text = element_text(size = 10),
-        axis.text = element_text(size=10))+
-  scale_y_continuous(expand = expansion(0,0))+
-  scale_x_continuous(expand = expansion(0,0))+
-  scale_colour_manual(values = c("#ff615d","#f1e137","#3f76f2","#9a6cff"))+
-  scale_size_continuous("Number\nof sites",labels = c(1,3,6,9,11),breaks = c(1,3,6,9,11),range = c(1,4))+
-  guides(colour="none",size="none")
-
-
-site_biome_plots<-plot_grid(NULL,site_map,NULL,biome_plot_2,
-          align = "hv",
-          axis = "l",
-          rel_heights=c(-0.2,1.6,-0.3,1),
-          labels = c("(a)","(a)","","(b)"),
-          nrow = 4,ncol = 1)
-
-ggpreview(site_biome_plots,width = 20,height = 20,units = "cm",dpi=300)
-
-ggsave("figures/for_paper/map_biomes.png",width = 20,height = 20,units = "cm",dpi=300)
-
-##############################################################
-#2 - test to combine sites and raster data for disturbances###
-##############################################################
-
+###############################################################
+#1 - Figure combining sites and raster data for disturbances###
+###############################################################
 
 #load in location data
 sites<-read.csv("data/extracted/sites_2024_01_16.csv")
@@ -238,8 +99,6 @@ dist_combined<-rbind(fire_df_filter2,wind_df_filter2,precip_df_filter2,insect_df
 
 
 coast <- ne_coastline(scale = "small", returnclass = "sf")
-
-?map_data
 
 world_map <- map_data("world")
 
@@ -475,3 +334,76 @@ site_biome_plots_new_patchwork<-plot_spacer()+sites_dist_plot+plot_spacer()+clim
 ggpreview(site_biome_plots_new_patchwork,width = 20,height = 20,units = "cm",dpi=300)
 
 ggsave("figures/for_paper/map_biome_plot.png",site_biome_plots_new_patchwork,width = 20,height = 20,units = "cm",dpi=300)
+
+
+
+################################################
+#2 - new version of plot combining maps with####
+# a bar plot showing the number of studies #####
+# per million mk2 of disturbed forest for each #
+# biome #########################################
+
+#load in ecoregions data
+ecoregions<-st_read("data/spatial_data/ecoregions/Ecoregions2017.shp")
+
+#filter to only include forest biomes
+forest_ecoregions<-ecoregions%>%
+  filter(BIOME_NAME=="Tropical & Subtropical Moist Broadleaf Forests"|
+           BIOME_NAME=="Mediterranean Forests, Woodlands & Scrub"|
+           BIOME_NAME=="Temperate Grasslands, Savannas & Shrublands"|
+           BIOME_NAME=="Boreal Forests/Taiga"|
+           BIOME_NAME=="Temperate Conifer Forests"|
+           BIOME_NAME=="Temperate Broadleaf & Mixed Forests"|
+           BIOME_NAME=="Tropical & Subtropical Grasslands, Savannas & Shrublands"|
+           BIOME_NAME=="Tropical & Subtropical Dry Broadleaf Forests"|
+           BIOME_NAME=="Tropical & Subtropical Coniferous Forests")
+
+#load in disturbance data
+# Load disturbance rasters
+disturbance_rasters <- list(
+  fire = rast("data/spatial_data/fires/combined_mosaic_fire_data.tif"),
+  wind = rast("data/spatial_data/wind/wind_damage_forest_cover.tif"),
+  precip = rast("data/spatial_data/spei/precipitation_change_forest.tif"),
+  insect = rast("data/spatial_data/insect_damage/insect_damage_forests_global.tif")
+)
+
+# Ensure forest_ecoregions is in the same CRS as rasters
+reference_crs <- crs(disturbance_rasters$fire)
+forest_ecoregions <- st_transform(forest_ecoregions, reference_crs)
+
+
+
+#import data on fire distributions
+fire_distribution<-rast("data/spatial_data/fires/combined_mosaic_fire_data.tif")
+#import data on wind damage
+wind_distribution<-read_stars("data/spatial_data/wind/wind_damage_forest_cover.tif")
+#import data on precipitation change
+precip_distribution<-read_stars("data/spatial_data/spei/precipitation_change_forest.tif")
+#import data on insect damage
+insect_distribution<-read_stars("data/spatial_data/insect_damage/insect_damage_forests_global.tif")
+
+
+unique(ecoregions$BIOME_NAME)
+
+# Ensure CRS match
+if (!st_crs(forest_ecoregions) == crs(fire_distribution)) {
+  forest_ecoregions <- st_transform(forest_ecoregions, crs(fire_distribution))
+}
+
+# Convert sf to SpatVector
+forest_ecoregions_vect <- vect(forest_ecoregions)
+
+# Extract and summarise raster values by polygon
+fire_extracted <- terra::extract(fire_distribution, forest_ecoregions_vect, fun = sum, na.rm = TRUE)
+
+
+#extract the data on fires for each of the forest biomes
+forest_ecoregions%>%
+  group_by(BIOME_NAME)%>%
+  summarise(sum_pixels=raster_extract(fire_distribution,forest_ecoregions,fun=sum,na.rm=TRUE))
+
+
+plot(fire_distribution)
+plot(fire_distribution)
+plot(forest_ecoregions)
+st_intersection(fire_distribution,forest_ecoregions)

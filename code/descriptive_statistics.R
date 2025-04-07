@@ -3,7 +3,7 @@ rm(list = ls())
 
 #load packages
 
-pacman::p_load(tidyverse,cowplot,ggbiome,raster,sf,sp,rgdal,plotbiomes,raster,sfheaders,mapview,plotrix,ggbeeswarm,scales)
+pacman::p_load(tidyverse,cowplot,ggbiome,raster,sf,sp,rgdal,plotbiomes,raster,sfheaders,mapview,plotrix,ggbeeswarm,scales,terra)
 
 
 #load data
@@ -12,7 +12,7 @@ sites<-read.csv("data/extracted/sites_2024_03_27.csv")
 fact_table<-read.csv("data/extracted/fact_table_2024_01_16.csv")
 
 #############################################################
-#0 - clean data##############################################
+#0 - Clean data##############################################
 #############################################################
 
 fact_table<-fact_table%>%mutate(disturbance_type=fct_recode(
@@ -29,7 +29,7 @@ fact_table<-fact_table%>%mutate(disturbance_type=fct_recode(
 
 
 ##############################################################
-#1 - statistics on countries##################################
+# 1 - Statistics on countries##################################
 ##############################################################
 
 sites%>%
@@ -67,124 +67,114 @@ sites%>%
 
 
 ####################################################
-#2 - statistics on biomes###########################
+# 2 - Statistics on biomes###########################
 ####################################################
-
-#convert latitude and longitude to decimal degrees
-sites$lat_cal<-ifelse(is.na(sites$Lat_dec_deg),
-                      sites$Latitude_deg+(sites$Latitude_min/60)+(sites$Latitude_sec/3600),
-                      sites$Lat_dec_deg)
-sites$lon_cal<-ifelse(is.na(sites$Lon_dec_deg),
-                      sites$Longitude_deg+(sites$Longitude_min/60)+(sites$Longitude_sec/3600),
-                      sites$Lon_dec_deg)
-
-#assign disturbance type
-sites$dist_type<-ifelse(sites$fire==TRUE,"Fire",
-                        ifelse(sites$precip_inc==TRUE|sites$drought==TRUE,"Precipitation change",
-                               ifelse(sites$windthrow==TRUE,"Windthrow",
-                                      ifelse(sites$pathogen==TRUE|sites$insect_pest==TRUE,"Pest or pathogen","NA"))))
-
-
-#turn coordinates into spatial points dataframe
-xy <-dplyr::select(sites,lon_cal,lat_cal)%>%filter(!is.na(lon_cal)&!is.na(lat_cal))
-
-sites_filtered<-sites%>%
-  filter(!is.na(lon_cal)&!is.na(lat_cal))
-
-spdf <- SpatialPointsDataFrame(coords = xy, data = sites_filtered,
-                               proj4string = CRS("+proj=longlat +datum=WGS84 +ellps=WGS84 +towgs84=0,0,0"))
-
-
-# ===== Prepare raster stack
-# Read temperature and precipitation as raster stack.
-# Low resolution raster datasets come with 'plotbiomes' package.
-path <- system.file("extdata", "temp_pp.tif", package = "plotbiomes")
-temp_pp <- raster::stack(path)
-names(temp_pp) <- c("temperature", "precipitation")
-
-# ===== Extract from raster stack
-# Extract temperature and precipitation values from the raster datasets
-extractions <- raster::extract(temp_pp, spdf, df = TRUE)
-# Adjust temperature values to normal scale because WorldClim temperature data
-# has a scale factor of 10 (integer storage for saving space).
-extractions$temperature <- extractions$temperature/10
-extractions$precipitation <- extractions$precipitation/10
-
-#merge extractions with disturbance type
-extractions$dist_type<-sites_filtered$dist_type
-
-#extractions filtered
-extractions_filtered<-extractions%>%filter(!is.na(temperature)&!is.na(precipitation))
-
-#turn extracted data into spatialpointsdataframe
-temp_precip<-dplyr::select(extractions_filtered,temperature,precipitation)%>%
-  filter(!is.na(temperature)&!is.na(precipitation))
-
-spdf_temp_precip<-SpatialPointsDataFrame(coords = temp_precip, data = extractions_filtered)
-
-plot(spdf_temp_precip)
-
-#convert whittaker biome data to sf
-Whittaker_biomes_sf<-st_as_sf(Whittaker_biomes_poly)
-#convert sites to sf
-sites_sf<-st_as_sf(spdf_temp_precip)
-
-#extract data from polygons
-biome_point_intersect<-st_intersection(Whittaker_biomes_sf,sites_sf)
-
-n_sites<-length(biome_point_intersect$biome_id)
-
-biome_count<-biome_point_intersect%>%
-  group_by(biome,dist_type)%>%
-  summarise(no_sites=length(ID))%>%
-  arrange(desc(no_sites))%>%
-  mutate(perc_sites=(no_sites/n_sites)*100)%>%
-  st_drop_geometry()
-
-
-#calculate the number of studies per area of biome
-
-biomes<-stack("data/spatial_data/Biome_Inventory_RasterStack.tif")
-
-whittaker_biomes<-biomes@layers[[30]]
-
-area(whittaker_biomes)
-
-#turn this into a dataframe
-whittaker_df<-data.frame(rasterToPoints(whittaker_biomes))
-
-head(whittaker_df)
-
-#count number of cells for each biome
-Whittaker_count<-whittaker_df%>%
-  filter(Biome_Inventory_layer_30=="1"|Biome_Inventory_layer_30=="2"|Biome_Inventory_layer_30=="4"|
-           Biome_Inventory_layer_30=="5"|Biome_Inventory_layer_30=="7"|Biome_Inventory_layer_30=="8"|
-           Biome_Inventory_layer_30=="10")%>%
-  mutate(biome=if_else(Biome_Inventory_layer_30=="1","Tropical rain forest",
-                            if_else(Biome_Inventory_layer_30=="2"|Biome_Inventory_layer_30=="4","Tropical seasonal forest/savanna",
-                                    if_else(Biome_Inventory_layer_30=="5"|Biome_Inventory_layer_30=="7","Woodland/shrubland",
-                                            if_else(Biome_Inventory_layer_30=="8","Temperate seasonal forest",
-                                                    if_else(Biome_Inventory_layer_30=="10","Boreal forest",NA))))))%>%
-  group_by(biome)%>%
-  summarise(cell_count=length(x),
-            area=cell_count*100)
-
-#join study data to biome data
-biome_count%>%left_join(Whittaker_count,by = "biome")%>%
-  mutate(studies_per_area=(no_sites/area)*1000000)
 
 #import raster data on different forest disturbances
 #import data on fire distributions
-fire_distribution<-raster("data/spatial_data/fires/combined_mosaic_fire_data.tif")
+fire_distribution<-rast("data/spatial_data/fires/combined_mosaic_fire_data.tif")
 #import data on wind damage
-wind_distribution<-raster("data/spatial_data/wind/wind_damage_forest_cover.tif")
+wind_distribution<-rast("data/spatial_data/wind/wind_damage_forest_cover.tif")
 #import data on precipitation change
-precip_distribution<-raster("data/spatial_data/spei/precipitation_change_forest.tif")
+precip_distribution<-rast("data/spatial_data/spei/precipitation_change_forest.tif")
 #import data on insect damage
-insect_distribution<-raster("data/spatial_data/insect_damage/insect_damage_forests_global.tif")
-#calculate the area of each biome affected by these different disturbances
-fire_area<-raster::extract(fire_distribution,Whittaker_biomes)
+insect_distribution<-rast("data/spatial_data/insect_damage/insect_damage_forests_global.tif")
 
+# Convert latitude and longitude to decimal degrees if needed
+sites$lat_cal <- ifelse(is.na(sites$Lat_dec_deg),
+                        sites$Latitude_deg + (sites$Latitude_min / 60) + (sites$Latitude_sec / 3600),
+                        sites$Lat_dec_deg)
+
+sites$lon_cal <- ifelse(is.na(sites$Lon_dec_deg),
+                        sites$Longitude_deg + (sites$Longitude_min / 60) + (sites$Longitude_sec / 3600),
+                        sites$Lon_dec_deg)
+
+# Filter sites with valid coordinates
+sites_filtered <- sites %>% filter(!is.na(lon_cal) & !is.na(lat_cal))
+
+# Assign disturbance type to sites
+sites_filtered$dist_type <- case_when(
+  sites_filtered$fire == TRUE ~ "Fire",
+  sites_filtered$precip_inc == TRUE | sites_filtered$drought == TRUE ~ "Precipitation change",
+  sites_filtered$windthrow == TRUE ~ "Windthrow",
+  sites_filtered$pathogen == TRUE | sites_filtered$insect_pest == TRUE ~ "Pest or pathogen",
+  TRUE ~ "NA"
+)
+
+#load spatial data for biomes
+biomes <- stack("data/spatial_data/Biome_Inventory_RasterStack.tif")
+whittaker_biomes <- biomes@layers[[30]]
+#convert to SpatRaster
+whittaker_biomes <- terra::rast(whittaker_biomes)
+
+# Biome classifications
+biome_labels <- tibble(
+  biome_id = c(1, 2, 4, 5, 7, 8, 10),
+  biome_name = c("Tropical rain forest",
+                 "Tropical seasonal forest/savanna", "Tropical seasonal forest/savanna",
+                 "Woodland/shrubland", "Woodland/shrubland",
+                 "Temperate forest", "Boreal forest")
+)
+
+
+##########################################################
+# Disturbance area calculations###########################
+##########################################################
+
+# List of disturbances and corresponding raster layers
+disturbances <- list(
+  "Fire" = fire_distribution,
+  "Windthrow" = wind_distribution,
+  "`Precipitation change`" = precip_distribution,
+  "`Pest or pathogen`" = insect_distribution
+)
+
+# Process disturbance data function
+process_disturbance <- function(disturbance_name, disturbance_raster) {
+  # Resample and project disturbance raster
+  
+  disturbance_raster <-disturbances[["Fire"]]
+  
+  #set CRS as the same for disturbance and biome data
+  disturbance_raster_crs<-terra::project(disturbance_raster,whittaker_biomes)
+
+  #then the extent and resolution
+  disturbance_raster_resample<-terra::resample(disturbance_raster_crs,whittaker_biomes)
+  
+  #Mask fire raster to keep only disturbed areas (fire pixels == 1)
+  disturbed_only <- disturbance_raster_resample == 1
+  
+  disturbance_raster <- terra::resample(disturbance_raster, whittaker_biomes)
+  
+  plot(disturbance_raster)
+  
+  # Extract biome data for affected pixels (where disturbance_raster == 1)
+  affected_cells <- which(values(disturbance_raster) == 1, arr.ind = TRUE)
+  if (length(affected_cells) == 0) {
+    return(tibble(biome_name = character(), area_km2 = numeric(), study_site_count = numeric(), study_site_density = numeric(), disturbance = character()))
+  }
+  
+  # Get biome values for affected pixels
+  disturbance_biomes <- terra::extract(whittaker_biomes, affected_cells)
+  
+  # Count affected pixels per biome
+  biome_counts <- disturbance_biomes %>%
+    filter(!is.na(biome_id)) %>%
+    count(biome_id, name = "cell_count") %>%
+    mutate(area_km2 = cell_count * 100) %>%
+    left_join(biome_labels, by = "biome_id") %>%
+    select(biome_name, area_km2)
+  
+  return(biome_counts)
+}
+
+# Process each disturbance
+disturbance_results <- lapply(names(disturbances), function(name) {
+  process_disturbance(name, disturbances[[name]])
+})
+
+
+?readAll
 
 ######################################################
 #3 - disturbance types################################
