@@ -3,7 +3,7 @@ rm(list = ls())
 
 pacman::p_load(raster,sf,sp,rgdal,tidyverse,dismo,statip,cowplot,plotrix,
                plotbiomes,ggmagnify,rnaturalearth,nflplotR,ggnewscale,
-               patchwork,stars,geobgu,terra)
+               patchwork,stars,geobgu,terra,lemon)
 
 
 #stop problems with spherical geometry
@@ -371,39 +371,151 @@ disturbance_rasters <- list(
 reference_crs <- crs(disturbance_rasters$fire)
 forest_ecoregions <- st_transform(forest_ecoregions, reference_crs)
 
-
-
-#import data on fire distributions
-fire_distribution<-rast("data/spatial_data/fires/combined_mosaic_fire_data.tif")
-#import data on wind damage
-wind_distribution<-read_stars("data/spatial_data/wind/wind_damage_forest_cover.tif")
-#import data on precipitation change
-precip_distribution<-read_stars("data/spatial_data/spei/precipitation_change_forest.tif")
-#import data on insect damage
-insect_distribution<-read_stars("data/spatial_data/insect_damage/insect_damage_forests_global.tif")
-
-
-unique(ecoregions$BIOME_NAME)
-
-# Ensure CRS match
-if (!st_crs(forest_ecoregions) == crs(fire_distribution)) {
-  forest_ecoregions <- st_transform(forest_ecoregions, crs(fire_distribution))
-}
-
 # Convert sf to SpatVector
 forest_ecoregions_vect <- vect(forest_ecoregions)
 
-# Extract and summarise raster values by polygon
-fire_extracted <- terra::extract(fire_distribution, forest_ecoregions_vect, fun = sum, na.rm = TRUE)
+# Function to extract raster data for each disturbance
+extract_disturbance <- function(raster_layer, name, polygons) {
+  message("Processing: ", name)
+  
+  # Reproject raster if needed
+  if (!identical(crs(raster_layer), crs(polygons))) {
+    raster_layer <- project(raster_layer, crs(polygons))
+  }
+  
+  # Extract and summarise
+  extracted <- terra::extract(raster_layer, polygons, fun = sum, na.rm = TRUE)
+  
+  result <- cbind(
+    as.data.frame(polygons)[, c("ECO_NAME", "BIOME_NAME")],
+    disturbance = name,
+    value = extracted[, 2]
+  )
+  
+  return(result)
+}
+
+# Apply extraction to all disturbance rasters
+all_extracted <- imap_dfr(disturbance_rasters, extract_disturbance, polygons = forest_ecoregions_vect)
+
+# View result
+head(all_extracted)
+
+#calculate the area of each biome affected by the different disturbances
+disturbance_summary<-all_extracted%>%
+  group_by(BIOME_NAME,disturbance)%>%
+  #convert area to km2 based on grid of 0.5 degrees having area of ~3025 km2
+  summarise(total_area=sum(value*3025,na.rm=TRUE))%>%
+  print(n=Inf)
+
+#change disturbance names to be more consistent
+disturbance_summary$disturbance <- recode(disturbance_summary$disturbance,
+                                          "fire"   = "Fire",
+                                          "precip" = "Precipitation change",
+                                          "wind"   = "Windthrow",
+                                          "insect" = "Pest or pathogen",
+                                          .default = "NA"
+)
+
+#now calculate the number of studies in each biome
+#load in location data
+sites<-read.csv("data/extracted/sites_2024_01_16.csv")
+#convert latitude and longitude to decimal degrees
+sites$lat_cal<-ifelse(is.na(sites$Lat_dec_deg),
+                      sites$Latitude_deg+(sites$Latitude_min/60)+(sites$Latitude_sec/3600),
+                      sites$Lat_dec_deg)
+sites$lon_cal<-ifelse(is.na(sites$Lon_dec_deg),
+                      sites$Longitude_deg+(sites$Longitude_min/60)+(sites$Longitude_sec/3600),
+                      sites$Lon_dec_deg)
+
+#assign disturbance type
+sites$disturbance<-ifelse(sites$fire==TRUE,"Fire",
+                        ifelse(sites$precip_inc==TRUE|sites$drought==TRUE,"Precipitation change",
+                               ifelse(sites$windthrow==TRUE,"Windthrow",
+                                      ifelse(sites$pathogen==TRUE|sites$insect_pest==TRUE,"Pest or pathogen","NA"))))
+#use a loop to calculate the number of studies in each biome
+
+#create list of different disturbances to loop over
+dist_types<-unique(sites$disturbance)
+
+# Prepare  sites as sf object
+sites_sf <- sites %>%
+  filter(!is.na(lon_cal), !is.na(lat_cal)) %>%
+  st_as_sf(coords = c("lon_cal", "lat_cal"), crs = 4326)
+
+# Spatial join to assign each site to its biome
+sites_with_biome <- st_join(sites_sf, forest_ecoregions[, c("ECO_NAME", "BIOME_NAME")])
+
+# Group and summarise: count of sites per biome per disturbance
+biome_summary <- sites_with_biome %>%
+  st_drop_geometry() %>%  # drop geometry for faster ops
+  filter(disturbance != "NA", !is.na(BIOME_NAME)) %>%
+  group_by(BIOME_NAME, disturbance) %>%
+  summarise(n_sites = n(), .groups = "drop") %>%
+  arrange(desc(n_sites))
+
+# View all results
+print(biome_summary, n = Inf)
+
+#join this to data on area affected by disturbance
+
+biome_summary_joined<-biome_summary%>%
+  full_join(disturbance_summary,by = c("BIOME_NAME","disturbance"))%>%
+            group_by(BIOME_NAME,disturbance)%>%
+  mutate(area_mk2=total_area/1000000,
+         area_mk2=ifelse(is.na(area_mk2),0,area_mk2),
+         sites_per_mk2=n_sites/area_mk2,
+         sites_per_mk2=if_else(is.na(sites_per_mk2),0,sites_per_mk2))%>%
+  #add labels for shorter biome names
+  mutate(biome_label=recode(BIOME_NAME,
+                           "Tropical & Subtropical Moist Broadleaf Forests"="Tropical moist forest",
+                           "Mediterranean Forests, Woodlands & Scrub"="Mediterranean forest",
+                           "Temperate Grasslands, Savannas & Shrublands"="Temperate savanna/shrubland",
+                           "Boreal Forests/Taiga"="Boreal forest",
+                           "Temperate Broadleaf & Mixed Forests"="Temperate broadleaf forest",
+                           "Temperate Conifer Forests"="Temperate coniferous forest",
+                           "Tropical & Subtropical Grasslands, Savannas & Shrublands"="Tropical savanna/shrubland",
+                           "Tropical & Subtropical Dry Broadleaf Forests"="Tropical dry forest",
+                           "Tropical & Subtropical Coniferous Forests"="Tropical coniferous forest"))%>%
+  #reorder labels for biomes in order of latitude from north to south
+  mutate(biome_label=factor(biome_label,levels=rev(c("Boreal forest",
+                                                 "Temperate coniferous forest",
+                                                  "Temperate broadleaf forest",
+                                                  "Temperate savanna/shrubland",
+                                                  "Mediterranean forest",
+                                                  "Tropical dry forest",
+                                                  "Tropical moist forest",
+                                                  "Tropical coniferous forest",
+                                                  "Tropical savanna/shrubland"))))%>%
+  #filter to remove biomes where area affected is 0
+  filter(area_mk2>0)
+
+biome_summary_joined%>%
+  print(n=Inf)
+
+#plot these results as a bar plot
+biome_bar_plot<-ggplot(biome_summary_joined,aes(y=biome_label,x=sites_per_mk2,fill=disturbance))+
+  geom_bar(stat="identity",position = "dodge")+
+  theme_bw()+
+  xlab("Number of studies per million km2\n of forest affected by distubance")+
+  ylab("Biome")+
+  scale_fill_manual(values = c("#ff615d","#ffac1e","#3f76f2","#9a6cff"))+
+  theme_cowplot()+
+  theme(axis.text.x = element_text(angle = 45,hjust = 1),
+        text = element_text(size = 8),
+        axis.text = element_text(size=8),
+        legend.position = "none")+
+  scale_x_continuous(expand = expansion(0,0))+
+  guides(fill = guide_legend(ncol=3,bycol=TRUE))+
+  facet_rep_wrap(~disturbance,ncol=1,scales="free_y",
+                 repeat.tick.labels = TRUE)
 
 
-#extract the data on fires for each of the forest biomes
-forest_ecoregions%>%
-  group_by(BIOME_NAME)%>%
-  summarise(sum_pixels=raster_extract(fire_distribution,forest_ecoregions,fun=sum,na.rm=TRUE))
+#combine with map to make one plot
+site_biome_plots_new_patchwork<-plot_spacer()+sites_dist_plot+plot_spacer()+biome_bar_plot+
+  plot_layout(widths=c(-0.9,3.5,-0.6,1))
+ggpreview(site_biome_plots_new_patchwork,width = 20,height = 20,units = "cm",dpi=300)
+
+ggsave("figures/for_paper/map_bar_plot.png",site_biome_plots_new_patchwork,width = 20,height = 20,units = "cm",dpi=300)
 
 
-plot(fire_distribution)
-plot(fire_distribution)
-plot(forest_ecoregions)
-st_intersection(fire_distribution,forest_ecoregions)
