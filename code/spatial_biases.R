@@ -3,7 +3,7 @@ rm(list = ls())
 
 pacman::p_load(raster,sf,sp,rgdal,tidyverse,dismo,statip,cowplot,plotrix,
                plotbiomes,ggmagnify,rnaturalearth,nflplotR,ggnewscale,
-               patchwork,stars,geobgu,terra,lemon)
+               patchwork,stars,geobgu,terra,lemon,ggforce)
 
 
 #stop problems with spherical geometry
@@ -104,15 +104,14 @@ world_map <- map_data("world")
 
 sites_dist_plot<-ggplot(dist_combined,aes(x=x,y=y,fill=dist_present))+
   geom_raster(fill="grey40")+
-  facet_wrap(~dist_type,ncol=1)+
   geom_polygon(data=world_map, aes(x = long, y = lat, group = group),fill=NA,colour="grey60",linewidth=0.2)+
   geom_point(data=unique_sites,aes(size=no_sites,x=mean_lon,y=mean_lat,fill=dist_type),
              group=NA,shape=21,alpha=0.3,stroke =0.5,inherit.aes = FALSE)+
   theme_bw()+
-  coord_equal(ylim = c(-65,80))+
+  coord_equal(ylim = c(-60,80))+
   scale_size_continuous("Number\nof sites",labels = c(1,3,6,9,11),breaks = c(1,3,6,9,11),range = c(1,4))+
-  theme(axis.title = element_text(colour="white"),
-        axis.text = element_text(colour="white"),
+  theme(axis.title = element_blank(),
+        axis.text = element_blank(),
         axis.ticks=element_blank(),
         panel.grid.major = element_blank(), 
         panel.grid.minor = element_blank(),
@@ -123,8 +122,26 @@ sites_dist_plot<-ggplot(dist_combined,aes(x=x,y=y,fill=dist_present))+
   scale_x_continuous(expand = expansion(0,0))+
   scale_fill_manual("Disturbance\ntype",values = c("#ff615d","#ffac1e","#3f76f2","#9a6cff"))+
   guides(fill = "none")+
-  theme(plot.margin = unit(c(0,0,0,0), "cm"))+
+  theme(plot.margin = unit(c(0, 0, 0, 1), "cm"))+
   theme(legend.position = "none")
+
+#make one plot for fire
+sites_dist_plot_fire<-sites_dist_plot+
+  facet_wrap_paginate(~dist_type,ncol=1,nrow=1,
+                      page=1)
+
+#make one plot for pests and pathogens
+sites_dist_plot_pest<-sites_dist_plot+
+  facet_wrap_paginate(~dist_type,ncol=1,nrow=1,
+                      page=2)
+#make one plot for precipitation change
+sites_dist_plot_precipitation<-sites_dist_plot+
+  facet_wrap_paginate(~dist_type,ncol=1,nrow=1,
+                      page=3)
+#make one plot for windthrow
+sites_dist_plot_wind<-sites_dist_plot+
+  facet_wrap_paginate(~dist_type,ncol=1,nrow=1,
+                      page=4)
 
 #3 - Test to produce facetted biome plot for each disturbance
 
@@ -493,29 +510,81 @@ biome_summary_joined<-biome_summary%>%
 biome_summary_joined%>%
   print(n=Inf)
 
+#save the biome summary data as a csv
+write.csv(biome_summary_joined,"data/biome_disturbance_summary.csv",row.names = FALSE)
+
 #plot these results as a bar plot
 biome_bar_plot<-ggplot(biome_summary_joined,aes(y=biome_label,x=sites_per_mk2,fill=disturbance))+
   geom_bar(stat="identity",position = "dodge")+
   theme_bw()+
-  xlab("Number of studies per million km2\n of forest affected by distubance")+
+  xlab(expression(atop("No. of studies per million km²\nof disturbed forest")))+
   ylab("Biome")+
   scale_fill_manual(values = c("#ff615d","#ffac1e","#3f76f2","#9a6cff"))+
-  theme_cowplot()+
-  theme(axis.text.x = element_text(angle = 45,hjust = 1),
-        text = element_text(size = 8),
+  theme_bw()+
+  theme(text = element_text(size = 10),
         axis.text = element_text(size=8),
-        legend.position = "none")+
+        legend.position = "none",
+        axis.title.x = element_text(margin=margin(t=10)),
+        plot.margin = unit(c(0.01, 0.01, 0.01, 0.1), "cm"),
+        panel.grid.major = element_blank(), 
+        panel.grid.minor = element_blank())+
   scale_x_continuous(expand = expansion(0,0))+
-  guides(fill = guide_legend(ncol=3,bycol=TRUE))+
-  facet_rep_wrap(~disturbance,ncol=1,scales="free_y",
-                 repeat.tick.labels = TRUE)
+  guides(fill = guide_legend(ncol=3,bycol=TRUE))
+
+
+
+#first for fire
+biome_bar_plot_fire<-biome_bar_plot+
+  facet_wrap_paginate(~disturbance,ncol=1,nrow=1,
+                      page=1,scales = "free_y")
+
+#then pests and pathogens
+biome_bar_plot_pest<-biome_bar_plot+
+  facet_wrap_paginate(~disturbance,ncol=1,nrow=1,
+                      page=2,scales = "free_y")
+
+#then precipitation change
+biome_bar_plot_precipitation<-biome_bar_plot+
+  facet_wrap_paginate(~disturbance,ncol=1,nrow=1,
+                      page=3,scales = "free_y")
+
+#then windthrow
+biome_bar_plot_wind<-biome_bar_plot+
+  facet_wrap_paginate(~disturbance,ncol=1,nrow=1,
+                      page=4,scales = "free_y")
+
+
 
 
 #combine with map to make one plot
-site_biome_plots_new_patchwork<-plot_spacer()+sites_dist_plot+plot_spacer()+biome_bar_plot+
-  plot_layout(widths=c(-0.9,3.5,-0.6,1))
-ggpreview(site_biome_plots_new_patchwork,width = 20,height = 20,units = "cm",dpi=300)
+#the alignment on this figure isn't quite right and needs fixing.
 
-ggsave("figures/for_paper/map_bar_plot.png",site_biome_plots_new_patchwork,width = 20,height = 20,units = "cm",dpi=300)
+site_biome_plots_new<-plot_grid(NULL,sites_dist_plot_fire,NULL,biome_bar_plot_fire,
+                                NULL,sites_dist_plot_pest,NULL,biome_bar_plot_pest,
+                                NULL,sites_dist_plot_precipitation,NULL,biome_bar_plot_precipitation,
+                                NULL,sites_dist_plot_wind,NULL,biome_bar_plot_wind,
+                                align = "v",
+                                rel_widths =c(-0.1,1.5,-0.15,1),
+                                labels = c("(a)","","","(b)","(c)","","","(d)","(e)","","","(f)","(g)","","","(h)"),
+                                nrow = 4,ncol = 4)
+
+site_biome_plots_new<-plot_grid(sites_dist_plot_fire,biome_bar_plot_fire,
+                                sites_dist_plot_pest,biome_bar_plot_pest,
+                                sites_dist_plot_precipitation,biome_bar_plot_precipitation,
+                                sites_dist_plot_wind,biome_bar_plot_wind,
+                                align = "none",
+                                axis="t",
+                                rel_widths =c(1,1),
+                                labels = c("(a)","(b)","(c)","(d)","(e)","(f)","(g)","(h)"),
+                                nrow = 4,ncol = 2)
+
+
+
+ggpreview(site_biome_plots_new,width = 20,height = 20,units = "cm",dpi=300)
+
+ggsave("figures/for_paper/map_bar_plot.png",site_biome_plots_new,width = 20,height = 20,units = "cm",dpi=300)
+
+map_bar_plots_new<-plot_spacer()+sites_dist_plot+plot_spacer()+biome_bar_plot+
+  plot_layout(widths=c(-0.9,3.5,-0.6,1))
 
 
