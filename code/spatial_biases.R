@@ -510,6 +510,27 @@ biome_summary_joined<-biome_summary%>%
 biome_summary_joined%>%
   print(n=Inf)
 
+
+#summarise total number of sites per biome without disturbance
+sites_with_biome %>%
+  st_drop_geometry() %>%  # drop geometry for faster ops
+  filter(disturbance != "NA", !is.na(BIOME_NAME)) %>%
+  group_by(BIOME_NAME) %>%
+  summarise(n_sites = n(), .groups = "drop") %>%
+  arrange(desc(n_sites))%>%
+  ungroup()%>%
+  mutate(perc_sites=n_sites/sum(n_sites)*100)
+
+#summarise total number of sites per disturbance
+
+sites%>%
+  filter(disturbance != "NA") %>%
+  group_by(disturbance) %>%
+  summarise(n_sites = n(), .groups = "drop") %>%
+  arrange(desc(n_sites))%>%
+  ungroup()%>%
+  mutate(perc_sites=n_sites/sum(n_sites)*100)
+
 #save the biome summary data as a csv
 write.csv(biome_summary_joined,"data/biome_disturbance_summary.csv",row.names = FALSE)
 

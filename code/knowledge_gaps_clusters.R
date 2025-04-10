@@ -59,6 +59,7 @@ n_sites_disturbance<-fact_table%>%
 
 #count the number of sites where organisms were identified
 
+
 order_count<-fact_table%>%
   complete(Highest_taxonomic_resolution,disturbance_type)%>%
   left_join(taxa,join_by(Highest_taxonomic_resolution == highest_taxonomic_resolution))%>%
@@ -69,9 +70,13 @@ order_count<-fact_table%>%
   mutate(
     disturbance_type = fct_relevel(disturbance_type, "Fire", "Precipitation\nchange", "Windthrow", "Pests &\npathogens", "Multiple\ndisturbances"),
     Functional_group_size = fct_relevel(Functional_group_size, "macrofauna", "mesofauna", "microfauna"),
-    numeric_level = if_else(Functional_group_size == "macrofauna", 1,
-                            if_else(Functional_group_size == "mesofauna", 2,
-                                    if_else(Functional_group_size == "microfauna", 3, 4))),
+    Functional_group_size = fct_recode(Functional_group_size,
+                                       "Macrofauna" = "macrofauna",
+                                       "Mesofauna" = "mesofauna",
+                                       "Microfauna" = "microfauna"),
+    numeric_level = if_else(Functional_group_size == "Macrofauna", 1,
+                            if_else(Functional_group_size == "Mesofauna", 2,
+                                    if_else(Functional_group_size == "Microfauna", 3, 4))),
     taxon = fct_reorder(Common_name, numeric_level,.desc = FALSE),
     taxon = fct_relevel(taxon,"No taxon given", after = Inf),
     perc_site = if_else(disturbance_type=="Fire",(site_count/282)*100,
