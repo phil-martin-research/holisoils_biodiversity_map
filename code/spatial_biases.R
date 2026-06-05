@@ -3,8 +3,10 @@ rm(list = ls())
 
 pacman::p_load(raster,sf,sp,rgdal,tidyverse,dismo,statip,cowplot,plotrix,
                plotbiomes,ggmagnify,rnaturalearth,nflplotR,ggnewscale,
-               patchwork,stars,geobgu,terra,lemon,ggforce)
+               patchwork,stars,geobgu,terra,lemon,ggforce,grateful)
 
+
+cite_packages(out.dir = ".")
 
 #stop problems with spherical geometry
 sf::sf_use_s2(FALSE)

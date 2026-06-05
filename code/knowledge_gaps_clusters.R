@@ -6,7 +6,7 @@ pacman::p_load(cowplot,tidyverse,lemon,nflplotR,RColorBrewer)
 
 #load in data
 fact_table<-read.csv("data/extracted/fact_table_2024_01_16.csv")
-taxa<-read.csv("data/extracted/taxa_2024_01_18.csv")
+taxa<-read.csv("data/extracted/taxa_2025_06_30.csv")
 biomass_bias<-read.csv("data/taxonomy_bias.csv")
 
 #these are the colours to use in figures for the paper
@@ -111,31 +111,6 @@ taxon_plot
 ggsave(filename = "figures/for_paper/taxa_disturbance_heatmap.png",height=8,width=20,dpi = 600,units = "cm")
 
 
-#do the same but with percentages
-taxon_plot_perc<-ggplot(order_count,aes(y=disturbance_type,x=taxon,fill=perc_site))+
-  geom_tile(colour = "black",linewidth=0.25)+
-  geom_text(aes(label=round(perc_site,0)),colour="black",size=2)+
-  scale_fill_gradient("No. of\nsites",low = "white",high = "#984AB5",na.value ="white",trans = "sqrt")+
-  theme_cowplot()+
-  theme(axis.text.x = element_text(angle = 45,vjust = -0.1, hjust=-0.1,size=6),
-        axis.text.y = element_text(size=8))+
-  scale_x_discrete(position = "top",expand = c(0,0))+
-  scale_y_discrete(limits=rev,expand = c(0,0))+
-  xlab("Taxonomic group")+
-  ylab("Disturbance")+
-  facet_grid(~Functional_group_size,scales = "free_x",space='free',switch="both")+
-  theme(legend.text=element_text(size=8),
-        legend.title=element_text(size=9),
-        strip.background = element_rect(linewidth = 0.25,fill="white",colour="black"),
-        panel.border = element_rect(color = "black", fill = NA, linewidth = 0.5),
-        axis.line = element_line(colour = 'black', linewidth = 0.25),
-        strip.text.x = element_text(size=9))
-
-taxon_plot_perc
-
-ggsave(filename = "figures/for_paper/taxa_disturbance_heatmap_percentage.png",height=8,width=20,dpi = 600,units = "cm")
-
-
 #####################################################################
 #2 - biases in the number of sites per taxonomic group###############
 #####################################################################
@@ -189,7 +164,10 @@ mutate(perc_diff=perc_sites-perc_biomass,
                               "Earthworms &\npotworms"="Annelids",
                               "Springtails"="Collembola",
                               "Centipedes &\nmillipedes"="Myriapoda",
-                              "Nematodes"="Nematoda"))
+                              "Nematodes"="Nematoda"))%>%
+  #reorganise the taxonomic groups so that they are in size order
+  mutate(taxon_label=fct_relevel(taxon_label,"Earthworms &\npotworms","Centipedes &\nmillipedes","Spiders &\nscorpions","Isoptera",
+                                 "Springtails","Mites","Nematodes"))
 
 
 taxon_bias_plot<-ggplot(biomass_site_join,aes(taxon_label,disturbance_type,fill=perc_diff))+
