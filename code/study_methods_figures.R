@@ -221,7 +221,9 @@ sites_years_longer%>%
   filter(time_type_labels=="Study length")%>%
   group_by(disturbance_type)%>%
   summarise(median_length=median(no_years,na.rm=TRUE),
-            max_length=max(no_years,na.rm=TRUE))
+            max_length=max(no_years,na.rm=TRUE))%>%
+  mutate(median_length_months=median_length*12,
+         max_length_months=max_length*12)
 
 
 ######################################################################################

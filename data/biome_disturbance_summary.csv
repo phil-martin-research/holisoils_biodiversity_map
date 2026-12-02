@@ -1,32 +1,32 @@
-"BIOME_NAME","disturbance","n_sites","total_area","area_mk2","sites_per_mk2","biome_label"
-"Temperate Broadleaf & Mixed Forests","Fire",81,8557725,8.557725,9.46513238039315,"Temperate broadleaf forest"
-"Boreal Forests/Taiga","Fire",49,20228175,20.228175,2.42236385635382,"Boreal forest"
-"Mediterranean Forests, Woodlands & Scrub","Fire",37,792550,0.79255,46.6847517506782,"Mediterranean forest"
-"Tropical & Subtropical Grasslands, Savannas & Shrublands","Fire",29,7290250,7.29025,3.97791570933781,"Tropical savanna/shrubland"
-"Temperate Broadleaf & Mixed Forests","Precipitation change",23,10731666.8566824,10.7316668566824,2.14318989837804,"Temperate broadleaf forest"
-"Temperate Conifer Forests","Fire",22,4098875,4.098875,5.36732640053673,"Temperate coniferous forest"
-"Tropical & Subtropical Moist Broadleaf Forests","Fire",22,16223075,16.223075,1.35609309579103,"Tropical moist forest"
-"Temperate Grasslands, Savannas & Shrublands","Fire",21,1376375,1.376375,15.2574698029243,"Temperate savanna/shrubland"
-"Temperate Broadleaf & Mixed Forests","Windthrow",15,2416975,2.416975,6.20610473836097,"Temperate broadleaf forest"
-"Temperate Conifer Forests","Windthrow",13,907500,0.9075,14.3250688705234,"Temperate coniferous forest"
-"Mediterranean Forests, Woodlands & Scrub","Precipitation change",9,1147446.09972052,1.14744609972052,7.84350567943199,"Mediterranean forest"
-"Temperate Broadleaf & Mixed Forests","Pest or pathogen",7,133100,0.1331,52.5920360631104,"Temperate broadleaf forest"
-"Tropical & Subtropical Moist Broadleaf Forests","Precipitation change",6,16026729.8670343,16.0267298670343,0.374374563605862,"Tropical moist forest"
-"Temperate Conifer Forests","Precipitation change",4,4104795.87637765,4.10479587637765,0.974469893379904,"Temperate coniferous forest"
-"Tropical & Subtropical Moist Broadleaf Forests","Windthrow",4,496100,0.4961,8.06289054626084,"Tropical moist forest"
-"Temperate Conifer Forests","Pest or pathogen",3,1222100,1.2221,2.45479093363882,"Temperate coniferous forest"
-"Temperate Grasslands, Savannas & Shrublands","Precipitation change",3,1619645.82675016,1.61964582675016,1.85225680235261,"Temperate savanna/shrubland"
-"Boreal Forests/Taiga","Precipitation change",2,20660885.2488216,20.6608852488216,0.0968012733197903,"Boreal forest"
-"Tropical & Subtropical Coniferous Forests","Fire",2,538450,0.53845,3.71436530782803,"Tropical coniferous forest"
-"Temperate Grasslands, Savannas & Shrublands","Pest or pathogen",1,90750,0.09075,11.0192837465565,"Temperate savanna/shrubland"
-"Tropical & Subtropical Dry Broadleaf Forests","Fire",1,1600225,1.600225,0.624912121732881,"Tropical dry forest"
-"Boreal Forests/Taiga","Windthrow",NA,2317150,2.31715,0,"Boreal forest"
-"Mediterranean Forests, Woodlands & Scrub","Pest or pathogen",NA,63525,0.063525,0,"Mediterranean forest"
-"Mediterranean Forests, Woodlands & Scrub","Windthrow",NA,538450,0.53845,0,"Mediterranean forest"
-"Temperate Grasslands, Savannas & Shrublands","Windthrow",NA,429550,0.42955,0,"Temperate savanna/shrubland"
-"Tropical & Subtropical Coniferous Forests","Precipitation change",NA,641108.25818181,0.64110825818181,0,"Tropical coniferous forest"
-"Tropical & Subtropical Coniferous Forests","Windthrow",NA,87725,0.087725,0,"Tropical coniferous forest"
-"Tropical & Subtropical Dry Broadleaf Forests","Precipitation change",NA,1794598.42294096,1.79459842294096,0,"Tropical dry forest"
-"Tropical & Subtropical Dry Broadleaf Forests","Windthrow",NA,184525,0.184525,0,"Tropical dry forest"
-"Tropical & Subtropical Grasslands, Savannas & Shrublands","Precipitation change",NA,7243265.68522456,7.24326568522456,0,"Tropical savanna/shrubland"
-"Tropical & Subtropical Grasslands, Savannas & Shrublands","Windthrow",NA,181500,0.1815,0,"Tropical savanna/shrubland"
+BIOME_NAME,disturbance,total_area_km2,n_sites,area_million_km2,sites_per_million_km2,biome_label
+"Tropical & Subtropical Grasslands, Savannas & Shrublands",Fire,7160890.050040769,29,7.160890050040769,4.049775907372701,Tropical savanna/shrubland
+Tropical & Subtropical Coniferous Forests,Fire,502340.4152551814,2,0.5023404152551814,3.9813639103356437,Tropical coniferous forest
+Tropical & Subtropical Moist Broadleaf Forests,Fire,16064676.40505751,24,16.06467640505751,1.4939609983332298,Tropical moist forest
+Tropical & Subtropical Dry Broadleaf Forests,Fire,1561455.9002039602,1,1.5614559002039603,0.6404279492423566,Tropical dry forest
+"Mediterranean Forests, Woodlands & Scrub",Fire,646904.393942748,35,0.646904393942748,54.10382172036623,Mediterranean forest
+"Temperate Grasslands, Savannas & Shrublands",Fire,1043038.6899073754,34,1.0430386899073754,32.597065026436645,Temperate savanna/shrubland
+Temperate Broadleaf & Mixed Forests,Fire,6052927.094211232,67,6.052927094211232,11.069024780436562,Temperate broadleaf forest
+Temperate Conifer Forests,Fire,2823796.1298242724,17,2.8237961298242724,6.020264643204935,Temperate coniferous forest
+Boreal Forests/Taiga,Fire,10534089.527453342,52,10.534089527453343,4.9363544770035,Boreal forest
+"Mediterranean Forests, Woodlands & Scrub",Pest or pathogen,52157.85671298224,0,0.05215785671298224,0,Mediterranean forest
+"Temperate Grasslands, Savannas & Shrublands",Pest or pathogen,65511.326088382695,1,0.0655113260883827,15.26453606893683,Temperate savanna/shrubland
+Temperate Broadleaf & Mixed Forests,Pest or pathogen,87848.67018958235,7,0.08784867018958235,79.68248107676084,Temperate broadleaf forest
+Temperate Conifer Forests,Pest or pathogen,906403.4327415074,2,0.9064034327415075,2.206522976144078,Temperate coniferous forest
+"Tropical & Subtropical Grasslands, Savannas & Shrublands",Precipitation change,7118320.966273002,0,7.118320966273003,0,Tropical savanna/shrubland
+Tropical & Subtropical Coniferous Forests,Precipitation change,538407.7813904523,0,0.5384077813904523,0,Tropical coniferous forest
+Tropical & Subtropical Moist Broadleaf Forests,Precipitation change,15697818.752770564,6,15.697818752770564,0.38221870786608736,Tropical moist forest
+Tropical & Subtropical Dry Broadleaf Forests,Precipitation change,1865674.4604110613,0,1.8656744604110613,0,Tropical dry forest
+"Mediterranean Forests, Woodlands & Scrub",Precipitation change,926547.8260203984,9,0.9265478260203984,9.713475923477976,Mediterranean forest
+"Temperate Grasslands, Savannas & Shrublands",Precipitation change,1245918.341775659,3,1.245918341775659,2.407862457281476,Temperate savanna/shrubland
+Temperate Broadleaf & Mixed Forests,Precipitation change,7674811.855754594,23,7.674811855754594,2.9968161346853783,Temperate broadleaf forest
+Temperate Conifer Forests,Precipitation change,2832569.1087773014,4,2.8325691087773013,1.412145598709374,Temperate coniferous forest
+Boreal Forests/Taiga,Precipitation change,10789811.509975748,2,10.789811509975749,0.1853600499092032,Boreal forest
+"Tropical & Subtropical Grasslands, Savannas & Shrublands",Windthrow,170207.88456665174,0,0.17020788456665176,0,Tropical savanna/shrubland
+Tropical & Subtropical Coniferous Forests,Windthrow,78966.22390800483,0,0.07896622390800483,0,Tropical coniferous forest
+Tropical & Subtropical Moist Broadleaf Forests,Windthrow,476733.02329373715,4,0.4767330232937371,8.390440360862973,Tropical moist forest
+Tropical & Subtropical Dry Broadleaf Forests,Windthrow,178381.64762627368,0,0.17838164762627368,0,Tropical dry forest
+"Mediterranean Forests, Woodlands & Scrub",Windthrow,444415.9749822354,0,0.4444159749822354,0,Mediterranean forest
+"Temperate Grasslands, Savannas & Shrublands",Windthrow,322834.7324280438,0,0.3228347324280438,0,Temperate savanna/shrubland
+Temperate Broadleaf & Mixed Forests,Windthrow,1722155.8136990725,15,1.7221558136990724,8.710013275617047,Temperate broadleaf forest
+Temperate Conifer Forests,Windthrow,651851.6008371796,12,0.6518516008371795,18.409097998053973,Temperate coniferous forest
+Boreal Forests/Taiga,Windthrow,1184269.4917216362,0,1.184269491721636,0,Boreal forest
