@@ -114,7 +114,6 @@ theme(axis.text=element_text(size=12),
 study_design_plot
   
 ggsave(filename = "figures/for_paper/study_methods_counts_exp_obs_dist.png",height=20,width=20,dpi = 300,units = "cm")
-ggsave(filename = "figures/for_paper/study_methods_counts_exp_obs_dist.pdf",height=20,width=20,dpi = 300,units = "cm")
 
 
 #percentage of sites for each design for each disturbance
@@ -208,8 +207,6 @@ study_length_plot<-sites_years_longer%>%
         legend.position = "none")+
   coord_cartesian(ylim = c(0,11))
 study_length_plot
-ggsave("figures/for_paper/total_violin.png",width = 20,height = 12,dpi = 300,units = "cm")
-
 
 #calculate median length of studies
 sites_years_longer%>%
@@ -249,7 +246,6 @@ depth_figure<-fact_table%>%distinct(Site_name,sampling_depth,disturbance_type)%>
   geom_vline(aes(xintercept=med_depth),size=1,lty=2)+
   theme(axis.text=element_text(size=8),
         text=element_text(size=10))
-ggsave(filename = "figures/for_paper/depth_histogram.png",height=10,width=10,dpi = 300,units = "cm")
 
 
 ############################################################################
@@ -317,14 +313,14 @@ disturbance_reporting_plot<-ggplot(dist_intensity_presence,aes(x=disturbance_lab
   #scale_colour_manual("Disturbance\ntype",values = c("#c62b33","#bbaf00","#004bbe","#653fcb"))+
   theme(legend.position = "none")
 disturbance_reporting_plot
-ggsave("figures/for_paper/disturbance_intensity.png",width = 14,height = 10,dpi = 300,units = "cm")
+
 
 ###########################################################################
 #5 - combine study length and disturbance figures##########################
 ###########################################################################
 
 methods_figures<-plot_grid(study_length_plot,area_plot,depth_figure,disturbance_reporting_plot,
-          labels = c("(a)","(b)","(c)","(d)"),align = "vh",axis = "b")
+          labels = c("(A)","(B)","(C)","(D)"),align = "vh",axis = "b")
 ggpreview(methods_figures,width = 20,height = 15,units = "cm",dpi = 300)
 
 ggsave("figures/for_paper/combined_methods.png",methods_figures,width = 20,height = 15,units = "cm",dpi = 300)
